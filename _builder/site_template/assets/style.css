@@ -1341,3 +1341,8 @@ a.gfull:hover{filter:brightness(1.08)}
 .gbody a.gfull{display:flex;width:max-content}
 @media (max-width:640px){.gparts.gmini{grid-template-columns:1fr}}
 .gfullbody h2,.grel h2{text-transform:uppercase!important}
+.controls{grid-template-columns:minmax(220px,2fr) repeat(3,minmax(0,1fr))!important}
+@media (max-width:900px){.controls{grid-template-columns:1fr 1fr 1fr!important}.controls input{grid-column:1/-1}}
+@media (max-width:520px){.controls{grid-template-columns:1fr 1fr!important}.controls #sortSel{grid-column:1/-1}}
+.carclear{color:var(--muted)!important;text-decoration:none!important;border:1px solid var(--line)!important;border-radius:999px;padding:5px 12px!important;background:var(--paper)!important;font-size:13.5px!important}
+.carclear:hover{color:var(--ink)!important;border-color:var(--ink)!important}

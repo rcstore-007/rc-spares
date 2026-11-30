@@ -249,6 +249,7 @@
     var b=['All'];P.forEach(function(p){if(p.brand&&b.indexOf(p.brand)<0)b.push(p.brand);});
     b=[b[0]].concat(b.slice(1).sort());
     if($('carSel'))carOptions($('carSel'),'Any car');
+    if($('carClear'))$('carClear').hidden=!state.car;
     if($('carTiles')){
       var top=CARS.filter(function(c){return !c.parent;});
       $('carTiles').innerHTML=top.map(function(c){
@@ -264,7 +265,7 @@
       if(state.size&&!any)state.size='';
       $('sizeSel').innerHTML=o;$('sizeSel').hidden=!any&&!state.size;
     }
-    $('brandSel').innerHTML=b.map(function(x){return '<option value="'+esc(x)+'"'+(x===state.brand?' selected':'')+'>'+(x==='All'?'All brands':esc(x))+'</option>';}).join('');
+    if($('brandSel'))$('brandSel').innerHTML=b.map(function(x){return '<option value="'+esc(x)+'"'+(x===state.brand?' selected':'')+'>'+(x==='All'?'All brands':esc(x))+'</option>';}).join('');
   }
   function renderGrid(){
     var f={pop:function(a,b){return(b.pop||0)-(a.pop||0);},lo:function(a,b){return priceRange(a)[0]-priceRange(b)[0];},hi:function(a,b){return priceRange(b)[1]-priceRange(a)[1];},az:function(a,b){return a.name.localeCompare(b.name);},new:function(a,b){return String(b.added||'').localeCompare(String(a.added||''));}}[state.sort];
@@ -534,13 +535,14 @@
 
   if(PAGE==='home'){
     $('q').addEventListener('input',function(e){state.q=e.target.value;refresh();});
-    $('brandSel').addEventListener('change',function(e){state.brand=e.target.value;refresh();});
+    if($('brandSel'))$('brandSel').addEventListener('change',function(e){state.brand=e.target.value;refresh();});
     $('catSel').addEventListener('change',function(e){state.cat=e.target.value;refresh();});
     $('scaleSel').addEventListener('change',function(e){state.scale=e.target.value;if(state.car&&state.scale!==carScale())state.car='';refresh();});
     if($('sizeSel'))$('sizeSel').addEventListener('change',function(e){state.size=e.target.value;refresh();});
     function showTiles(on){if(!$('carTiles'))return;$('carTiles').hidden=!on;$('carMore').setAttribute('aria-expanded',on);$('carMore').textContent=on?'Hide cars':'See all cars';}
     if($('carMore'))$('carMore').addEventListener('click',function(){showTiles($('carTiles').hidden);});
     if($('carTiles'))$('carTiles').addEventListener('click',function(e){var b=e.target.closest('[data-car]');if(!b)return;var n=b.getAttribute('data-car');setCar(state.car===n?'':n);showTiles(false);refresh();});
+    if($('carClear'))$('carClear').addEventListener('click',function(){setCar('');refresh();});
     if($('carSel'))$('carSel').addEventListener('change',function(e){setCar(e.target.value);refresh();});
     if($('hCarSel')){carOptions($('hCarSel'),'Choose your car');$('hCarSel').addEventListener('change',function(e){if(!e.target.value)return;setCar(e.target.value);state.cat='All';goShop();e.target.value='';});}
     $('sortSel').addEventListener('change',function(e){state.sort=e.target.value;renderGrid();});
