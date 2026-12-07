@@ -1,5 +1,34 @@
 [
  {
+  "id": "RC-0231",
+  "slug": "1-9-inch-rc-rock-crawler-tire-2",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/1-9-inch-rc-rock-crawler-tire-2/1-958752.jpg",
+   "images/1-9-inch-rc-rock-crawler-tire-2/2-7fec5a.jpg"
+  ],
+  "name": "1.9-inch RC Rock Crawler Tire",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 2349,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX10",
+   "Traxxas TRX-4",
+   "FMS FCX10",
+   "Redcat Vertex-10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0230",
   "slug": "1-12-monster-truck-mn78-86-98-99-168-d90-tire",
   "added": "2026-12-07",
