@@ -1,5 +1,35 @@
 [
  {
+  "id": "RC-0226",
+  "slug": "1-9inch-rc-tyres",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/1-9inch-rc-tyres/1-37fbdf.jpg",
+   "images/1-9inch-rc-tyres/2-d9eca4.jpg",
+   "images/1-9inch-rc-tyres/3-4fb9ee.jpg"
+  ],
+  "name": "1.9inch Rc Tyres",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 2299,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX10",
+   "FMS FCX10",
+   "Traxxas TRX-4",
+   "Redcat Vertex-10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0225",
   "slug": "1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-6",
   "added": "2026-12-07",
