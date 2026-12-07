@@ -1,5 +1,34 @@
 [
  {
+  "id": "RC-0242",
+  "slug": "1-9-inch-rc-rock-crawler-tire-8",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/1-9-inch-rc-rock-crawler-tire-8/1-2eee65.jpg",
+   "images/1-9-inch-rc-rock-crawler-tire-8/2-8b690a.jpg"
+  ],
+  "name": "1.9-inch RC Rock Crawler Tire",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1898,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX10",
+   "FMS FCX10",
+   "Traxxas TRX-4",
+   "Redcat Vertex-10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0241",
   "slug": "1-9-inch-rc-rock-crawler-tire-7",
   "added": "2026-12-07",
