@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0247",
+  "slug": "arrma-1-14-rc-truck-mojave-grom-4x4-tires",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/arrma-1-14-rc-truck-mojave-grom-4x4-tires/1-a77e31.jpg",
+   "images/arrma-1-14-rc-truck-mojave-grom-4x4-tires/2-c772d6.jpg"
+  ],
+  "name": "ARRMA 1/14 RC Truck Mojave GROM 4x4 Tires",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1799,
+  "scale": [
+   "1:18"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0246",
   "slug": "1-9-inch-rc-rock-crawler-tire-9",
   "added": "2026-12-07",
