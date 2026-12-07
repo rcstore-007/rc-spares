@@ -1,5 +1,35 @@
 [
  {
+  "id": "RC-0233",
+  "slug": "1-9-inch-rc-rock-crawler-tire-4",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/1-9-inch-rc-rock-crawler-tire-4/1-ac3680.jpg",
+   "images/1-9-inch-rc-rock-crawler-tire-4/2-2f8e00.jpg",
+   "images/1-9-inch-rc-rock-crawler-tire-4/3-4e1c5f.jpg"
+  ],
+  "name": "1.9-inch RC Rock Crawler Tire",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 2348,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX10",
+   "FMS FCX10",
+   "Traxxas TRX-4",
+   "Redcat Vertex-10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0232",
   "slug": "1-9-inch-rc-rock-crawler-tire-3",
   "added": "2026-12-07",
