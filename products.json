@@ -1,5 +1,34 @@
 [
  {
+  "id": "RC-0216",
+  "slug": "1-10-1-12-rc-tyres",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/1-10-1-12-rc-tyres/1-ca986e.jpg",
+   "images/1-10-1-12-rc-tyres/2-1f10bf.jpg",
+   "images/1-10-1-12-rc-tyres/3-bcaac8.jpg"
+  ],
+  "name": "1/10 & 1/12 Rc Tyres",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1949,
+  "scale": [
+   "1:10",
+   "1:12"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "MN 1/12 series (MN82, MN99S, MN168…)",
+   "MJX H12P / H12Y"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0215",
   "slug": "1-12-1-10-rc-tyres",
   "added": "2026-12-07",
