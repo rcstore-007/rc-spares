@@ -51,57 +51,6 @@
   "updated": "2026-12-07"
  },
  {
-  "id": "RC-0219",
-  "slug": "1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set",
-  "added": "2026-12-07",
-  "pop": 5,
-  "images": [
-   "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set/1-586fe5.jpg",
-   "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set/2-444783.jpg",
-   "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set/3-63ff67.jpg",
-   "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set/4-92b597.jpg",
-   "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set/5-a2efeb.jpg"
-  ],
-  "name": "1.9\" Metal Beadlock Wheels & Mud-Terrain Crawler Tires Set",
-  "brand": "Generic",
-  "category": "Tyres & Wheels",
-  "price": 4699,
-  "scale": [
-   "1:10",
-   "1:12"
-  ],
-  "fits": "",
-  "kind": "Upgrade",
-  "desc": "",
-  "specs": {},
-  "variants": {
-   "label": "Colour",
-   "options": [
-    {
-     "name": "Black",
-     "price": null,
-     "img": 0
-    },
-    {
-     "name": "Silver",
-     "price": null,
-     "img": 1
-    },
-    {
-     "name": "Copper",
-     "price": null,
-     "img": 2
-    }
-   ]
-  },
-  "cars": [
-   "MN 1/12 series (MN82, MN99S, MN168…)",
-   "MJX H12P / H12Y"
-  ],
-  "fit": "ok",
-  "updated": "2026-12-07"
- },
- {
   "id": "RC-0218",
   "slug": "1-10-1-12-rc-tyres-3",
   "added": "2026-12-07",
