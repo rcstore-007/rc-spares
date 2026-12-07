@@ -1,5 +1,34 @@
 [
  {
+  "id": "RC-0217",
+  "slug": "1-10-1-12-rc-tyres-2",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/1-10-1-12-rc-tyres-2/1-32f35d.jpg",
+   "images/1-10-1-12-rc-tyres-2/2-55c6d5.jpg",
+   "images/1-10-1-12-rc-tyres-2/3-c53d24.jpg"
+  ],
+  "name": "1/10 & 1/12 Rc Tyres",
+  "brand": "Redspider",
+  "category": "Tyres & Wheels",
+  "price": 1929,
+  "scale": [
+   "1:10",
+   "1:12"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "MN 1/12 series (MN82, MN99S, MN168…)",
+   "MJX H12P / H12Y"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0216",
   "slug": "1-10-1-12-rc-tyres",
   "added": "2026-12-07",
