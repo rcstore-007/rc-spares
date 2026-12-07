@@ -1,5 +1,34 @@
 [
  {
+  "id": "RC-0215",
+  "slug": "1-12-1-10-rc-tyres",
+  "added": "2026-12-07",
+  "pop": 5,
+  "images": [
+   "images/1-12-1-10-rc-tyres/1-1f10bf.jpg",
+   "images/1-12-1-10-rc-tyres/2-9ac603.jpg",
+   "images/1-12-1-10-rc-tyres/3-7b21bb.jpg"
+  ],
+  "name": "1/12 & 1/10 Rc Tyres",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1949,
+  "scale": [
+   "1:12",
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "MN 1/12 series (MN82, MN99S, MN168…)",
+   "MJX H12P / H12Y"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-07"
+ },
+ {
   "id": "RC-0214",
   "slug": "rcxaz-20kg-25kg-35kg-high-torque-digital-servo",
   "added": "2026-11-21",
