@@ -27,7 +27,7 @@ FIX_ICONS = {'gear': '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.
 FIXES = [  # (problem, usual cause, icon, topic on the Fix & upgrade page, area, first thing to check)
     ("Stripped or grinding gears", "Usually incorrect gear mesh or a fully locked slipper clutch.", "gear", "stripped-gears", "Drivetrain", "Gear mesh, using the paper-strip test."),
     ("Bottoming out on jumps", "Shock oil too thin for the heat, or springs too soft for the weight.", "spring", "bottoming-out", "Suspension", "Oil level and thickness (cSt) in each shock."),
-    ("Weak or slow steering", "Dual rate turned down, binding in the linkage, or a servo short on torque.", "steer", "weak-steering", "Steering", "The D/R knob on your transmitter, then binding."),
+    ("Weak or slow steering", "Check dual rate and endpoints, then binding, then servo torque.", "steer", "weak-steering", "Steering", "The D/R knob on your transmitter, then binding."),
     ("Short run time", "Ageing LiPo cells, voltage sag tripping the cutoff, or drivetrain drag.", "battery", "short-run-time", "Battery", "Each cell's voltage after a full charge."),
     ("Sliding, no grip", "Tread or compound wrong for the surface, or tired foam inserts.", "tyre", "no-grip", "Tyres", "Tread and compound for your surface; clean rubber."),
     ("Not fast enough", "A throttle limit left on, an uncalibrated ESC, or conservative gearing.", "bolt", "not-fast", "Power", "Throttle limit switch and ESC calibration."),
@@ -150,7 +150,7 @@ def fill(text, settings, root):
         "{{DAYS}}": esc(pub["delivery"]),
         "{{MARK}}": mark,
         "{{MARK48}}": mark.replace("<svg ", '<svg width="48" height="48" ', 1),
-        "{{FIX_GRID}}": "".join(f'<a class="fixc" href="{root}guides.html#g-{g}"><span class="fxcode">{i:02d} · {esc(ar)}</span><b>{esc(t)}</b><small>{esc(c)}</small><span class="fxfirst"><em>First check</em>{esc(fc)}</span><span class="fa" aria-hidden="true">→</span></a>' for i, (t, c, k, g, ar, fc) in enumerate(FIXES, 1)),
+        "{{FIX_GRID}}": "".join(f'<a class="fixc" href="{root}guides.html#g-{g}"><span class="ft"><b>{esc(t)}</b><small>{esc(c)}</small></span><span class="fa" aria-hidden="true">→</span></a>' for t, c, k, g, ar, fc in FIXES),
         "{{MENU_FIX}}": "".join(f'<a href="{root}guides.html#g-{g}">{esc(t)}</a>' for t, c, k, g, ar, fc in FIXES),
         "{{MENU_CATS}}": "".join(f'<a href="{root}index.html?cat={quote(c)}#shop" data-mcat="{esc(c)}">{esc(c)}</a>' for c in CATEGORIES),
     }
@@ -185,7 +185,7 @@ def head(title, description, root, canonical="", image="", extra=""):
         f'<link rel="icon" type="image/png" href="{root}assets/favicon.png">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">',
+        '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">',
         f'<link rel="stylesheet" href="{root}assets/style.css?v={asset_v("style.css")}">',
         extra,
         '</head>',

@@ -45,10 +45,6 @@
   function picHTML(p){ return (p.images&&p.images.length)?'<img src="'+ROOT+esc(p.images[0])+'" alt="'+esc(p.name)+'" loading="lazy">':art(p.category); }
   function partURL(p){ return ROOT+'parts/'+p.slug+'.html'; }
   function scaleLabel(p){var s=p.scale||[];return s.length>2?'All scales':s.join(', ');}
-  var CATDESC={'Motors & ESCs':'Brushed and brushless motors, speed controllers and combos.','Tyres & Wheels':'Crawler tyres, beadlock wheels, inserts, hexes and weights.','Shocks':'Oil-filled shocks, springs and shock parts.',
-    'Batteries & Chargers':'LiPo packs, balance chargers and power supplies.','Gears & Drivetrain':'Pinions, spurs, driveshafts, diffs and gearbox parts.','Servos':'Metal-gear steering servos, horns and savers.',
-    'Lights':'Spotlights, light bars, headlights and wiring.','Winch':'Scale and servo winches, lines and controllers.','Radios & Receivers':'Transmitters, receivers and gyros.','Tools & Accessories':'Hex drivers, stands, jacks, glue, oils and scale accessories.'};
-  function minPrice(p){var o=(p.variants&&p.variants.options)||[],v=o.map(function(x){return x.price;}).filter(function(x){return x;});return v.length?Math.min.apply(null,v):(+p.price||0);}
   var GOALS={'Motors & ESCs':'More speed','Tyres & Wheels':'More grip','Shocks':'Smoother landings','Batteries & Chargers':'Longer runs',
     'Gears & Drivetrain':'Tougher drivetrain','Servos':'Sharper steering','Lights':'Light up the trail','Winch':'Get unstuck',
     'Radios & Receivers':'Better control','Tools & Accessories':'Keep it running'};
@@ -187,12 +183,7 @@
   }
   function renderHome(){
     if($('partCount'))$('partCount').textContent=P.length+(P.length===1?' part':' parts');
-    $('tiles').innerHTML=CATS.map(function(c,i){
-      var ps=P.filter(function(p){return p.category===c;}),lo=0;
-      ps.forEach(function(p){var v=minPrice(p);if(v&&(!lo||v<lo))lo=v;});
-      return '<button type="button" class="catcard" data-go-cat="'+esc(c)+'"><span class="cc-img">'+(CIMG[c]?'<img src="'+ROOT+esc(CIMG[c])+'" alt="" loading="lazy">':art(c))+'</span>'+
-        '<span class="cc-code">'+(i<9?'0':'')+(i+1)+'</span><b>'+esc(c)+'</b><span class="cc-desc">'+esc(CATDESC[c]||'')+'</span>'+
-        '<span class="cc-meta">'+ps.length+(ps.length===1?' part':' parts')+(lo?' · from '+money(lo):'')+'<i aria-hidden="true">→</i></span></button>';}).join('');
+    $('tiles').innerHTML=CATS.map(function(c){return catIcon(c,'data-go-cat');}).join('');
     if($('scaleCards'))$('scaleCards').innerHTML=SCALES.map(function(s,i){
       var n=P.filter(function(p){return (p.scale||[]).indexOf(s)>=0;}).length;
       return '<button class="scale-card" style="--sc:'+SC[i%SC.length]+'" data-go-scale="'+s+'"><b>'+s+'</b><span>'+(n?n+(n===1?' part':' parts'):'Scale')+'</span></button>';
