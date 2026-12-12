@@ -136,6 +136,7 @@ def public_settings(settings):
         "currency": "₹",
         "delivery": delivery_text(settings),
         "categoryImages": {k: v for k, v in (settings.get("category_images") or {}).items() if v},
+        "categoryBanners": {k: v for k, v in (settings.get("category_banners") or {}).items() if v},
         "bulkNote": (settings.get("bulk_note") or DEFAULT_BULK_NOTE).strip(),
     }
 
@@ -462,33 +463,55 @@ HOLO_MAP = {"Tyres & Wheels": ("wheels", "Wheels and tyres"), "Shocks": ("shock"
             "Radios & Receivers": ("radio", "Receiver and transmitter"), "Tools & Accessories": ("all", "Works on your whole rig")}
 
 
-FIT_RULES = [  # (words in the product name, zone, label) — first match wins
-    (("beadlock", "rim", "rims"), "rims", "Rims"),
+FIT_RULES = [  # (words in the product name, zone, label) — first match wins, so specific words come first
+    (("servo horn", "servo arm", "servo saver", "horn"), "servohorn", "Servo horn"),
+    (("spare tire", "spare tyre", "spare wheel", "tire mount", "tyre mount", "tire carrier", "tyre carrier"), "spare", "Spare tyre mount"),
+    (("bearing",), "bearings", "Bearings"),
+    (("wheel weight", "brass weight", "counterweight", "counter weight", "weight ring"), "weights", "Wheel weights"),
+    (("beadlock", "rim"), "rims", "Rims"),
+    (("insert", "foam"), "tyres", "Tyre inserts"),
     (("tyre", "tire"), "tyres", "Tyres"),
-    (("wheel hub", "hex", "counterweight", "wheel weight", "brass weight", "hub"), "hubs", "Wheel hubs"),
+    (("wheel hub", "beadlock hub"), "rims", "Rims"),
+    (("wheel hex", "hex", "hub", "wheel nut"), "hubs", "Wheel hex and nut"),
     (("wheel",), "wheels", "Wheels and tyres"),
-    (("diff", "locker", "differential", "spool"), "diff", "Differential"),
+    (("diff", "locker", "differential", "spool", "pumpkin"), "diff", "Differential"),
     (("knuckle", "c-hub", "c hub", "steering cup", "portal", "caster block"), "knuckles", "Steering knuckles"),
-    (("axle", "pumpkin", "axle housing"), "axles", "Axles"),
+    (("axle",), "axles", "Axles"),
+    (("shock tower", "shock mount", "shock hoop", "tower"), "towers", "Shock towers"),
+    (("shock oil", "damper oil", "silicone oil"), "shocks", "Shock oil, inside the shocks"),
     (("link", "rod end", "trailing arm"), "links", "Suspension links"),
     (("shock", "damper", "spring"), "shocks", "Shocks"),
     (("driveshaft", "drive shaft", "cvd", "dogbone", "dog bone", "universal joint", "propshaft", "prop shaft"), "driveshafts", "Driveshafts"),
-    (("transmission", "gearbox", "gear box", "transfer case"), "transmission", "Gearbox"),
-    (("pinion", "spur", "gear"), "gears", "Gears"),
-    (("servo horn", "servo saver", "steering link", "tie rod", "drag link", "steering"), "steering", "Steering"),
+    (("transmission", "gearbox", "gear box", "transfer case", "slipper"), "transmission", "Gearbox"),
+    (("pinion",), "pinion", "Pinion gear"),
+    (("spur",), "spur", "Spur gear"),
+    (("gear",), "gears", "Pinion and spur gears"),
+    (("steering link", "tie rod", "drag link", "steering"), "steering", "Steering links"),
     (("servo",), "servo", "Steering servo"),
-    (("esc", "speed controller") , "esc", "Speed controller"),
-    (("motor", "fan", "heatsink", "heat sink", "cooling"), "motor", "Motor"),
+    (("esc fan", "esc cooling"), "esc", "Speed controller fan"),
+    (("fan", "heatsink", "heat sink", "cooling", "radiator"), "fan", "Motor cooling fan"),
+    (("esc", "speed controller"), "esc", "Speed controller"),
+    (("motor",), "motor", "Motor"),
     (("battery", "lipo", "li-po", "charger", "balance lead"), "battery", "Battery"),
     (("transmitter", "radio", "remote"), "radio", "Transmitter and receiver"),
-    (("receiver", "antenna"), "receiver", "Receiver"),
-    (("sound", "speaker", "gyro"), "electronics", "Electronics bay"),
-    (("chassis", "frame", "ladder", "rail"), "chassis", "Chassis"),
+    (("antenna", "aerial"), "antenna", "Antenna"),
+    (("receiver", "gyro"), "receiver", "Receiver"),
+    (("sound", "speaker"), "sound", "Sound unit"),
     (("skid",), "skid", "Skid plate"),
-    (("winch",), "winch", "Winch"),
-    (("light", "led", "lamp", "spotlight", "searchlight"), "lights", "Lights"),
+    (("body post", "body mount", "magnetic mount", "post"), "posts", "Body posts"),
+    (("chassis", "frame", "ladder", "rail"), "chassis", "Chassis"),
+    (("tow hook", "recovery point", "shackle", "d-ring", "d ring"), "bumper", "Bumper recovery points"),
+    (("winch", "hook", "fairlead"), "winch", "Winch"),
+    (("light bar", "lightbar", "roof light"), "lightbar", "Light bar"),
+    (("headlight", "head light", "headlamp"), "headlights", "Headlights"),
+    (("taillight", "tail light", "rear light", "brake light"), "taillights", "Tail lights"),
+    (("rock light", "rocklight", "underglow"), "rocklights", "Rock lights"),
+    (("spotlight", "spot light", "searchlight", "search light", "lamp", "fog light"), "spotlights", "Spotlights"),
+    (("light", "led"), "lights", "Lights"),
     (("bumper",), "bumper", "Bumpers"),
-    (("body", "shell", "interior", "roof", "luggage", "window"), "body", "Body"),
+    (("roof rack", "rack", "luggage", "cargo"), "rack", "Roof rack"),
+    (("interior", "seat", "dashboard", "driver figure", "roll cage"), "interior", "Interior"),
+    (("body", "shell", "roof", "window", "mirror", "grille", "fender"), "body", "Body"),
 ]
 CAT_FIT = {"Tyres & Wheels": ("wheels", "Wheels and tyres"), "Shocks": ("shocks", "Shocks"), "Motors & ESCs": ("motoresc", "Motor and speed controller"),
            "Batteries & Chargers": ("battery", "Battery"), "Gears & Drivetrain": ("drivetrain", "Drivetrain"), "Servos": ("servo", "Steering servo"),
@@ -505,9 +528,10 @@ def fit_for(p):
     has = lambda w: (" " + w + " ") in name or (" " + w + "s ") in name or (len(w) > 4 and w in name)
     if has("motor") and (has("esc") or has("combo")):
         return "motoresc", "Motor and speed controller"
-    allowed = {"Servos": ("servo", "steering"), "Batteries & Chargers": ("battery",), "Lights": ("lights",), "Winch": ("winch",),
-               "Radios & Receivers": ("radio", "receiver"), "Motors & ESCs": ("motor", "esc", "motoresc", "electronics"),
-               "Tools & Accessories": ("lights", "body", "winch", "bumper", "electronics", "chassis", "receiver")}.get(cat)
+    allowed = {"Servos": ("servo", "steering", "servohorn"), "Batteries & Chargers": ("battery",), "Lights": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights",), "Winch": ("winch",),
+               "Radios & Receivers": ("radio", "receiver", "antenna"), "Motors & ESCs": ("motor", "esc", "motoresc", "electronics", "fan", "pinion", "sound"),
+               "Shocks": ("shocks", "towers"),
+               "Tools & Accessories": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights", "body", "interior", "rack", "spare", "posts", "winch", "bumper", "electronics", "sound", "chassis", "receiver", "antenna", "weights", "bearings", "fan")}.get(cat)
     for words, zone, label in FIT_RULES:
         if any(has(w) for w in words):
             if allowed and zone not in allowed:
@@ -958,9 +982,10 @@ def build_sitemap(settings, products):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
 
-PUBLIC_KEYS = ("cars", "store_name", "whatsapp", "delivery", "delivery_days", "custom_domain", "site_url", "category_images", "bulk_note", "theme",
+PUBLIC_KEYS = ("cars", "store_name", "whatsapp", "delivery", "delivery_days", "custom_domain", "site_url", "category_images", "category_banners", "bulk_note", "theme",
                "legal_name", "address", "email", "grievance_name", "payment_modes", "returns_policy", "gstin")
 CATEGORY_DIR = "_categories"   # images/_categories/<file>.jpg
+BANNER_DIR = "banners"   # wide category photos for the top of the shop
 
 
 def builder_settings(settings):
@@ -1050,8 +1075,9 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
     # Remove photos no part (or category) uses any more
     used = {i for p in products for i in (p.get("images") or [])}
     used |= {v for v in (settings.get("category_images") or {}).values() if v}
+    used |= {v for v in (settings.get("category_banners") or {}).values() if v}
     used |= {c["photo"] for c in ACTIVE_CARS if c.get("photo")}
-    live = {p["slug"] for p in products} | {CATEGORY_DIR, "cars"}
+    live = {p["slug"] for p in products} | {CATEGORY_DIR, BANNER_DIR, "cars"}
     for d in (site / "images").iterdir():
         if d.is_dir() and d.name not in live:
             shutil.rmtree(d)

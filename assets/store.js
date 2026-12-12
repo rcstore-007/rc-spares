@@ -9,6 +9,11 @@
   var CUR=S.currency||'₹';
   var DAYS=S.delivery||'15–21';
   var CIMG=S.categoryImages||{};
+  var CBAN=S.categoryBanners||{};
+  var CATDESC={'Motors & ESCs':'Brushed and brushless motors, speed controllers and combos.','Tyres & Wheels':'Crawler tyres, beadlock wheels, inserts, hexes and wheel weights.',
+    'Shocks':'Oil-filled shocks, springs and shock oil.','Batteries & Chargers':'LiPo packs, balance chargers and leads.','Gears & Drivetrain':'Pinions, spur gears, driveshafts, diffs and axles.',
+    'Servos':'Metal-gear steering servos, horns and savers.','Lights':'Light bars, headlights, spotlights and controllers.','Winch':'Scale winches, lines, hooks and controllers.',
+    'Radios & Receivers':'Transmitters, receivers and antennas.','Tools & Accessories':'Hex drivers, stands, scale accessories and care products.'};
 
   var CATS=['Motors & ESCs','Tyres & Wheels','Shocks','Batteries & Chargers','Gears & Drivetrain','Servos','Lights','Winch','Radios & Receivers','Tools & Accessories'];
   var CARS=data('car-models',[]);
@@ -286,7 +291,21 @@
     }
     $('grid').innerHTML=l.length?l.map(card).join('')+rc:'<div class="empty">'+(P.length?'No parts match these filters right now.':'New parts are being added.')+' We can source parts on request, so tell us what you need.</div>'+rc;
   }
-  function refresh(){renderFilters();renderGrid();}
+  // banner at the top of the shop for the chosen category: the owner's photo, or photos of the category's own parts
+  function renderBanner(){
+    var el=$('catBan');if(!el)return;
+    var c=state.cat,on=c&&c!=='All';
+    el.hidden=!on;document.body.classList.toggle('has-catban',!!on);
+    if(!on){el.innerHTML='';el.className='catban';return;}
+    var t='<h2>'+esc(c)+'</h2>';
+    if(CBAN[c]){el.className='catban photo';el.innerHTML='<img src="'+ROOT+esc(CBAN[c])+'" alt="" fetchpriority="high">'+t;return;}
+    // no banner photo yet: the category's most popular part, on the panel colour
+    var top=P.filter(function(p){return p.category===c&&p.images&&p.images.length;}).sort(function(a,b){return (b.pop||0)-(a.pop||0)||String(b.added||'').localeCompare(String(a.added||''));})[0];
+    var src=top?top.images[0]:CIMG[c];
+    el.className='catban set';
+    el.innerHTML=t+(src?'<img src="'+ROOT+esc(src)+'" alt="" onerror="this.remove()">':'');
+  }
+  function refresh(){renderFilters();renderGrid();renderBanner();}
   function openP(id){
     var p=byId(id);if(!p)return;cur=p;
     var dp=$('dPic');dp.setAttribute('style',cv(p.category));dp.className='dpic'+(p.images&&p.images.length?' photo':'');dp.innerHTML=picHTML(p);
@@ -547,6 +566,13 @@
     try{var qcar=new URLSearchParams(location.search).get('car');if(qcar&&CARS.some(function(c){return c.name===qcar;})){setCar(qcar);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}
     try{var qc=new URLSearchParams(location.search).get('cat');if(qc&&CATS.indexOf(qc)>=0){state.cat=qc;state.scale='All';history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}
     renderHome();refresh();renderReq();initCarFor();renderCart();route();reveal();tintAll();
+    // keep the filters pinned just under the top bar while scrolling the shop
+    (function(){
+      var nav=document.querySelector('.nav'),fb=$('filterBar');if(!fb)return;
+      function sizes(){document.documentElement.style.setProperty('--navh',(nav?nav.offsetHeight:0)+'px');stuck();}
+      function stuck(){var t=nav?nav.offsetHeight:0;fb.classList.toggle('stuck',fb.getBoundingClientRect().top<=t+1&&window.scrollY>0);}
+      sizes();addEventListener('resize',sizes);addEventListener('scroll',stuck,{passive:true});
+    })();
     try{if(sessionStorage.getItem('rc-focus')){sessionStorage.removeItem('rc-focus');focusSearch();}}catch(e){}
   } else {
     initPart();initCarFor();renderCart();reveal();tintAll();

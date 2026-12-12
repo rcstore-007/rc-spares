@@ -138,29 +138,32 @@
 <div id="view-shop" hidden>
   <div class="shop-top">
     <div class="wrap">
+      <div class="catban" id="catBan" hidden></div>
       <h1 id="shopTitle">All parts</h1>
       <div class="catrow shopcats" id="shopCats"></div>
       <p>Prices in ₹. Usually ships within {{DAYS}} days.</p>
       <div class="carbar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3l2-5h11l3 5h2v3"/><circle cx="7" cy="16.5" r="2.2"/><circle cx="17" cy="16.5" r="2.2"/><path d="M9.2 16.5h5.6M5 12h14"/></svg><label for="carSel">Find parts for my car</label><select id="carSel"></select><button type="button" class="carmore" id="carMore" aria-expanded="false" aria-controls="carTiles">See all cars</button><button type="button" class="carmore carclear" id="carClear" hidden>✕ Remove car filter</button><div class="cartiles" id="carTiles" hidden></div></div>
-      <div class="controls">
-        <label for="q" class="sr">Search parts</label>
-        <input id="q" type="search" placeholder="Search parts, brands or cars">
-        <label for="sortSel" class="sr">Sort</label>
-        <label for="catSel" class="sr">Category</label>
-        <select id="catSel"></select>
-        <label for="scaleSel" class="sr">Scale</label>
-        <select id="scaleSel"></select>
-        <select id="sortSel">
-          <option value="pop">Sort by</option>
-          <option value="lo">Price: low to high</option>
-          <option value="hi">Price: high to low</option>
-          <option value="az">Name A–Z</option>
-        </select>
-      </div>
       <div class="strip"><span><b>Part not listed?</b> We source parts on request for any brand and scale.</span><a href="index.html#request" data-go-request>Request a part →</a></div>
     </div>
   </div>
   <div class="wrap">
+    <div class="filterbar" id="filterBar">
+        <div class="controls">
+          <label for="q" class="sr">Search parts</label>
+          <input id="q" type="search" placeholder="Search parts, brands or cars">
+          <label for="sortSel" class="sr">Sort</label>
+          <label for="catSel" class="sr">Category</label>
+          <select id="catSel"></select>
+          <label for="scaleSel" class="sr">Scale</label>
+          <select id="scaleSel"></select>
+          <select id="sortSel">
+            <option value="pop">Sort by</option>
+            <option value="lo">Price: low to high</option>
+            <option value="hi">Price: high to low</option>
+            <option value="az">Name A–Z</option>
+          </select>
+        </div>
+    </div>
     <div class="count-line"><span id="countLine"></span><button class="clear" id="clearF" hidden>Clear filters</button></div>
     <div class="grid" id="grid"></div>
   </div>
