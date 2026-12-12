@@ -6711,10 +6711,11 @@
   "name": "Hobbypark 65kg Servo",
   "brand": "Hobbypark",
   "category": "Servos",
-  "price": 7940,
+  "price": 6749,
   "scale": [
    "1:8",
-   "1:7"
+   "1:7",
+   "1:10"
   ],
   "fits": "Large scale RC vehicles",
   "desc": "This high-torque servo is used to provide steering or mechanical movement in large RC vehicles. It is capable of exerting up to 65kg of force for heavy-duty applications.",
@@ -6723,7 +6724,17 @@
    "Brand": "Hobbypark",
    "Part Type": "Servo"
   },
-  "updated": "2026-11-18"
+  "updated": "2026-12-12",
+  "kind": "",
+  "cars": [
+   "Axial SCX10",
+   "FMS FCX10",
+   "Traxxas TRX-4",
+   "Redcat Vertex-10",
+   "MJX H8H / H8E",
+   "Rlaarlo 1/7"
+  ],
+  "fit": "ok"
  },
  {
   "id": "RC-0047",
