@@ -1389,3 +1389,13 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .catban.set img{position:absolute;right:4%;top:8%;height:84%;width:auto;max-width:44%;object-fit:contain;mix-blend-mode:multiply}
 @media (max-width:620px){.catban{min-height:150px!important}.catban.photo{min-height:170px!important}.catban h2{font-size:30px!important;padding:16px!important}.catban.set img{max-width:48%;right:3%}}
 @media (max-width:620px){.catban.set{flex-direction:row!important;align-items:flex-end!important}.catban.set h2{max-width:55%}}
+
+/* Shop card: − [n in cart] + stepper, as wide as the Add to cart button */
+.addw{margin-top:10px}
+.addw .add.full{margin-top:0}
+.stepper{display:grid;grid-template-columns:44px 1fr 44px;align-items:stretch;width:100%;border:1.5px solid var(--acc);border-radius:12px;overflow:hidden;background:var(--tint,#e4ecea)}
+.stepper button{border:0;background:var(--acc);color:#fff;font-size:20px;line-height:1;font-weight:500;cursor:pointer;padding:0;min-height:44px}
+.stepper button:hover{filter:brightness(1.1)}
+.stepper>span{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:600;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stepper>span>span{color:var(--acc)}
+@media (max-width:620px){.stepper{grid-template-columns:36px 1fr 36px;border-radius:8px}.stepper button{min-height:36px;font-size:18px}.stepper>span{font-size:12.5px}.addw{margin-top:6px}}

@@ -92,6 +92,7 @@
   }
   /* Show how many of each part are already in the cart */
   function syncAdds(){
+    document.querySelectorAll('[data-addw]').forEach(function(w){w.innerHTML=addInner(w.getAttribute('data-addw'));});
     document.querySelectorAll('[data-add]').forEach(function(b){
       var q=qty(b.getAttribute('data-add'));
       b.classList.toggle('in',q>0);
@@ -112,7 +113,9 @@
   function waNum(){return (S.whatsapp||'').replace(/\D/g,'');}
   function msg(){
     var t=0,o=['Hi '+S.name+', I would like to order:',''];
-    lines().forEach(function(l,i){var s=l.c.price*l.c.q;t+=s;o.push((i+1)+'. '+l.c.name+(l.c.opt?' ('+l.c.opt+')':'')+' ['+l.id+'] x '+l.c.q+' = '+money(s));});
+    var base='';try{base=new URL(ROOT||'./',location.href).href;}catch(e){}
+    lines().forEach(function(l,i){var s=l.c.price*l.c.q,p=byId(l.id);t+=s;o.push((i+1)+'. '+l.c.name+(l.c.opt?' ('+l.c.opt+')':'')+' ['+l.id+'] x '+l.c.q+' = '+money(s));
+      if(p&&p.slug&&base&&/^https?:/.test(base))o.push('   '+base+'parts/'+p.slug+'.html');});
     var car=($('cartCar')&&$('cartCar').value.trim())||'';
     o.push('','Total: '+money(t));if(car)o.push('Car: '+car);o.push('','Please confirm availability and shipping.');
     return o.join('\n');
@@ -172,11 +175,17 @@
     var i=Math.round(sw.scrollLeft/sw.clientWidth),d=sw.parentNode.querySelectorAll('.sdots i');
     for(var k=0;k<d.length;k++)d[k].className=k===i?'on':'';
   },true);
+  // Add-to-cart on a shop card: a full-width button, or − [n in cart] + once it's in the cart
+  function addInner(id){
+    var q=qty(id);
+    if(!q)return '<button class="add full" data-add="'+id+'">Add to cart</button>';
+    return '<div class="stepper"><button type="button" data-dec="'+id+'" aria-label="One less">−</button><span><span aria-hidden="true">✓</span> '+q+' in cart</span><button type="button" data-inc="'+id+'" aria-label="One more">+</button></div>';
+  }
   function card(p){
     var q=qty(p.id),o=opts(p),r=priceRange(p),im=p.images||[];
     var price='<span class="price">'+(o&&r[0]!==r[1]?'<small>From </small>':'')+money(o?r[0]:p.price)+'</span>';
     var btn=o?'<a class="add full" href="'+partURL(p)+'">Choose '+esc((p.variants.label||'option').toLowerCase())+'</a>':
-      '<button class="add full'+(q?' in':'')+'" data-add="'+p.id+'">'+(q?'<span aria-hidden="true">✓</span> '+q+' in cart':'Add to cart')+'</button>';
+      '<div class="addw" data-addw="'+p.id+'">'+addInner(p.id)+'</div>';
     return '<article class="card"><a class="pic'+(im.length?' photo':'')+(im.length>1?' two':'')+'" style="'+cv(p.category)+'" href="'+partURL(p)+'" aria-label="'+esc(p.name)+'">'+picHTML(p)+
       (im.length>1?'<img class="alt" src="'+ROOT+esc(im[1])+'" alt="" loading="lazy">'+swipeHTML(im):'')+'<span class="scale">'+esc(scaleLabel(p))+'</span></a>'+
       '<div class="cbody"><div class="cbrand">'+esc(p.brand)+(p.kind?'<span class="ckind">'+(p.brand?' · ':'')+esc(p.kind)+'</span>':'')+'</div><a class="cname" href="'+partURL(p)+'">'+esc(p.name)+'</a>'+

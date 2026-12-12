@@ -468,6 +468,7 @@ FIT_RULES = [  # (words in the product name, zone, label) — first match wins, 
     (("spare tire", "spare tyre", "spare wheel", "tire mount", "tyre mount", "tire carrier", "tyre carrier"), "spare", "Spare tyre mount"),
     (("bearing",), "bearings", "Bearings"),
     (("wheel weight", "brass weight", "counterweight", "counter weight", "weight ring"), "weights", "Wheel weights"),
+    (("wheels and tyres", "wheels and tires", "wheels with tyres", "wheels with tires", "wheel and tyre", "wheel and tire", "wheels & tyres", "wheels & tires", "mounted"), "wheels", "Wheels and tyres"),
     (("beadlock", "rim"), "rims", "Rims"),
     (("insert", "foam"), "tyres", "Tyre inserts"),
     (("tyre", "tire"), "tyres", "Tyres"),
@@ -519,9 +520,16 @@ CAT_FIT = {"Tyres & Wheels": ("wheels", "Wheels and tyres"), "Shocks": ("shocks"
            "Tools & Accessories": ("all", "Works on your whole rig")}
 
 
+HOLO_ZONES = {"wheels", "tyres", "rims", "hubs", "weights", "bearings", "axles", "diff", "knuckles", "links", "shocks", "towers", "chassis", "skid",
+              "posts", "transmission", "gears", "spur", "pinion", "motor", "fan", "esc", "electronics", "sound", "driveshafts", "drivetrain", "receiver",
+              "antenna", "radio", "servo", "servohorn", "steering", "battery", "body", "interior", "rack", "spare", "bumper", "winch", "lights", "lightbar",
+              "headlights", "taillights", "spotlights", "rocklights", "motoresc", "all"}
+
+
 def fit_for(p):
     """Which part of the rig this product belongs to, from its name (falls back to its category)."""
-    if p.get("fit"):
+    # p["fit"] also holds the car-link status ("ok"/"check"), so only use it here when it names a part of the rig
+    if p.get("fit") in HOLO_ZONES:
         return p["fit"], p.get("fit_label") or p["fit"].title()
     name = " " + re.sub(r"[^a-z0-9]+", " ", (p.get("name") or "").lower()) + " "
     cat = p.get("category")
