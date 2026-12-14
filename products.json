@@ -1,5 +1,57 @@
 [
  {
+  "id": "RC-0278",
+  "slug": "1-7-desert-truck-udr-mojave-tires",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/1-7-desert-truck-udr-mojave-tires/1-20b05a.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires/2-b89f14.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires/3-b4e5b2.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires/4-df595b.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires/5-0877cd.jpg"
+  ],
+  "name": "1/7 Desert truck / UDR / Mojave tires",
+  "brand": "Redspider",
+  "category": "Tyres & Wheels",
+  "price": 7599,
+  "scale": [
+   "1:7"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "White",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "Blue",
+     "price": null,
+     "img": 3
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0277",
   "slug": "1-10-scale-accessories",
   "added": "2026-12-14",
