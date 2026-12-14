@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0261",
+  "slug": "traxxas-1-10-maxx-v2-0-skid-plates",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/traxxas-1-10-maxx-v2-0-skid-plates/1-fd04df.jpg",
+   "images/traxxas-1-10-maxx-v2-0-skid-plates/2-7e4c52.jpg"
+  ],
+  "name": "TRAXXAS 1/10 MAXX V2.0 Skid plates",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 3899,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0260",
   "slug": "1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2",
   "added": "2026-12-14",
