@@ -1,5 +1,61 @@
 [
  {
+  "id": "RC-0252",
+  "slug": "1-0-metal-beadlock-wheels-crawler-tires-set",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/1-0-metal-beadlock-wheels-crawler-tires-set/1-efbc60.jpg",
+   "images/1-0-metal-beadlock-wheels-crawler-tires-set/2-eb67b4.jpg",
+   "images/1-0-metal-beadlock-wheels-crawler-tires-set/3-e48580.jpg",
+   "images/1-0-metal-beadlock-wheels-crawler-tires-set/4-e9b14c.jpg",
+   "images/1-0-metal-beadlock-wheels-crawler-tires-set/5-d8e3c9.jpg"
+  ],
+  "name": "1.0\" Metal Beadlock Wheels & Crawler Tires Set",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 3049,
+  "scale": [
+   "1:18",
+   "1:24"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "Grey",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": 3
+    }
+   ]
+  },
+  "cars": [
+   "Traxxas TRX-4M",
+   "Axial SCX24 (all versions)",
+   "Axial SCX24 – C10 / JLU / Bronco / Deadbolt / Base Camp / 4Runner",
+   "FMS FCX18 / FCX18 II (LC80, Bronco, F-100, K10)",
+   "MJX H18P",
+   "Redcat Ascent-18 / APEX",
+   "Axial UTB18 Capra"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0251",
   "slug": "1-3-metal-beadlock-wheels",
   "added": "2026-12-14",
