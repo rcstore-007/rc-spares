@@ -1,5 +1,52 @@
 [
  {
+  "id": "RC-0256",
+  "slug": "1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires/1-41efd9.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires/2-2bde57.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires/3-33e6ec.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires/4-934331.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires/5-cd892a.jpg"
+  ],
+  "name": "1/14 MJX 14301/14302/14303/14304 Tires [Flat Track Rally Tires]",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1499,
+  "scale": [
+   "1:18"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "Grey",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "White",
+     "price": null,
+     "img": 3
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0255",
   "slug": "1-3-metal-beadlock-wheels-crawler-tires-set-5",
   "added": "2026-12-14",
