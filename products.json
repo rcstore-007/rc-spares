@@ -2444,13 +2444,12 @@
    "images/1-12-1-10-rc-tyres/2-9ac603.jpg",
    "images/1-12-1-10-rc-tyres/3-7b21bb.jpg"
   ],
-  "name": "1/12 & 1/10 Rc Tyres",
+  "name": "1/12 Rc Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1949,
   "scale": [
-   "1:12",
-   "1:10"
+   "1:12"
   ],
   "fits": "",
   "kind": "Upgrade",
@@ -2461,7 +2460,7 @@
    "MJX H12P / H12Y"
   ],
   "fit": "ok",
-  "updated": "2026-12-07"
+  "updated": "2026-12-14"
  },
  {
   "id": "RC-0214",
