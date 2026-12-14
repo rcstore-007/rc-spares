@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0280",
+  "slug": "freedeck-fd24-brushless-motor-and-esc-combo-kit",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/freedeck-fd24-brushless-motor-and-esc-combo-kit/1-185f73.jpg"
+  ],
+  "name": "FreeDeck FD24 brushless motor and ESC combo kit",
+  "brand": "Freedeck",
+  "category": "Motors & ESCs",
+  "price": 6249,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX30"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0279",
   "slug": "zeee-3s-5000mah-hard-case-lipo-battery",
   "added": "2026-12-14",
