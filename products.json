@@ -1,5 +1,50 @@
 [
  {
+  "id": "RC-0269",
+  "slug": "0-7-metal-beadlock-wheels-crawler-tires-set-4",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set-4/1-e3eec0.jpg"
+  ],
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1499,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Bronze",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": [
+   "Axial SCX30"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0268",
   "slug": "1-3-crawler-tires",
   "added": "2026-12-14",
