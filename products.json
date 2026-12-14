@@ -1,5 +1,48 @@
 [
  {
+  "id": "RC-0277",
+  "slug": "1-10-scale-accessories",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-accessories/1-97454f.jpg",
+   "images/1-10-scale-accessories/2-6a592c.jpg"
+  ],
+  "name": "1/10 Scale accessories",
+  "brand": "Generic",
+  "category": "Tools & Accessories",
+  "price": 1679,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Accessory",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": 1
+    }
+   ]
+  },
+  "cars": [
+   "Axial SCX10",
+   "Traxxas TRX-4",
+   "FMS FCX10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0276",
   "slug": "trx4m-clearance-links",
   "added": "2026-12-14",
