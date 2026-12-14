@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0274",
+  "slug": "axial-scx10-iii-3rd-generation-skid-plate",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/axial-scx10-iii-3rd-generation-skid-plate/1-9ba329.jpg"
+  ],
+  "name": "AXIAL SCX10 III 3rd generation skid plate",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 1749,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0273",
   "slug": "x-maxx-motor-4985-1717-motor-cooling-fan",
   "added": "2026-12-14",
