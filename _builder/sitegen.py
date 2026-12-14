@@ -743,8 +743,7 @@ def build_policies(settings):
         ("shipping", "Shipping and delivery", f"""<p>We deliver across India. Orders usually ship within <b>{esc(days)} days</b> after payment is confirmed. The shipping cost is confirmed on WhatsApp before you pay, and we share tracking details once your order is sent.</p>"""),
         ("returns", "Returns, refunds and cancellations", paras(g("returns_policy") or DEFAULT_RETURNS) + """<p>You can cancel an order for a full refund any time before it is shipped. Approved refunds are paid back to the way you paid.</p>"""),
         ("warranty", "Warranty", "<p>Parts are sold without any warranty. If a part arrives damaged, faulty or different from what you ordered, the returns policy above applies.</p>"),
-        ("privacy", "Privacy", f"""<p>We only collect what we need to deliver your order: your name, phone number and delivery address, which you share with us on WhatsApp. We use them to confirm, ship and support your order, and share them only with the courier delivering it. We do not sell your details.</p>
-<p>This website does not use tracking cookies, analytics or ads. Your cart is saved only in your own browser so it is still there when you come back; you can clear it at any time.</p>
+        ("privacy", "Privacy", f"""<p>This website does not use tracking cookies, analytics or ads. Your cart is saved only in your own browser so it is still there when you come back; you can clear it at any time.</p>
 <p>You can ask us to show, correct or delete the details we hold about you by messaging {wa_link}.</p>"""),
         ("contact", "Contact and complaints", f"""<table class="specs">{contact}</table>
 <p><b>Grievance officer:</b> {griev}, reachable on {griev_contact}. We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>"""),
