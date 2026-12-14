@@ -1410,3 +1410,10 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .catban.photo:after{background:linear-gradient(90deg,rgba(14,18,19,.78) 0%,rgba(14,18,19,.45) 32%,rgba(14,18,19,0) 62%),linear-gradient(0deg,rgba(14,18,19,.55) 0%,rgba(14,18,19,0) 55%)!important}
 
 @media (max-width:640px){.catban.photo img{object-position:88% 60%!important}}
+
+/* Category banners: slim strip (6:1). Name sits in the middle of the left side; parts fill the rest */
+.catban.photo{aspect-ratio:6/1!important;align-items:center!important}
+.catban.photo img{object-position:right center!important}
+.catban.photo:after{background:linear-gradient(90deg,rgba(14,18,19,.55) 0%,rgba(14,18,19,.25) 26%,rgba(14,18,19,0) 40%)!important}
+.catban.photo h2{font-size:40px!important;padding:0 32px!important}
+@media (max-width:640px){.catban.photo{aspect-ratio:3/1!important;align-items:flex-end!important}.catban.photo h2{font-size:26px!important;padding:12px 14px!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}.catban.photo:after{background:linear-gradient(0deg,rgba(14,18,19,.7) 0%,rgba(14,18,19,0) 60%)!important}}
