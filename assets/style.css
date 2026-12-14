@@ -1402,3 +1402,11 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 
 /* Category circles: the picture is a prepared square, so it fills the circle exactly */
 .cat .ci img,#tiles .cat .ci img{width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important;border-radius:50%;mix-blend-mode:multiply}
+/* photo banners keep the picture's own 3:1 shape; on phones show the right side, where the part is */
+.catban.photo{min-height:0!important;aspect-ratio:3/1}
+.catban.photo img{object-position:center 60%}
+@media (max-width:620px){.catban.photo{aspect-ratio:2/1}}
+/* banner photos: a soft shade on the left and bottom so the white name reads on any photo */
+.catban.photo:after{background:linear-gradient(90deg,rgba(14,18,19,.78) 0%,rgba(14,18,19,.45) 32%,rgba(14,18,19,0) 62%),linear-gradient(0deg,rgba(14,18,19,.55) 0%,rgba(14,18,19,0) 55%)!important}
+
+@media (max-width:640px){.catban.photo img{object-position:88% 60%!important}}
