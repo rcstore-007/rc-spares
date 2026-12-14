@@ -1,5 +1,45 @@
 [
  {
+  "id": "RC-0270",
+  "slug": "scx30-servo-horn",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/scx30-servo-horn/1-4954d2.jpg"
+  ],
+  "name": "Scx30 Servo Horn",
+  "brand": "Generic",
+  "category": "Servos",
+  "price": 449,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": [
+   "Axial SCX30"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0269",
   "slug": "0-7-metal-beadlock-wheels-crawler-tires-set-4",
   "added": "2026-12-14",
