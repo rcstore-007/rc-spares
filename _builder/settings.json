@@ -78,7 +78,7 @@
    "name": "JJRC C8801 / C8809 / C8823",
    "scale": "1:18",
    "pattern": "\\bc88(01|09|23)\\b",
-   "photo": "images/cars/jjrc-c8801-c8809-c8823-a2b1a0.jpg"
+   "photo": "images/cars/jjrc-c8801-c8809-c8823-725411.jpg"
   },
   {
    "name": "MJX Hyper Go 1/16 & 1/14",
@@ -177,7 +177,7 @@
  "site_url": "https://rcstore-007.github.io/rc-spares/",
  "category_images": {
   "Motors & ESCs": "images/_categories/motors-escs-3891bd.jpg",
-  "Tyres & Wheels": "images/_categories/tyres-wheels-b76480.jpg",
+  "Tyres & Wheels": "images/_categories/tyres-wheels-5e71b5.jpg",
   "Shocks": "images/_categories/shocks-edc076.jpg",
   "Batteries & Chargers": "images/_categories/batteries-chargers-803f33.jpg",
   "Winch": "images/_categories/winch-b7ee86.jpg",
