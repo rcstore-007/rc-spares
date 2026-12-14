@@ -1,5 +1,50 @@
 [
  {
+  "id": "RC-0276",
+  "slug": "trx4m-clearance-links",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/trx4m-clearance-links/1-8b97ae.jpg"
+  ],
+  "name": "TRX4M Clearance links",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 1998,
+  "scale": [
+   "1:18"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Silver",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": [
+   "Traxxas TRX-4M"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0275",
   "slug": "24mm-25mm-hexagon-socket",
   "added": "2026-12-14",
