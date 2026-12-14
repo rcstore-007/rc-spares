@@ -1,5 +1,54 @@
 [
  {
+  "id": "RC-0257",
+  "slug": "0-7-metal-beadlock-wheels-crawler-tires-set",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set/1-825250.jpg",
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set/2-5bfe98.jpg",
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set/3-e8a871.jpg",
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set/4-e70531.jpg",
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set/5-af9956.jpg"
+  ],
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 2149,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Red",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "Bronze",
+     "price": null,
+     "img": 3
+    },
+    {
+     "name": "Black",
+     "price": null,
+     "img": 1
+    }
+   ]
+  },
+  "cars": [
+   "Axial SCX30"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0256",
   "slug": "1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires",
   "added": "2026-12-14",
