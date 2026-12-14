@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0279",
+  "slug": "zeee-3s-5000mah-hard-case-lipo-battery",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/zeee-3s-5000mah-hard-case-lipo-battery/1-2f70c1.jpg"
+  ],
+  "name": "Zeee 3s 5000mah Hard Case Lipo battery",
+  "brand": "Zeee",
+  "category": "Batteries & Chargers",
+  "price": 3999,
+  "scale": [
+   "1:10",
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0278",
   "slug": "1-7-desert-truck-udr-mojave-tires",
   "added": "2026-12-14",
