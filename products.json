@@ -1,5 +1,52 @@
 [
  {
+  "id": "RC-0260",
+  "slug": "1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2/1-98fc42.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2/2-b115ff.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2/3-fd6c25.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2/4-21a55c.jpg",
+   "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2/5-6baccd.jpg"
+  ],
+  "name": "1/14 MJX 14301/14302/14303/14304 Tires [Flat Track Rally Tires]",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1499,
+  "scale": [
+   "1:18"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "Grey",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "White",
+     "price": null,
+     "img": 3
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0259",
   "slug": "1-3-rock-crawler-tires",
   "added": "2026-12-14",
