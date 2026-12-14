@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0271",
+  "slug": "traxxas-mini-maxx-mini-xrt-chassis-dust-cover",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/traxxas-mini-maxx-mini-xrt-chassis-dust-cover/1-12461c.jpg",
+   "images/traxxas-mini-maxx-mini-xrt-chassis-dust-cover/2-31b813.jpg",
+   "images/traxxas-mini-maxx-mini-xrt-chassis-dust-cover/3-2f2428.jpg"
+  ],
+  "name": "Traxxas Mini Maxx/Mini Xrt Chassis Dust Cover",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 2199,
+  "scale": [
+   "1:16"
+  ],
+  "fits": "",
+  "kind": "Accessory",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0270",
   "slug": "scx30-servo-horn",
   "added": "2026-12-14",
