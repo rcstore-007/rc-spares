@@ -1,5 +1,28 @@
 [
  {
+  "id": "RC-0272",
+  "slug": "arrma-1-8-mojave-dust-cover",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/arrma-1-8-mojave-dust-cover/1-e0ac21.jpg"
+  ],
+  "name": "Arrma 1/8 Mojave Dust Cover",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 2299,
+  "scale": [
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "Accessory",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0271",
   "slug": "traxxas-mini-maxx-mini-xrt-chassis-dust-cover",
   "added": "2026-12-14",
