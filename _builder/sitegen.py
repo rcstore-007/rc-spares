@@ -54,7 +54,7 @@ def asset_v(name):
 CATEGORIES = ["Motors & ESCs", "Tyres & Wheels", "Shocks", "Batteries & Chargers",
               "Gears & Drivetrain", "Servos", "Lights", "Winch",
               "Radios & Receivers", "Tools & Accessories"]
-SCALES = ["1:30", "1:24", "1:18", "1:16", "1:15", "1:14", "1:12", "1:10", "1:8", "1:7", "1:5"]
+SCALES = ["1:30", "1:24", "1:18", "1:16", "1:14", "1:12", "1:10", "1:8", "1:7"]
 
 
 def esc(s):
@@ -1043,6 +1043,8 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
     global ACTIVE_CARS, CAR_LINKS
     ACTIVE_CARS = cars_list(settings)
     CAR_LINKS = load_car_links()
+    # scales that are no longer offered (e.g. 1:5, 1:15) are dropped from every part
+    products = [dict(p, scale=[x for x in (p.get("scale") or []) if x in SCALES]) if p.get("scale") else p for p in products]
     site = Path(site_dir)
     (site / "parts").mkdir(parents=True, exist_ok=True)
     (site / "images").mkdir(parents=True, exist_ok=True)
