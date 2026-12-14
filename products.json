@@ -1,5 +1,53 @@
 [
  {
+  "id": "RC-0265",
+  "slug": "1-8-rc-4068-4274-4268-brushless-motor-cooling-fan-2",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/1-8-rc-4068-4274-4268-brushless-motor-cooling-fan-2/1-dd252a.jpg"
+  ],
+  "name": "1/8 RC 4068/4274/4268 brushless motor cooling fan",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 1998,
+  "scale": [
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Blue",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Green",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0264",
   "slug": "1-8-rc-4068-4274-4268-brushless-motor-cooling-fan",
   "added": "2026-12-14",
