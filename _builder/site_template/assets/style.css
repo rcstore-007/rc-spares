@@ -1399,3 +1399,6 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .stepper>span{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:600;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stepper>span>span{color:var(--acc)}
 @media (max-width:620px){.stepper{grid-template-columns:36px 1fr 36px;border-radius:8px}.stepper button{min-height:36px;font-size:18px}.stepper>span{font-size:12.5px}.addw{margin-top:6px}}
+
+/* Category circles: the picture is a prepared square, so it fills the circle exactly */
+.cat .ci img,#tiles .cat .ci img{width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important;border-radius:50%;mix-blend-mode:multiply}
