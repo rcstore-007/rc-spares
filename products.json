@@ -1,5 +1,50 @@
 [
  {
+  "id": "RC-0262",
+  "slug": "0-7-metal-beadlock-wheels-crawler-tires-set-2",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set-2/1-9afe8d.jpg"
+  ],
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 2149,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Bronze",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": [
+   "Axial SCX30"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0261",
   "slug": "traxxas-1-10-maxx-v2-0-skid-plates",
   "added": "2026-12-14",
