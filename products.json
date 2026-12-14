@@ -1,5 +1,44 @@
 [
  {
+  "id": "RC-0275",
+  "slug": "24mm-25mm-hexagon-socket",
+  "added": "2026-12-14",
+  "pop": 5,
+  "images": [
+   "images/24mm-25mm-hexagon-socket/1-cbd570.jpg",
+   "images/24mm-25mm-hexagon-socket/2-8aab92.jpg"
+  ],
+  "name": "24MM/25MM hexagon socket",
+  "brand": "Generic",
+  "category": "Tools & Accessories",
+  "price": 1799,
+  "scale": [
+   "1:5"
+  ],
+  "fits": "",
+  "kind": "Accessory",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Blue",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-14"
+ },
+ {
   "id": "RC-0274",
   "slug": "axial-scx10-iii-3rd-generation-skid-plate",
   "added": "2026-12-14",
