@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0304",
+  "slug": "2-2-metal-beadlock-wheels",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/2-2-metal-beadlock-wheels/1-e2dc25.jpg",
+   "images/2-2-metal-beadlock-wheels/2-b1d622.jpg"
+  ],
+  "name": "2.2\" Metal Beadlock Wheels",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 3299,
+  "scale": [
+   "1:8",
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0303",
   "slug": "1-10-scale-tow-hooks",
   "added": "2026-12-15",
