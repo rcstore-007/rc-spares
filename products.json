@@ -1,5 +1,50 @@
 [
  {
+  "id": "RC-0308",
+  "slug": "1-8-scale-basher-wheels",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-8-scale-basher-wheels/1-cfcaa5.jpg",
+   "images/1-8-scale-basher-wheels/2-22f419.jpg",
+   "images/1-8-scale-basher-wheels/3-8d7a03.jpg"
+  ],
+  "name": "1/8 Scale Basher wheels",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 5998,
+  "scale": [
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Design",
+   "options": [
+    {
+     "name": "1",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "2",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "3",
+     "price": null,
+     "img": 2
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0307",
   "slug": "1-10-scale-540-550-3650-motor-cooling-fan",
   "added": "2026-12-15",
