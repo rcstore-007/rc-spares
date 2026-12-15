@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0300",
+  "slug": "hobbywing-ubec-2-6s-v2-new-model-fully-waterproof",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/hobbywing-ubec-2-6s-v2-new-model-fully-waterproof/1-bdb71e.jpg"
+  ],
+  "name": "Hobbywing Ubec 2~6S V2 New Model Fully Waterproof",
+  "brand": "Hobbywing",
+  "category": "Servos",
+  "price": 2499,
+  "scale": [
+   "1:10",
+   "1:12",
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0299",
   "slug": "car-ride-height-and-chassis-geometry-gauge",
   "added": "2026-12-15",
