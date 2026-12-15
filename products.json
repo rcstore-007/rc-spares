@@ -1,5 +1,76 @@
 [
  {
+  "id": "RC-0298",
+  "slug": "1-10-scale-driveshafts",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-driveshafts/1-8ac960.jpg",
+   "images/1-10-scale-driveshafts/2-fbd31f.jpg",
+   "images/1-10-scale-driveshafts/3-cc73e5.jpg",
+   "images/1-10-scale-driveshafts/4-f23658.jpg",
+   "images/1-10-scale-driveshafts/5-73b2f1.jpg",
+   "images/1-10-scale-driveshafts/6-e36758.jpg",
+   "images/1-10-scale-driveshafts/7-aad4c9.jpg"
+  ],
+  "name": "1/10 Scale Driveshafts",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 599,
+  "scale": [
+   "1:7",
+   "1:8",
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Size",
+   "options": [
+    {
+     "name": "81-101mm",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "88-115mm",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "97-130mm",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "108-145mm",
+     "price": null,
+     "img": 3
+    },
+    {
+     "name": "115-165mm",
+     "price": null,
+     "img": 4
+    },
+    {
+     "name": "110-138mm",
+     "price": null,
+     "img": 5
+    },
+    {
+     "name": "122-151mm",
+     "price": null,
+     "img": 6
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0297",
   "slug": "1-10-scale-metal-driveshafts",
   "added": "2026-12-15",
