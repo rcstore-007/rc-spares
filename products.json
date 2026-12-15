@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0315",
+  "slug": "1-10-scale-basher-wheels-2",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-basher-wheels-2/1-38595f.jpg",
+   "images/1-10-scale-basher-wheels-2/2-31eae9.jpg"
+  ],
+  "name": "1/10 Scale Basher wheels",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 3199,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0314",
   "slug": "1-7-desert-truck-udr-mojave-tires-2",
   "added": "2026-12-15",
