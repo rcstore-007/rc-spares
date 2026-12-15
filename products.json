@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0306",
+  "slug": "2-2-metal-beadlock-wheels-2",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/2-2-metal-beadlock-wheels-2/1-e5fd51.jpg",
+   "images/2-2-metal-beadlock-wheels-2/2-8150e0.jpg",
+   "images/2-2-metal-beadlock-wheels-2/3-8cb98c.jpg"
+  ],
+  "name": "2.2\" Metal Beadlock Wheels",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 3898,
+  "scale": [
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0305",
   "slug": "1-10-scale-u-shaped-hook-with-metal-chain",
   "added": "2026-12-15",
