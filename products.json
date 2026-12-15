@@ -1,5 +1,46 @@
 [
  {
+  "id": "RC-0312",
+  "slug": "1-7-1-8-flat-rally-tire",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-7-1-8-flat-rally-tire/1-4ac536.jpg",
+   "images/1-7-1-8-flat-rally-tire/2-381317.jpg",
+   "images/1-7-1-8-flat-rally-tire/3-22821a.jpg"
+  ],
+  "name": "1/7&1/8 Flat Rally Tire",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 2999,
+  "scale": [
+   "1:7",
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "White",
+     "price": null,
+     "img": 1
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0311",
   "slug": "1-10-rally-tire",
   "added": "2026-12-15",
