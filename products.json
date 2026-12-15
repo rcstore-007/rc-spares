@@ -1,5 +1,45 @@
 [
  {
+  "id": "RC-0309",
+  "slug": "1-10-scale-basher-wheels",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-basher-wheels/1-2af001.jpg",
+   "images/1-10-scale-basher-wheels/2-5f581b.jpg",
+   "images/1-10-scale-basher-wheels/3-712fd8.jpg"
+  ],
+  "name": "1/10 Scale Basher wheels",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 3899,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "White",
+     "price": null,
+     "img": 1
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0308",
   "slug": "1-8-scale-basher-wheels",
   "added": "2026-12-15",
