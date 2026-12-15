@@ -1,5 +1,38 @@
 [
  {
+  "id": "RC-0302",
+  "slug": "rc-tool-kit",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/rc-tool-kit/1-397940.jpg",
+   "images/rc-tool-kit/2-328bd5.jpg",
+   "images/rc-tool-kit/3-b71d3c.jpg",
+   "images/rc-tool-kit/4-672dc6.jpg"
+  ],
+  "name": "RC Tool Kit",
+  "brand": "Generic",
+  "category": "Tools & Accessories",
+  "price": 8399,
+  "scale": [
+   "1:7",
+   "1:18",
+   "1:24",
+   "1:8",
+   "1:10",
+   "1:12",
+   "1:14",
+   "1:16"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0301",
   "slug": "skyrc-gsm020-gnss-performance-analyzer-new-plug-version",
   "added": "2026-12-15",
