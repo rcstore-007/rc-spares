@@ -1,5 +1,37 @@
 [
  {
+  "id": "RC-0288",
+  "slug": "sense-innovations-s10-10-channel-transmitter",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/sense-innovations-s10-10-channel-transmitter/1-aa41bd.jpg",
+   "images/sense-innovations-s10-10-channel-transmitter/2-a766c2.jpg"
+  ],
+  "name": "Sense Innovations S10 10- channel Transmitter",
+  "brand": "Sense",
+  "category": "Radios & Receivers",
+  "price": 13599,
+  "scale": [
+   "1:7",
+   "1:18",
+   "1:8",
+   "1:24",
+   "1:10",
+   "1:30",
+   "1:12",
+   "1:14",
+   "1:16"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0287",
   "slug": "0-7-metal-beadlock-wheels-crawler-tires-set-5",
   "added": "2026-12-15",
