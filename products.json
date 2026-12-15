@@ -1,5 +1,34 @@
 [
  {
+  "id": "RC-0291",
+  "slug": "1-9-metal-beadlock-wheels-crawler-tires-set",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-9-metal-beadlock-wheels-crawler-tires-set/1-75ca33.jpg",
+   "images/1-9-metal-beadlock-wheels-crawler-tires-set/2-32ea57.jpg"
+  ],
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 5599,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX10",
+   "FMS FCX10",
+   "Traxxas TRX-4",
+   "Redcat Vertex-10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0290",
   "slug": "1-10-scale-rc-monster-truck-wheels-and-tires",
   "added": "2026-12-15",
