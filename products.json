@@ -1,5 +1,28 @@
 [
  {
+  "id": "RC-0307",
+  "slug": "1-10-scale-540-550-3650-motor-cooling-fan",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-540-550-3650-motor-cooling-fan/1-5b4b11.jpg"
+  ],
+  "name": "1/10 Scale 540/550 3650 Motor Cooling Fan",
+  "brand": "Pyfore",
+  "category": "Motors & ESCs",
+  "price": 669,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0306",
   "slug": "2-2-metal-beadlock-wheels-2",
   "added": "2026-12-15",
