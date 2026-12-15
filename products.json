@@ -1,5 +1,77 @@
 [
  {
+  "id": "RC-0297",
+  "slug": "1-10-scale-metal-driveshafts",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-metal-driveshafts/1-e33f6e.jpg",
+   "images/1-10-scale-metal-driveshafts/2-95cfee.jpg",
+   "images/1-10-scale-metal-driveshafts/3-3ca83f.jpg",
+   "images/1-10-scale-metal-driveshafts/4-1759c6.jpg",
+   "images/1-10-scale-metal-driveshafts/5-cd4ab5.jpg",
+   "images/1-10-scale-metal-driveshafts/6-345b3e.jpg",
+   "images/1-10-scale-metal-driveshafts/7-a1ef5e.jpg",
+   "images/1-10-scale-metal-driveshafts/8-8b2e04.jpg"
+  ],
+  "name": "1/10 Scale Metal Driveshafts",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 599,
+  "scale": [
+   "1:7",
+   "1:8",
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Size",
+   "options": [
+    {
+     "name": "65-77mm",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "67-79mm",
+     "price": null,
+     "img": 3
+    },
+    {
+     "name": "76-96mm",
+     "price": null,
+     "img": 4
+    },
+    {
+     "name": "82-105mm",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "101-142mm",
+     "price": null,
+     "img": 5
+    },
+    {
+     "name": "116-170mm",
+     "price": null,
+     "img": 6
+    },
+    {
+     "name": "121-175mm",
+     "price": null,
+     "img": 7
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0296",
   "slug": "rc-car-metal-cooling-fan",
   "added": "2026-12-15",
