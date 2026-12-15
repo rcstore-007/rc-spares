@@ -1,5 +1,32 @@
 [
  {
+  "id": "RC-0287",
+  "slug": "0-7-metal-beadlock-wheels-crawler-tires-set-5",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set-5/1-1df63a.jpg",
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set-5/2-24af3d.jpg",
+   "images/0-7-metal-beadlock-wheels-crawler-tires-set-5/3-d311b5.jpg"
+  ],
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "brand": "Redspider",
+  "category": "Tyres & Wheels",
+  "price": 2299,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX30"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0286",
   "slug": "led-roof-light-bar",
   "added": "2026-12-15",
