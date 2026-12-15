@@ -1,5 +1,63 @@
 [
  {
+  "id": "RC-0314",
+  "slug": "1-7-desert-truck-udr-mojave-tires-2",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-7-desert-truck-udr-mojave-tires-2/1-e333a7.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires-2/2-087082.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires-2/3-1c7b03.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires-2/4-663160.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires-2/5-f4476a.jpg",
+   "images/1-7-desert-truck-udr-mojave-tires-2/6-c8c0de.jpg"
+  ],
+  "name": "1/7 Desert truck / UDR / Mojave tires",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 5499,
+  "scale": [
+   "1:7"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Design",
+   "options": [
+    {
+     "name": "1",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "2",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "3",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "4",
+     "price": null,
+     "img": 3
+    },
+    {
+     "name": "5",
+     "price": null,
+     "img": 4
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0313",
   "slug": "1-7-1-8-rally-tire",
   "added": "2026-12-15",
