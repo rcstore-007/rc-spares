@@ -286,6 +286,7 @@
     var bits=[];if(state.car)bits.push(state.car);if(state.cat!=='All')bits.push(state.cat);if(state.scale!=='All')bits.push(state.scale+' scale');
     var mine=[],uni=[],other=[];
     if(state.car){l.forEach(function(p){if(madeFor(p))mine.push(p);else if(p.models&&p.models.length)other.push(p);else uni.push(p);});l=mine.concat(uni,other);}
+    if(state.car){if(mine.length)bits.push(mine.length+' made for this car');if(uni.length)bits.push(uni.length+' universal '+carScale()+(uni.length===1?' part':' parts'));if(other.length)bits.push(other.length+' for other '+carScale()+' cars');}
     $('countLine').textContent=bits.length?bits.join(' · '):'All parts';
     if($('shopTitle'))$('shopTitle').textContent=state.car?state.car.replace(/\s*\(all versions\)$/,'')+(state.cat!=='All'?' · '+state.cat:''):(state.cat!=='All'?state.cat:'All parts');
     $('clearF').hidden=!(state.cat!=='All'||state.scale!=='All'||state.brand!=='All'||state.q||state.car||state.size);

@@ -411,7 +411,7 @@ def build_index(settings, products):
     base = site_url(settings)
     title = f"{pub['name']} – RC Car Parts & Upgrades in India"
     desc = (f"RC car parts and upgrades in India: motors, ESCs, tyres, shocks, batteries, servos, lights "
-            f"and winches for 1:30 to 1:5 scale. Order on WhatsApp, usually ships within {pub['delivery']} days.")
+            f"and winches for 1:30 to 1:7 scale. Order on WhatsApp, usually ships within {pub['delivery']} days.")
     ld = {"@context": "https://schema.org", "@type": "Store", "name": pub["name"],
           "description": desc, "currenciesAccepted": "INR", "areaServed": "IN"}
     if base:
