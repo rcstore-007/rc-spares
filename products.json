@@ -1,5 +1,28 @@
 [
  {
+  "id": "RC-0316",
+  "slug": "traxxas-x-maxx-skid-plate",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/traxxas-x-maxx-skid-plate/1-d3ab28.jpg"
+  ],
+  "name": "Traxxas X maxx Skid plate",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 4999,
+  "scale": [
+   "1:7"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0315",
   "slug": "1-10-scale-basher-wheels-2",
   "added": "2026-12-15",
