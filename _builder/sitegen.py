@@ -57,6 +57,19 @@ CATEGORIES = ["Motors & ESCs", "Tyres & Wheels", "Shocks", "Batteries & Chargers
 SCALES = ["1:30", "1:24", "1:18", "1:16", "1:14", "1:12", "1:10", "1:8", "1:7"]
 
 
+def site_scales(sc):
+    """Scales a part is shown under. No scale, or 5+ scales, means it fits every scale.
+    A part tagged for both bigger (1:12 or larger) and smaller (1:18 or smaller) cars also fits
+    the 1:14 and 1:16 sizes in between, which were added after most parts were tagged."""
+    sc = [x for x in (sc or []) if x in SCALES]
+    if len(sc) == 0 or len(sc) >= 5:
+        return list(SCALES)
+    d = [int(x.split(":")[1]) for x in sc]
+    if min(d) <= 12 and max(d) >= 18:
+        sc = sc + [x for x in ("1:16", "1:14") if x not in sc]
+    return [x for x in SCALES if x in sc]
+
+
 def esc(s):
     return html.escape(str(s if s is not None else ""), quote=True)
 
@@ -1043,7 +1056,7 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
     ACTIVE_CARS = cars_list(settings)
     CAR_LINKS = load_car_links()
     # scales that are no longer offered (e.g. 1:5, 1:15) are dropped from every part
-    products = [dict(p, scale=[x for x in (p.get("scale") or []) if x in SCALES]) if p.get("scale") else p for p in products]
+    products = [dict(p, scale=site_scales(p.get("scale"))) for p in products]
     site = Path(site_dir)
     (site / "parts").mkdir(parents=True, exist_ok=True)
     (site / "images").mkdir(parents=True, exist_ok=True)
