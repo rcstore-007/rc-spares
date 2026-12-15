@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0289",
+  "slug": "sense-innovations-ess-one-engine-sound-system",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/sense-innovations-ess-one-engine-sound-system/1-75eb54.jpg",
+   "images/sense-innovations-ess-one-engine-sound-system/2-c327cb.jpg"
+  ],
+  "name": "Sense Innovations ESS-ONE+  Engine Sound System",
+  "brand": "Sense",
+  "category": "Tools & Accessories",
+  "price": 6099,
+  "scale": [
+   "1:10",
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0288",
   "slug": "sense-innovations-s10-10-channel-transmitter",
   "added": "2026-12-15",
