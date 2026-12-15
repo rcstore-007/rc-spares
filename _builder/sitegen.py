@@ -536,7 +536,7 @@ def fit_for(p):
     has = lambda w: (" " + w + " ") in name or (" " + w + "s ") in name or (len(w) > 4 and w in name)
     if has("motor") and (has("esc") or has("combo")):
         return "motoresc", "Motor and speed controller"
-    allowed = {"Servos": ("servo", "steering", "servohorn"), "Batteries & Chargers": ("battery",), "Lights": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights",), "Winch": ("winch",),
+    allowed = {"Servos": ("servo", "steering", "servohorn"), "Batteries & Chargers": ("battery",), "Lights": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights", "sound", "electronics"), "Winch": ("winch",),
                "Radios & Receivers": ("radio", "receiver", "antenna"), "Motors & ESCs": ("motor", "esc", "motoresc", "electronics", "fan", "pinion", "sound"),
                "Shocks": ("shocks", "towers"),
                "Tools & Accessories": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights", "body", "interior", "rack", "spare", "posts", "winch", "bumper", "electronics", "sound", "chassis", "receiver", "antenna", "weights", "bearings", "fan")}.get(cat)

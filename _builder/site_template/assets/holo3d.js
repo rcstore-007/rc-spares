@@ -53,6 +53,21 @@
   };
 
   /* ---------- the crawler (units ≈ cm, 1:10 scale; x forward, y up, z sideways) ---------- */
+  // a toothed gear: outline with trapezoid teeth on both faces, tips joined across the face width
+  function gear(m, k, c, ro, rr, n, w) {
+    [0, w].forEach(function (dz) {
+      var pts = [];
+      for (var t = 0; t < n; t++) {
+        var a = t / n * TAU, st = TAU / n;
+        pts.push([c[0] + Math.cos(a) * rr, c[1] + Math.sin(a) * rr, c[2] + dz]);
+        pts.push([c[0] + Math.cos(a + st * 0.2) * ro, c[1] + Math.sin(a + st * 0.2) * ro, c[2] + dz]);
+        pts.push([c[0] + Math.cos(a + st * 0.5) * ro, c[1] + Math.sin(a + st * 0.5) * ro, c[2] + dz]);
+        pts.push([c[0] + Math.cos(a + st * 0.7) * rr, c[1] + Math.sin(a + st * 0.7) * rr, c[2] + dz]);
+      }
+      m.poly(k, pts, true);
+    });
+    for (var t2 = 0; t2 < n; t2++) { var a2 = (t2 + 0.35) / n * TAU; m.seg(k, [c[0] + Math.cos(a2) * ro, c[1] + Math.sin(a2) * ro, c[2]], [c[0] + Math.cos(a2) * ro, c[1] + Math.sin(a2) * ro, c[2] + w]); }
+  }
   function buildCrawler() {
     var m = new Model(), R = 5.6, W = 4.6, WB = 15.6, TR = 11.2, AH = R;
     var wheels = [[WB, AH, TR], [WB, AH, -TR], [-WB, AH, TR], [-WB, AH, -TR]];
@@ -94,8 +109,13 @@
     // axles: pumpkin (diff) with cover bolts, tubes, knuckles / C-hubs at the front, lockouts at the rear
     [WB, -WB].forEach(function (x) {
       var front = x > 0, pz = 1.6;
-      m.tube('diff', [x - 2.2, AH, pz], [x + 2.2, AH, pz], 2.3, 18, 3);
-      m.poly('diff', ring([x, AH, pz + 2.1], 'z', 1.5, 16, 0), true);
+      // pumpkin: a squashed sphere around the diff, made of rings in two directions
+      for (var pr = -4; pr <= 4; pr += 2) { var pzz = pz + pr * 0.55, rr2 = Math.sqrt(Math.max(0, 1 - Math.pow(pr / 4.6, 2))) * 2.5; m.poly('diff', ring([x, AH, pzz], 'z', rr2, 22, 0), true); }
+      for (var pm = 0; pm < 4; pm++) { var mer = []; for (var pq = 0; pq <= 16; pq++) { var th = -Math.PI / 2 + pq / 16 * Math.PI; mer.push([x + Math.cos(pm / 4 * Math.PI) * Math.cos(th) * 2.5, AH + Math.sin(pm / 4 * Math.PI) * Math.cos(th) * 2.5, pz + Math.sin(th) * 2.5]); } m.poly('diff', mer, false); }
+      m.poly('diff', ring([x, AH, pz + 2.1], 'z', 1.5, 16, 0), true); m.poly('diff', ring([x, AH, pz + 2.35], 'z', 1.5, 16, 0), true);
+      // ring gear and spider gears seen through the housing
+      m.poly('diff', ring([x, AH, pz + 0.9], 'z', 1.7, 30, 0), true);
+      for (var rg = 0; rg < 30; rg++) { var rga = rg / 30 * TAU; m.seg('diff', [x + Math.cos(rga) * 1.7, AH + Math.sin(rga) * 1.7, pz + 0.9], [x + Math.cos(rga) * 1.45, AH + Math.sin(rga) * 1.45, pz + 1.3]); }
       for (var db = 0; db < 6; db++) m.poly('diff', ring([x + Math.cos(db / 6 * TAU) * 1.15, AH + Math.sin(db / 6 * TAU) * 1.15, pz + 2.15], 'z', 0.12, 5, 0), true);
       m.tube('axles', [x, AH, pz - 2.3], [x, AH, -TR + W / 2 + 1.2], 0.75, 10, 3);
       m.tube('axles', [x, AH, pz + 2.3], [x, AH, TR - W / 2 - 1.2], 0.75, 10, 3);
@@ -103,6 +123,9 @@
         var kz = s * (TR - W / 2 - 1.0);
         if (front) {
           m.box('knuckles', [x, AH, kz], 1.6, 3.4, 1.4); m.tube('knuckles', [x, AH + 1.7, kz], [x - 1.6, AH + 2.0, kz], 0.25, 6, 2);
+          m.poly('knuckles', ring([x, AH, kz + s * 0.71], 'z', 0.75, 14, 0), true);                                   // spindle boss
+          [1.9, -1.9].forEach(function (dy) { m.tube('knuckles', [x, AH + dy, kz - s * 1.1], [x, AH + dy * 1.05, kz], 0.28, 6, 2); m.poly('knuckles', ring([x, AH + dy * 1.12, kz - s * 0.55], 'y', 0.3, 8, 0), true); });
+          m.poly('knuckles', ring([x - 1.6, AH + 2.0, kz], 'y', 0.35, 8, 0), true);
           m.box('knuckles', [x, AH, kz - s * 1.1], 2.2, 4.4, 0.5);                                   // C-hub
           m.poly('bearings', ring([x, AH, kz - s * 0.2], 'z', 0.7, 14, 0), true);
         } else m.tube('axles', [x, AH, kz - s * 0.4], [x, AH, kz + s * 0.4], 1.0, 10, 2);
@@ -141,18 +164,31 @@
     m.box('skid', [0, 7.0, 0], 9, 1.0, 6.2);
     m.poly('skid', [[-4.5, 6.5, 3.1], [-6, 7.6, 2.6], [-6, 7.6, -2.6], [-4.5, 6.5, -3.1]], false); m.poly('skid', [[4.5, 6.5, 3.1], [6, 7.6, 2.6], [6, 7.6, -2.6], [4.5, 6.5, -3.1]], false);
     [[-3, 2], [3, 2], [-3, -2], [3, -2]].forEach(function (b) { m.poly('skid', ring([b[0], 6.48, b[1]], 'y', 0.22, 6, 0), true); });
+    // front skid plate under the nose of the chassis, with lightening holes
+    var fs = [[19.2, 9.4, 3.4], [23.6, 8.3, 3.0], [23.6, 8.3, -3.0], [19.2, 9.4, -3.4]];
+    m.poly('skid', fs, true); m.poly('skid', fs.map(function (q) { return [q[0], q[1] - 0.35, q[2]]; }), true);
+    fs.forEach(function (q) { m.seg('skid', q, [q[0], q[1] - 0.35, q[2]]); });
+    [[20.4, 2], [20.4, 0], [20.4, -2], [22.3, 1], [22.3, -1]].forEach(function (h) { m.poly('skid', ring([h[0], 9.1 - (h[0] - 19.2) * 0.25, h[1]], 'y', 0.38, 10, 0), true); });
+    // diff guards: curved plates hugging the bottom of each axle pumpkin
+    [WB, -WB].forEach(function (x) {
+      [-1.9, 1.9].forEach(function (dx) { var arc = []; for (var a = 0; a <= 12; a++) { var an = Math.PI * 1.15 + a / 12 * Math.PI * 0.7; arc.push([x + dx, AH + Math.sin(an) * 2.85, 1.6 + Math.cos(an) * 2.85]); } m.poly('skid', arc, false); });
+      for (var a = 0; a <= 12; a += 2) { var an = Math.PI * 1.15 + a / 12 * Math.PI * 0.7; m.seg('skid', [x - 1.9, AH + Math.sin(an) * 2.85, 1.6 + Math.cos(an) * 2.85], [x + 1.9, AH + Math.sin(an) * 2.85, 1.6 + Math.cos(an) * 2.85]); }
+      [-1.2, 1.2].forEach(function (dx) { m.poly('skid', ring([x + dx, AH - 2.85, 1.6], 'y', 0.2, 6, 0), true); });
+    });
     // body posts
     [[18.5, 2.2], [18.5, -2.2], [-18.5, 2.2], [-18.5, -2.2]].forEach(function (p) { m.tube('posts', [p[0], 11.8, p[1]], [p[0], 16.8, p[1]], 0.3, 8, 3); m.poly('posts', ring([p[0], 16.9, p[1]], 'y', 0.5, 8, 0), true); });
     // transmission case with bolts, spur gear (teeth + slipper), pinion gear, motor with can vents and endbell, cooling fan
     m.box('transmission', [0, 9.6, 0], 5.2, 4.4, 4.0);
     [[-2, 7.8], [2, 7.8], [-2, 11.4], [2, 11.4]].forEach(function (b) { m.poly('transmission', ring([b[0], b[1], 2.02], 'z', 0.18, 6, 0), true); });
     var SP = [-0.8, 10.6, 2.6];
-    m.poly('spur', ring(SP, 'z', 2.25, 48, 0), true); m.poly('spur', ring(SP, 'z', 1.95, 48, 0), true); m.poly('spur', ring(add(SP, [0, 0, 0.35]), 'z', 2.25, 48, 0), true);
-    for (var g = 0; g < 24; g++) { var ga = g / 24 * TAU; m.seg('spur', [SP[0] + Math.cos(ga) * 1.95, SP[1] + Math.sin(ga) * 1.95, SP[2]], [SP[0] + Math.cos(ga) * 2.25, SP[1] + Math.sin(ga) * 2.25, SP[2]]); }
+    gear(m, 'spur', SP, 2.25, 1.98, 40, 0.35);
+    m.poly('spur', ring(add(SP, [0, 0, 0.18]), 'z', 1.55, 32, 0), true);
+    for (var g = 0; g < 6; g++) { var ga = g / 6 * TAU; m.poly('spur', ring([SP[0] + Math.cos(ga) * 1.15, SP[1] + Math.sin(ga) * 1.15, SP[2] + 0.36], 'z', 0.22, 8, 0), true); }
     m.poly('spur', ring(add(SP, [0, 0, 0.6]), 'z', 0.9, 12, 0), true); m.poly('spur', ring(add(SP, [0, 0, 0.6]), 'z', 0.35, 6, 0), true);
     var PN = [1.9, 12.25, 2.6];
-    m.poly('pinion', ring(PN, 'z', 0.72, 22, 0), true); m.poly('pinion', ring(PN, 'z', 0.55, 22, 0), true); m.poly('pinion', ring(add(PN, [0, 0, 0.5]), 'z', 0.72, 22, 0), true);
-    for (var pt = 0; pt < 11; pt++) { var pa = pt / 11 * TAU; m.seg('pinion', [PN[0] + Math.cos(pa) * 0.72, PN[1] + Math.sin(pa) * 0.72, PN[2]], [PN[0] + Math.cos(pa) * 0.72, PN[1] + Math.sin(pa) * 0.72, PN[2] + 0.5]); }
+    gear(m, 'pinion', PN, 0.74, 0.54, 13, 0.6);
+    m.poly('pinion', ring(add(PN, [0, 0, 0.6]), 'z', 0.36, 12, 0), true); m.tube('pinion', add(PN, [0, 0, 0.6]), add(PN, [0, 0, 1.0]), 0.36, 12, 2);
+    m.seg('pinion', add(PN, [0, 0.36, 0.8]), add(PN, [0, 0.6, 0.8]));
     m.poly('pinion', ring(add(PN, [0, 0, 0.5]), 'z', 0.18, 6, 0), true);
     m.tube('motor', [1.9, 12.25, -2.2], [1.9, 12.25, -8.2], 1.8, 18, 5);
     m.tube('motor', [1.9, 12.25, -8.2], [1.9, 12.25, -9.0], 1.5, 14, 2);
@@ -184,9 +220,13 @@
     m.tube('steering', [WB - 1.0, AH + 6.4, -4.3], [WB - 1.6, AH + 2.0, -(TR - W / 2 - 1.0)], 0.22, 6, 2);
     m.tube('steering', [WB - 1.6, AH + 2.0, TR - W / 2 - 1.0], [WB - 1.6, AH + 2.0, -(TR - W / 2 - 1.0)], 0.22, 6, 2);
     // battery with strap and lead
-    m.box('battery', [-1.5, 13.2, 0], 10.5, 2.2, 3.6); m.seg('battery', [-6.75, 13.2, 1.8], [3.75, 13.2, 1.8]);
-    m.poly('battery', [[-3.5, 12.1, 1.9], [-3.5, 14.4, 1.9], [-3.5, 14.4, -1.9], [-3.5, 12.1, -1.9]], false);
-    m.poly('battery', [[3.75, 13.6, 0.8], [5.0, 13.9, 0.8], [5.8, 13.6, -0.6]], false);
+    m.box('battery', [-1.5, 13.2, 0], 10.5, 2.2, 3.6); m.box('battery', [-1.5, 13.2, 0], 10.1, 2.4, 3.2);
+    m.seg('battery', [-6.75, 13.2, 1.8], [3.75, 13.2, 1.8]); m.poly('battery', [[-5, 14.31, 1.0], [1.5, 14.31, 1.0], [1.5, 14.31, -1.0], [-5, 14.31, -1.0]], true);
+    m.poly('battery', [[-3.5, 12.0, 1.95], [-3.5, 14.45, 1.95], [-3.5, 14.45, -1.95], [-3.5, 12.0, -1.95]], false);   // strap
+    m.poly('battery', [[-3.0, 12.0, 1.95], [-3.0, 14.45, 1.95], [-3.0, 14.45, -1.95], [-3.0, 12.0, -1.95]], false);
+    [0.6, -0.2].forEach(function (z) { m.poly('battery', [[3.75, 13.4, z], [5.0, 13.8, z], [5.8, 13.5, z - 0.5], [6.6, 13.3, z - 0.9]], false); });   // leads
+    m.box('battery', [7.0, 13.3, -0.6], 0.8, 0.7, 1.4);                                              // plug
+    m.poly('battery', [[3.75, 12.6, -1.2], [4.6, 12.4, -1.6], [5.0, 12.4, -2.4]], false); m.box('battery', [5.0, 12.4, -2.7], 0.4, 0.4, 0.8);
     // body shell: side profile extruded across the width, windows, doors, grille, mirrors, fender flares
     var prof = [[-23, 12.2], [-23, 17.5], [-9, 17.8], [-7.5, 25], [6, 25.2], [10, 19.6], [22.5, 18.4], [24, 15], [24, 12.4]];
     [7.6, -7.6].forEach(function (z) { m.poly('body', prof.map(function (p) { return [p[0], p[1], z]; }), true); });
@@ -212,7 +252,7 @@
     m.box('lightbar', [5.4, 26.5, 0], 1.6, 0.9, 11); m.box('lightbar', [5.4, 26.0, 0], 0.4, 0.4, 9);
     for (var l = -4.5; l <= 4.5; l += 1.5) m.poly('lightbar', ring([6.22, 26.5, l], 'x', 0.33, 10, 0), true);
     // headlights, tail lights, bumper spotlights, rock lights under the chassis
-    [5.6, -5.6].forEach(function (z) { m.poly('headlights', ring([24.05, 16.4, z], 'x', 0.9, 16, 0), true); m.poly('headlights', ring([24.15, 16.4, z], 'x', 0.5, 12, 0), true); });
+    [5.6, -5.6].forEach(function (z) { m.tube('headlights', [23.3, 16.4, z], [24.05, 16.4, z], 1.0, 18, 3); m.poly('headlights', ring([24.15, 16.4, z], 'x', 0.75, 16, 0), true); m.poly('headlights', ring([24.15, 16.4, z], 'x', 0.35, 10, 0), true); for (var hl = 0; hl < 6; hl++) { var ha = hl / 6 * TAU; m.seg('headlights', [24.15, 16.4 + Math.cos(ha) * 0.35, z + Math.sin(ha) * 0.35], [24.15, 16.4 + Math.cos(ha) * 0.75, z + Math.sin(ha) * 0.75]); } });
     [5.8, -5.8].forEach(function (z) { m.poly('taillights', [[-23.05, 14.6, z - 0.8], [-23.05, 16.6, z - 0.8], [-23.05, 16.6, z + 0.8], [-23.05, 14.6, z + 0.8]], true); m.seg('taillights', [-23.05, 15.6, z - 0.8], [-23.05, 15.6, z + 0.8]); });
     [4.2, -4.2].forEach(function (z) { m.tube('spotlights', [25.6, 11.2, z], [26.6, 11.2, z], 0.75, 14, 3); m.poly('spotlights', ring([26.65, 11.2, z], 'x', 0.45, 10, 0), true); m.seg('spotlights', [25.6, 10.4, z], [25.6, 9.9, z]); });
     [[12, 3.6], [12, -3.6], [-12, 3.6], [-12, -3.6]].forEach(function (p) { m.poly('rocklights', ring([p[0], 9.5, p[1]], 'y', 0.55, 12, 0), true); m.poly('rocklights', ring([p[0], 9.45, p[1]], 'y', 0.25, 8, 0), true); });
@@ -227,13 +267,30 @@
     m.poly('bumper', [[25.5, 8.6, 7], [25.5, 8.6, -7], [23.5, 8.0, -6], [23.5, 8.0, 6]], true);
     [5.2, -5.2].forEach(function (z) { m.poly('bumper', ring([25.9, 8.9, z], 'z', 0.45, 10, 0), true); });
     m.tube('bumper', [-24.5, 10.5, 7], [-24.5, 10.5, -7], 0.45, 8, 2); m.poly('bumper', ring([-24.9, 10.0, 0], 'z', 0.5, 10, 0), true);
-    m.box('winch', [24.8, 10.9, 0], 2.2, 2.2, 5.6); m.tube('winch', [25.6, 10.9, 2.0], [25.6, 10.9, -2.0], 1.0, 14, 5);
-    m.poly('winch', [[26.4, 10.2, -0.9], [26.4, 11.6, -0.9], [26.4, 11.6, 0.9], [26.4, 10.2, 0.9]], true);
+    var WX = 25.0, WY = 11.0;
+    m.tube('winch', [WX, WY, 1.6], [WX, WY, -1.6], 0.95, 16, 6);                                   // drum with line wound on it
+    for (var wl = -1.4; wl <= 1.4; wl += 0.35) m.poly('winch', ring([WX, WY, wl], 'z', 1.05, 16, wl * 2), true);
+    [1.7, -1.7].forEach(function (z) { m.poly('winch', ring([WX, WY, z], 'z', 1.45, 20, 0), true); });   // flanges
+    m.tube('winch', [WX, WY, -1.8], [WX, WY, -4.2], 1.0, 16, 4); m.poly('winch', ring([WX, WY, -4.3], 'z', 0.7, 12, 0), true);   // motor
+    m.box('winch', [WX, WY, 2.6], 2.4, 2.4, 1.6);                                                   // gearbox / clutch
+    m.poly('winch', ring([WX, WY, 3.45], 'z', 0.45, 10, 0), true);
+    m.box('winch', [WX, WY - 1.6, 0], 2.0, 0.4, 7.4);                                               // base plate
+    m.poly('winch', [[26.4, 10.2, -0.9], [26.4, 11.8, -0.9], [26.4, 11.8, 0.9], [26.4, 10.2, 0.9]], true);   // fairlead
+    m.seg('winch', [26.45, 10.45, -0.6], [26.45, 10.45, 0.6]); m.seg('winch', [26.45, 11.55, -0.6], [26.45, 11.55, 0.6]);
     m.poly('winch', [[26.4, 10.9, 0], [27.6, 10.2, 0], [28.2, 9.4, 0], [28.2, 8.4, 0]], false);
     m.poly('winch', [[28.2, 8.4, 0], [28.6, 7.9, 0], [28.3, 7.4, 0], [27.8, 7.7, 0]], false);
     // transmitter (shown only for radio parts)
-    m.box('transmitter', [6, 34, 14], 6, 8, 2.2); m.tube('transmitter', [6, 38, 14], [6, 41.5, 14], 0.2, 4, 2); m.poly('transmitter', ring([7.6, 33, 15.2], 'z', 1.3, 16, 0), true);
-    m.tube('transmitter', [4.6, 32, 14], [3.0, 32, 14], 0.5, 8, 2); m.poly('transmitter', [[6, 30, 13], [6.5, 26, 13], [5.5, 26, 13]], true);
+    var TX = [6, 33, 14];
+    m.poly('transmitter', [[2, 36.5, 13], [10, 36.5, 13], [10.5, 33.5, 13], [8, 31.2, 13], [3.5, 31.2, 13], [1.5, 33.5, 13]], true);   // head
+    m.poly('transmitter', [[2, 36.5, 15], [10, 36.5, 15], [10.5, 33.5, 15], [8, 31.2, 15], [3.5, 31.2, 15], [1.5, 33.5, 15]], true);
+    [[2, 36.5], [10, 36.5], [10.5, 33.5], [8, 31.2], [3.5, 31.2], [1.5, 33.5]].forEach(function (q) { m.seg('transmitter', [q[0], q[1], 13], [q[0], q[1], 15]); });
+    m.box('transmitter', [6.6, 36.9, 14], 3.2, 0.6, 1.6);                                            // screen
+    m.poly('transmitter', [[4.2, 31.2, 13.3], [3.2, 25.5, 13.3], [5.2, 25.0, 13.3], [6.4, 31.2, 13.3]], true);   // handle
+    m.poly('transmitter', [[4.2, 31.2, 14.7], [3.2, 25.5, 14.7], [5.2, 25.0, 14.7], [6.4, 31.2, 14.7]], true);
+    m.poly('transmitter', [[7.4, 31.0, 14], [8.6, 29.6, 14], [8.2, 28.8, 14], [7.2, 29.8, 14]], true);   // trigger
+    m.poly('transmitter', ring([10.6, 34.2, 15.7], 'z', 1.6, 24, 0), true); m.poly('transmitter', ring([10.6, 34.2, 15.7], 'z', 1.2, 24, 0), true);   // steering wheel
+    m.seg('transmitter', [10.6, 34.2, 15.0], [10.6, 34.2, 15.7]);
+    m.tube('transmitter', [2.6, 36.5, 14], [2.2, 41.5, 14], 0.22, 6, 2);                          // antenna
     return m;
   }
 
@@ -277,7 +334,7 @@
     allKeys.forEach(function (k) { if (lit[k]) litSegs = litSegs.concat(MODEL.parts[k]); });
     var focus = litSegs.length ? bounds(litSegs) : { c: [0, 12, 0], size: 50 };
     // parts that repeat around the rig (wheels, shocks, links...): zoom on the front one facing us
-    if (litSegs.length && focus.size > 22) {
+    if (litSegs.length && focus.size > 14 && !lit.skid) {
       var near = litSegs.filter(function (s) { return (s[0] + s[3]) > 0 && (s[2] + s[5]) > 0; });
       if (near.length > 12 && bounds(near).size < focus.size * 0.8) focus = bounds(near);
     }
@@ -286,7 +343,7 @@
     var c = focus.c, sideAz = Math.atan2(c[2] || 0.0001, c[0] || 0.0001);
     // stand outside the part, looking in towards the middle of the rig, a little from the front
     var closeAz = (Math.abs(c[0]) + Math.abs(c[2]) < 3) ? -0.75 : Math.atan2(-c[0], -c[2]) + (c[0] >= 0 ? -0.35 : 0.35);
-    var close = { tx: c[0], ty: c[1], tz: c[2], dist: Math.max(30, Math.min(62, focus.size * 2.6 + 16)), f: 1.55, el: c[1] > 20 ? 0.55 : 0.28 };
+    var close = { tx: c[0], ty: c[1], tz: c[2], dist: Math.max(18, Math.min(62, focus.size * 2.6 + 14)), f: 1.55, el: c[1] > 20 ? 0.55 : 0.28 };
     if (keys[0] === 'all') close = wide;
 
     var cv = document.createElement('canvas'); cv.className = 'holo-cv'; el.querySelector('.holo-stage').appendChild(cv);

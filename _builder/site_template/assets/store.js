@@ -253,7 +253,7 @@
     }).join('');
     var b=['All'];P.forEach(function(p){if(p.brand&&b.indexOf(p.brand)<0)b.push(p.brand);});
     b=[b[0]].concat(b.slice(1).sort());
-    if($('carSel'))carOptions($('carSel'),'Any car');
+    if($('carSel'))carOptions($('carSel'),'Any car / custom build');
     if($('carClear'))$('carClear').hidden=!state.car;
     if($('carTiles')){
       var top=CARS.filter(function(c){return !c.parent;});
