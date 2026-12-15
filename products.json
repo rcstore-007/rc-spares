@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0311",
+  "slug": "1-10-rally-tire",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-10-rally-tire/1-783dcf.jpg",
+   "images/1-10-rally-tire/2-62aa92.jpg"
+  ],
+  "name": "1/10 Rally Tire",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 1649,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0310",
   "slug": "hobbywing-fusion-pro-brushless-waterproof-2-in-1-esc-motor-2300kv",
   "added": "2026-12-15",
