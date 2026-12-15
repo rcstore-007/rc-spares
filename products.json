@@ -1,5 +1,31 @@
 [
  {
+  "id": "RC-0299",
+  "slug": "car-ride-height-and-chassis-geometry-gauge",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/car-ride-height-and-chassis-geometry-gauge/1-97aace.jpg"
+  ],
+  "name": "car ride height and chassis geometry gauge",
+  "brand": "Pyfore",
+  "category": "Tools & Accessories",
+  "price": 1399,
+  "scale": [
+   "1:8",
+   "1:10",
+   "1:12",
+   "1:14"
+  ],
+  "fits": "",
+  "kind": "Accessory",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0298",
   "slug": "1-10-scale-driveshafts",
   "added": "2026-12-15",
