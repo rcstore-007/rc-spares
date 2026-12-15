@@ -1,5 +1,48 @@
 [
  {
+  "id": "RC-0317",
+  "slug": "42mm-motor-cooling-fan",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/42mm-motor-cooling-fan/1-677843.jpg"
+  ],
+  "name": "42mm Motor cooling fan",
+  "brand": "Generic",
+  "category": "Motors & ESCs",
+  "price": 1699,
+  "scale": [
+   "1:7"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Blue",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0316",
   "slug": "traxxas-x-maxx-skid-plate",
   "added": "2026-12-15",
