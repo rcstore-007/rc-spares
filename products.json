@@ -1,5 +1,30 @@
 [
  {
+  "id": "RC-0294",
+  "slug": "furitek-nanomodo-brushless-control-system",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/furitek-nanomodo-brushless-control-system/1-7cccd2.jpg"
+  ],
+  "name": "Furitek NanoModo brushless control system",
+  "brand": "Furitech",
+  "category": "Motors & ESCs",
+  "price": 13999,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Axial SCX30"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0293",
   "slug": "1-14-1-16-rc-380-motor-cooling-fan",
   "added": "2026-12-15",
