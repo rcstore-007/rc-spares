@@ -4001,11 +4001,15 @@
   "category": "Servos",
   "price": 1099,
   "scale": [
+   "1:30",
+   "1:24",
    "1:18",
    "1:16",
    "1:14",
    "1:12",
-   "1:10"
+   "1:10",
+   "1:8",
+   "1:7"
   ],
   "fits": "",
   "desc": "",
@@ -4098,7 +4102,10 @@
    "1:18",
    "1:16",
    "1:14",
-   "1:12"
+   "1:12",
+   "1:10",
+   "1:8",
+   "1:7"
   ],
   "fits": "",
   "desc": "",
@@ -6139,11 +6146,15 @@
   "category": "Tools & Accessories",
   "price": 449,
   "scale": [
+   "1:30",
+   "1:24",
    "1:18",
    "1:16",
    "1:14",
    "1:12",
-   "1:10"
+   "1:10",
+   "1:8",
+   "1:7"
   ],
   "fits": "",
   "desc": "",
@@ -6271,11 +6282,15 @@
   "category": "Lights",
   "price": 789,
   "scale": [
+   "1:30",
+   "1:24",
    "1:18",
    "1:16",
    "1:14",
    "1:12",
-   "1:10"
+   "1:10",
+   "1:8",
+   "1:7"
   ],
   "fits": "",
   "desc": "",
@@ -9165,12 +9180,15 @@
   "category": "Tools & Accessories",
   "price": 5350,
   "scale": [
+   "1:30",
+   "1:24",
    "1:18",
    "1:16",
    "1:14",
    "1:12",
    "1:10",
-   "1:8"
+   "1:8",
+   "1:7"
   ],
   "fits": "RC wheels and tyres",
   "desc": "This tool is designed to assist in the precise application of glue when mounting tyres to rims. It helps ensure an even bond around the entire circumference of the wheel.",
@@ -9373,12 +9391,15 @@
   "category": "Lights",
   "price": 399,
   "scale": [
+   "1:30",
+   "1:24",
    "1:18",
    "1:16",
    "1:14",
    "1:12",
    "1:10",
-   "1:8"
+   "1:8",
+   "1:7"
   ],
   "fits": "RC cars and trucks",
   "desc": "A module used to manage and control the lighting systems on an RC vehicle. It allows the user to toggle lights or change modes through the transmitter.",
@@ -10376,12 +10397,15 @@
   "category": "Winch",
   "price": 400,
   "scale": [
+   "1:30",
+   "1:24",
    "1:18",
    "1:16",
    "1:14",
    "1:12",
    "1:10",
-   "1:8"
+   "1:8",
+   "1:7"
   ],
   "fits": "RC winches",
   "desc": "An electronic controller used to operate an RC winch from the vehicle's radio system. It regulates the power and direction of the winch motor.",
