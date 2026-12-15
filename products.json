@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0310",
+  "slug": "hobbywing-fusion-pro-brushless-waterproof-2-in-1-esc-motor-2300kv",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/hobbywing-fusion-pro-brushless-waterproof-2-in-1-esc-motor-2300kv/1-18418f.jpg",
+   "images/hobbywing-fusion-pro-brushless-waterproof-2-in-1-esc-motor-2300kv/2-8930ed.jpg"
+  ],
+  "name": "Hobbywing Fusion Pro Brushless Waterproof 2-in-1 Esc Motor 2300Kv",
+  "brand": "Hobbywing",
+  "category": "Motors & ESCs",
+  "price": 12898,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0309",
   "slug": "1-10-scale-basher-wheels",
   "added": "2026-12-15",
