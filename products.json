@@ -1,5 +1,51 @@
 [
  {
+  "id": "RC-0290",
+  "slug": "1-10-scale-rc-monster-truck-wheels-and-tires",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-rc-monster-truck-wheels-and-tires/1-d0de7e.jpg",
+   "images/1-10-scale-rc-monster-truck-wheels-and-tires/2-e71638.jpg",
+   "images/1-10-scale-rc-monster-truck-wheels-and-tires/3-73bbfe.jpg",
+   "images/1-10-scale-rc-monster-truck-wheels-and-tires/4-782f4b.jpg"
+  ],
+  "name": "1/10 scale RC monster truck wheels and tires",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 3998,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "Grey",
+     "price": null,
+     "img": 1
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0289",
   "slug": "sense-innovations-ess-one-engine-sound-system",
   "added": "2026-12-15",
