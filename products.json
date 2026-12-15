@@ -1,5 +1,45 @@
 [
  {
+  "id": "RC-0292",
+  "slug": "1-9-metal-beadlock-wheels-crawler-tires-set-2",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-9-metal-beadlock-wheels-crawler-tires-set-2/1-5dd941.jpg",
+   "images/1-9-metal-beadlock-wheels-crawler-tires-set-2/2-0a54ff.jpg"
+  ],
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 3449,
+  "scale": [
+   "1:10",
+   "1:12"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "White",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0291",
   "slug": "1-9-metal-beadlock-wheels-crawler-tires-set",
   "added": "2026-12-15",
