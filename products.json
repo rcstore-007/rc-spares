@@ -1,5 +1,65 @@
 [
  {
+  "id": "RC-0313",
+  "slug": "1-7-1-8-rally-tire",
+  "added": "2026-12-15",
+  "pop": 5,
+  "images": [
+   "images/1-7-1-8-rally-tire/1-64a0d7.jpg",
+   "images/1-7-1-8-rally-tire/2-a407f4.jpg",
+   "images/1-7-1-8-rally-tire/3-90065b.jpg",
+   "images/1-7-1-8-rally-tire/4-092253.jpg",
+   "images/1-7-1-8-rally-tire/5-b76402.jpg",
+   "images/1-7-1-8-rally-tire/6-710ac5.jpg",
+   "images/1-7-1-8-rally-tire/7-8e1d62.jpg"
+  ],
+  "name": "1/7&1/8 Rally Tire",
+  "brand": "Pyfore",
+  "category": "Tyres & Wheels",
+  "price": 2998,
+  "scale": [
+   "1:7",
+   "1:8"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Design",
+   "options": [
+    {
+     "name": "1",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "2",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "3",
+     "price": null,
+     "img": 3
+    },
+    {
+     "name": "4",
+     "price": null,
+     "img": 4
+    },
+    {
+     "name": "5",
+     "price": null,
+     "img": 5
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-15"
+ },
+ {
   "id": "RC-0312",
   "slug": "1-7-1-8-flat-rally-tire",
   "added": "2026-12-15",
