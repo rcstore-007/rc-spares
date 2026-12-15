@@ -295,7 +295,7 @@
     if(state.car&&l.length){
       var dv='<div class="cardiv"><b>Universal '+carScale()+' parts</b><span>These suit most '+carScale()+' models. Check the size and mounting, or send us a photo of your car on WhatsApp.</span></div>';
       var dv2='<div class="cardiv"><b>Other '+carScale()+' parts</b><span>Made for other '+carScale()+' cars. Check they fit yours before ordering, or ask us on WhatsApp.</span></div>';
-      var html=mine.map(card).join('')+(uni.length?dv+uni.map(card).join(''):'')+(other.length?dv2+other.map(card).join(''):'');
+      var html=mine.concat(uni,other).map(card).join('');   // one grid: this car's parts first, then universal, then other cars of the scale
       $('grid').innerHTML=html.replace(/^<div class="cardiv">/,'<div class="cardiv first">')+rc;
       return;
     }

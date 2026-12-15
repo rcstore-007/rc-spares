@@ -151,7 +151,7 @@ def fill(text, settings, root):
         "{{DAYS}}": esc(pub["delivery"]),
         "{{MARK}}": mark,
         "{{MARK48}}": mark.replace("<svg ", '<svg width="48" height="48" ', 1),
-        "{{FIX_GRID}}": "".join(f'<a class="fixc" href="{root}guides.html#g-{g}"><span class="ft"><b>{esc(t)}</b><small>{esc(c)}</small></span><span class="fa" aria-hidden="true">→</span></a>' for t, c, k, g, ar, fc in FIXES),
+        "{{FIX_GRID}}": "".join(f'<a class="fixc" href="{root}guides/{g}.html"><span class="ft"><b>{esc(t)}</b><small>{esc(c)}</small></span><span class="fa" aria-hidden="true">→</span></a>' for t, c, k, g, ar, fc in FIXES),
         "{{MENU_FIX}}": "".join(f'<a href="{root}guides.html#g-{g}">{esc(t)}</a>' for t, c, k, g, ar, fc in FIXES),
         "{{MENU_CATS}}": "".join(f'<a href="{root}index.html?cat={quote(c)}#shop" data-mcat="{esc(c)}">{esc(c)}</a>' for c in CATEGORIES),
     }

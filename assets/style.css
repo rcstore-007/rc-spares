@@ -1417,3 +1417,15 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .catban.photo:after{background:linear-gradient(90deg,rgba(14,18,19,.55) 0%,rgba(14,18,19,.25) 26%,rgba(14,18,19,0) 40%)!important}
 .catban.photo h2{font-size:40px!important;padding:0 32px!important}
 @media (max-width:640px){.catban.photo{aspect-ratio:3/1!important;align-items:flex-end!important}.catban.photo h2{font-size:26px!important;padding:12px 14px!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}.catban.photo:after{background:linear-gradient(0deg,rgba(14,18,19,.7) 0%,rgba(14,18,19,0) 60%)!important}}
+
+/* menu: "Shop parts" opens the category list; Fix & upgrade is a plain link */
+.smtoggle.smwide{width:100%;height:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 10px;font:inherit;font-size:18px;font-weight:500;color:var(--ink);text-align:left}
+.sidemenu .smcats a[data-mcat="All"]{color:var(--ink);font-weight:600}
+
+/* How ordering works: three clear cards with a big step number */
+.steps{gap:16px!important}
+.step,.step+.step{background:var(--paper,#faf9f6)!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:26px 24px!important}
+.step .n,.step:nth-child(n) .n{display:grid!important;place-items:center;width:44px!important;height:44px!important;border-radius:50%!important;background:var(--acc)!important;color:#fff!important;font-size:20px!important;font-weight:600!important;margin:0 0 18px!important;font-family:inherit!important}
+.step .n:before{content:""!important}
+.step h3{font-size:21px!important;margin:0 0 8px!important}
+.step p{font-size:15px!important;line-height:1.6!important}
