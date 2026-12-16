@@ -1478,3 +1478,5 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 @media (max-width:640px){.carbar .carmore{font-size:13px!important}}
 @media (max-width:640px){.carbar{flex-wrap:nowrap!important;align-items:center}.carbar>label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.carbar .carmore{white-space:nowrap;flex:none}.carbar .cartiles{flex-basis:100%}.carbar:has(.cartiles:not([hidden])){flex-wrap:wrap!important}}
 .carbar svg{flex:none;width:18px!important;height:18px!important}
+.carbar.shopcar{margin-top:12px!important}
+@media (max-width:640px){.carbar .carclear{font-size:0!important;padding:4px 8px!important}.carbar .carclear:before{content:"\2715";font-size:15px}}

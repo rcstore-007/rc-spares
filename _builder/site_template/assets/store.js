@@ -234,7 +234,7 @@
     var h=$('customHint');
     if(!h){h=document.createElement('p');h.id='customHint';h.className='customhint';bar.parentNode.insertBefore(h,bar.nextSibling);}
     h.hidden=!state.custom;
-    if(state.custom){var n=waNum();h.innerHTML='Running a custom build or a car we don\'t list? Choose your <b>scale</b> below to see every part that fits it'+(n?', or <a href="https://wa.me/'+n+'?text='+encodeURIComponent('Hi, I have a custom / unlisted RC car. Can you help me find parts? (photo attached)')+'" target="_blank" rel="noopener">send us a photo on WhatsApp</a> and we\'ll match the parts for you.':'.');}
+    if(state.custom){var n=waNum();h.innerHTML='Running a custom build or a car we don\'t list? Choose your <b>scale</b> in the filters above to see every part that fits it'+(n?', or <a href="https://wa.me/'+n+'?text='+encodeURIComponent('Hi, I have a custom / unlisted RC car. Can you help me find parts? (photo attached)')+'" target="_blank" rel="noopener">send us a photo on WhatsApp</a> and we\'ll match the parts for you.':'.');}
   }
   function sizeOK(p){
     if(!state.size)return true;
