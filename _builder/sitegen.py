@@ -57,6 +57,9 @@ CATEGORIES = ["Motors & ESCs", "Tyres & Wheels", "Shocks", "Batteries & Chargers
 SCALES = ["1:30", "1:24", "1:18", "1:16", "1:14", "1:12", "1:10", "1:8", "1:7"]
 
 
+from names import tidy_name, tidy_brand  # noqa: E402  (tidies capitals in part names for the site)
+
+
 def site_scales(sc):
     """Scales a part is shown under. No scale, or 5+ scales, means it fits every scale.
     A part tagged for both bigger (1:12 or larger) and smaller (1:18 or smaller) cars also fits
@@ -688,7 +691,8 @@ def build_part(settings, p, products=None):
     else:
         gallery = f'<div class="gmain art" style="{category_vars(p.get("category"))}">{category_art(p.get("category"))}</div>'
 
-    scales = "".join(f'<span class="sc">{esc(s)} scale</span>' for s in p.get("scale") or [])
+    every = set(p.get("scale") or []) >= set(SCALES)
+    scales = '<span class="sc">All scales</span>' if every else "".join(f'<span class="sc">{esc(s)} scale</span>' for s in p.get("scale") or [])
     var_html = ""
     if var:
         tiles = ""
@@ -703,7 +707,7 @@ def build_part(settings, p, products=None):
         rows = ""
     if p.get("fits"):
         rows += f'<tr><td>Fits</td><td>{esc(p["fits"])}</td></tr>'
-    rows += f'<tr><td>Scale</td><td>{esc(", ".join(p.get("scale") or []))}</td></tr>'
+    rows += f'<tr><td>Scale</td><td>{"All scales" if every else esc(", ".join(p.get("scale") or []))}</td></tr>'
     for k, v in (p.get("specs") or {}).items():
         rows += f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>"
     have_keys = {k.lower() for k in (p.get("specs") or {})}
@@ -724,7 +728,10 @@ def build_part(settings, p, products=None):
         fit_html = f'<div class="pfit"><div class="pfl">Made for</div><div class="fchips">{chips}</div>{ask}</div>'
     else:
         sc = " / ".join(p.get("scale") or [])
-        what = esc(p["fits"]) if p.get("fits") else (f"Universal part for {esc(sc)} scale models. Check the size and mounting before ordering." if sc else "Universal part. Check the size and mounting before ordering.")
+        what = esc(p["fits"]) if p.get("fits") else (
+            "Universal part that suits RC cars of every scale. Check the size and mounting before ordering." if every else
+            f"Universal part for {esc(sc)} scale models. Check the size and mounting before ordering." if sc else
+            "Universal part. Check the size and mounting before ordering.")
         fit_html = f'<div class="pfit"><div class="pfl">Fits</div><p class="fwhat">{what}</p>{ask}</div>'
     wa_icon = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>')
     main_html = f'''<main class="wrap">
@@ -1109,7 +1116,8 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
     ACTIVE_CARS = cars_list(settings)
     CAR_LINKS = load_car_links()
     # scales that are no longer offered (e.g. 1:5, 1:15) are dropped from every part
-    products = [dict(p, scale=site_scales(p.get("scale"))) for p in products]
+    products = [dict(p, scale=site_scales(p.get("scale")), name=tidy_name(p.get("name")), brand=tidy_brand(p.get("brand") or ""))
+                for p in products]
     site = Path(site_dir)
     (site / "parts").mkdir(parents=True, exist_ok=True)
     (site / "images").mkdir(parents=True, exist_ok=True)
@@ -1190,6 +1198,7 @@ def write_tools(site, settings, branch):
     # Overwrite in place (no delete first): OneDrive sometimes locks files for a moment
     shutil.copytree(TEMPLATE, b / "site_template", ignore=shutil.ignore_patterns("admin"), dirs_exist_ok=True)
     shutil.copy2(HERE / "sitegen.py", b / "sitegen.py")
+    shutil.copy2(HERE / "names.py", b / "names.py")
     shutil.copy2(HERE / "build.py", b / "build.py")
     (b / "settings.json").write_text(json.dumps(builder_settings(settings), ensure_ascii=False, indent=1), encoding="utf-8")
     wf = site / ".github" / "workflows"

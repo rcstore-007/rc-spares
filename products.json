@@ -67,7 +67,7 @@
    "images/2-2-metal-beadlock-wheels-3/1-578510.jpg"
   ],
   "name": "2.2\" Metal Beadlock Wheels",
-  "brand": "Redspider",
+  "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 3989,
   "scale": [
@@ -145,7 +145,7 @@
    "images/1-0-crawler-tires-9/1-c8d6c9.jpg",
    "images/1-0-crawler-tires-9/2-96a3bb.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1149,
@@ -177,7 +177,7 @@
    "images/1-0-crawler-tires-8/1-bb197c.jpg",
    "images/1-0-crawler-tires-8/2-e3f3d9.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 989,
@@ -208,7 +208,7 @@
   "images": [
    "images/1-0-crawler-tires-7/1-3d7162.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 899,
@@ -232,7 +232,7 @@
   "images": [
    "images/1-0-crawler-tires-6/1-63b702.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 899,
@@ -257,7 +257,7 @@
    "images/1-0-crawler-tires-5/1-e23897.jpg",
    "images/1-0-crawler-tires-5/2-764c93.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 999,
@@ -289,7 +289,7 @@
    "images/1-0-crawler-tires-4/1-1ad038.jpg",
    "images/1-0-crawler-tires-4/2-1f44cf.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 998,
@@ -321,7 +321,7 @@
    "images/1-0-crawler-tires-3/1-a0b25f.jpg",
    "images/1-0-crawler-tires-3/2-d1965f.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 998,
@@ -352,7 +352,7 @@
    "images/1-0-crawler-tires-2/1-e66a19.jpg",
    "images/1-0-crawler-tires-2/2-a2922c.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1299,
@@ -384,7 +384,7 @@
    "images/1-0-crawler-tires/1-d9bc40.jpg",
    "images/1-0-crawler-tires/2-37f0bd.jpg"
   ],
-  "name": "1.0\" Crawler Tires",
+  "name": "1.0\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 998,
@@ -414,7 +414,7 @@
   "images": [
    "images/42mm-motor-cooling-fan/1-677843.jpg"
   ],
-  "name": "42mm Motor cooling fan",
+  "name": "42mm Motor Cooling Fan",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 1699,
@@ -457,7 +457,7 @@
   "images": [
    "images/traxxas-x-maxx-skid-plate/1-d3ab28.jpg"
   ],
-  "name": "Traxxas X maxx Skid plate",
+  "name": "Traxxas x Maxx Skid Plate",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 4999,
@@ -481,7 +481,7 @@
    "images/1-10-scale-basher-wheels-2/1-38595f.jpg",
    "images/1-10-scale-basher-wheels-2/2-31eae9.jpg"
   ],
-  "name": "1/10 Scale Basher wheels",
+  "name": "1/10 Scale Basher Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3199,
@@ -509,8 +509,8 @@
    "images/1-7-desert-truck-udr-mojave-tires-2/5-f4476a.jpg",
    "images/1-7-desert-truck-udr-mojave-tires-2/6-c8c0de.jpg"
   ],
-  "name": "1/7 Desert truck / UDR / Mojave tires",
-  "brand": "Pyfore",
+  "name": "1/7 Desert Truck/UDR/Mojave Tyres",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 5499,
   "scale": [
@@ -568,8 +568,8 @@
    "images/1-7-1-8-rally-tire/6-710ac5.jpg",
    "images/1-7-1-8-rally-tire/7-8e1d62.jpg"
   ],
-  "name": "1/7&1/8 Rally Tire",
-  "brand": "Pyfore",
+  "name": "1/7&1/8 Rally Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2998,
   "scale": [
@@ -624,7 +624,7 @@
    "images/1-7-1-8-flat-rally-tire/2-381317.jpg",
    "images/1-7-1-8-flat-rally-tire/3-22821a.jpg"
   ],
-  "name": "1/7&1/8 Flat Rally Tire",
+  "name": "1/7&1/8 Flat Rally Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2999,
@@ -664,7 +664,7 @@
    "images/1-10-rally-tire/1-783dcf.jpg",
    "images/1-10-rally-tire/2-62aa92.jpg"
   ],
-  "name": "1/10 Rally Tire",
+  "name": "1/10 Rally Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1649,
@@ -688,7 +688,7 @@
    "images/hobbywing-fusion-pro-brushless-waterproof-2-in-1-esc-motor-2300kv/1-18418f.jpg",
    "images/hobbywing-fusion-pro-brushless-waterproof-2-in-1-esc-motor-2300kv/2-8930ed.jpg"
   ],
-  "name": "Hobbywing Fusion Pro Brushless Waterproof 2-in-1 Esc Motor 2300Kv",
+  "name": "Hobbywing Fusion Pro Brushless Waterproof 2-in-1 ESC Motor 2300KV",
   "brand": "Hobbywing",
   "category": "Motors & ESCs",
   "price": 12898,
@@ -713,7 +713,7 @@
    "images/1-10-scale-basher-wheels/2-5f581b.jpg",
    "images/1-10-scale-basher-wheels/3-712fd8.jpg"
   ],
-  "name": "1/10 Scale Basher wheels",
+  "name": "1/10 Scale Basher Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3899,
@@ -753,7 +753,7 @@
    "images/1-8-scale-basher-wheels/2-22f419.jpg",
    "images/1-8-scale-basher-wheels/3-8d7a03.jpg"
   ],
-  "name": "1/8 Scale Basher wheels",
+  "name": "1/8 Scale Basher Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 5998,
@@ -797,7 +797,7 @@
    "images/1-10-scale-540-550-3650-motor-cooling-fan/1-5b4b11.jpg"
   ],
   "name": "1/10 Scale 540/550 3650 Motor Cooling Fan",
-  "brand": "Pyfore",
+  "brand": "PYFORE",
   "category": "Motors & ESCs",
   "price": 669,
   "scale": [
@@ -822,7 +822,7 @@
    "images/2-2-metal-beadlock-wheels-2/3-8cb98c.jpg"
   ],
   "name": "2.2\" Metal Beadlock Wheels",
-  "brand": "Pyfore",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 3898,
   "scale": [
@@ -869,7 +869,7 @@
    "images/2-2-metal-beadlock-wheels/2-b1d622.jpg"
   ],
   "name": "2.2\" Metal Beadlock Wheels",
-  "brand": "Pyfore",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 3299,
   "scale": [
@@ -987,7 +987,7 @@
    "images/skyrc-gsm020-gnss-performance-analyzer-new-plug-version/2-49233d.jpg"
   ],
   "name": "SkyRC GSM020 GNSS Performance Analyzer New Plug Version",
-  "brand": "Skyrc",
+  "brand": "SkyRC",
   "category": "Tools & Accessories",
   "price": 6399,
   "scale": [
@@ -1042,8 +1042,8 @@
   "images": [
    "images/car-ride-height-and-chassis-geometry-gauge/1-97aace.jpg"
   ],
-  "name": "car ride height and chassis geometry gauge",
-  "brand": "Pyfore",
+  "name": "Car Ride Height and Chassis Geometry Gauge",
+  "brand": "PYFORE",
   "category": "Tools & Accessories",
   "price": 1399,
   "scale": [
@@ -1211,8 +1211,8 @@
   "images": [
    "images/rc-car-metal-cooling-fan/1-614e3a.jpg"
   ],
-  "name": "RC car metal cooling fan",
-  "brand": "Pyfore",
+  "name": "RC Car Metal Cooling Fan",
+  "brand": "PYFORE",
   "category": "Motors & ESCs",
   "price": 1029,
   "scale": [
@@ -1272,8 +1272,8 @@
   "images": [
    "images/hex-drive-set-of-1-27-1-5-2-0-2-5-3-0/1-23dac4.jpg"
   ],
-  "name": "Hex drive set of 1.27/1.5/2.0/2.5/3.0",
-  "brand": "Pyfore",
+  "name": "Hex Drive Set of 1.27/1.5/2.0/2.5/3.0",
+  "brand": "PYFORE",
   "category": "Tools & Accessories",
   "price": 1498,
   "scale": [
@@ -1303,7 +1303,7 @@
   "images": [
    "images/furitek-nanomodo-brushless-control-system/1-7cccd2.jpg"
   ],
-  "name": "Furitek NanoModo brushless control system",
+  "name": "Furitek NanoModo Brushless Control System",
   "brand": "Furitech",
   "category": "Motors & ESCs",
   "price": 13999,
@@ -1328,8 +1328,8 @@
   "images": [
    "images/1-14-1-16-rc-380-motor-cooling-fan/1-9237a7.jpg"
   ],
-  "name": "1/14 & 1/16 Rc 380 Motor cooling fan",
-  "brand": "Pyfore",
+  "name": "1/14 & 1/16 RC 380 Motor Cooling Fan",
+  "brand": "PYFORE",
   "category": "Motors & ESCs",
   "price": 649,
   "scale": [
@@ -1353,8 +1353,8 @@
    "images/1-9-metal-beadlock-wheels-crawler-tires-set-2/1-5dd941.jpg",
    "images/1-9-metal-beadlock-wheels-crawler-tires-set-2/2-0a54ff.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
-  "brand": "Pyfore",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 3449,
   "scale": [
@@ -1393,8 +1393,8 @@
    "images/1-9-metal-beadlock-wheels-crawler-tires-set/1-75ca33.jpg",
    "images/1-9-metal-beadlock-wheels-crawler-tires-set/2-32ea57.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
-  "brand": "Pyfore",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 5599,
   "scale": [
@@ -1424,7 +1424,7 @@
    "images/1-10-scale-rc-monster-truck-wheels-and-tires/3-73bbfe.jpg",
    "images/1-10-scale-rc-monster-truck-wheels-and-tires/4-782f4b.jpg"
   ],
-  "name": "1/10 scale RC monster truck wheels and tires",
+  "name": "1/10 Scale RC Monster Truck Wheels and Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3998,
@@ -1468,7 +1468,7 @@
    "images/sense-innovations-ess-one-engine-sound-system/1-75eb54.jpg",
    "images/sense-innovations-ess-one-engine-sound-system/2-c327cb.jpg"
   ],
-  "name": "Sense Innovations ESS-ONE+  Engine Sound System",
+  "name": "Sense Innovations ESS-ONE+ Engine Sound System",
   "brand": "Sense",
   "category": "Tools & Accessories",
   "price": 6099,
@@ -1493,7 +1493,7 @@
    "images/sense-innovations-s10-10-channel-transmitter/1-aa41bd.jpg",
    "images/sense-innovations-s10-10-channel-transmitter/2-a766c2.jpg"
   ],
-  "name": "Sense Innovations S10 10- channel Transmitter",
+  "name": "Sense Innovations S10 10- Channel Transmitter",
   "brand": "Sense",
   "category": "Radios & Receivers",
   "price": 13599,
@@ -1526,8 +1526,8 @@
    "images/0-7-metal-beadlock-wheels-crawler-tires-set-5/2-24af3d.jpg",
    "images/0-7-metal-beadlock-wheels-crawler-tires-set-5/3-d311b5.jpg"
   ],
-  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
-  "brand": "Redspider",
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tyres Set",
+  "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 2299,
   "scale": [
@@ -1552,8 +1552,8 @@
    "images/led-roof-light-bar/1-53ed50.jpg",
    "images/led-roof-light-bar/2-e6525f.jpg"
   ],
-  "name": "Led roof light bar",
-  "brand": "Redspider",
+  "name": "LED Roof Light Bar",
+  "brand": "Red Spider",
   "category": "Lights",
   "price": 1989,
   "scale": [
@@ -1596,7 +1596,7 @@
    "images/radiolink-rc8x-transmitter/2-c4c0ab.jpg"
   ],
   "name": "RadioLink RC8X Transmitter",
-  "brand": "Radiolink",
+  "brand": "RadioLink",
   "category": "Radios & Receivers",
   "price": 24999,
   "scale": [
@@ -1627,8 +1627,8 @@
    "images/radiolink-rc6gs-v3-7-channels-2-4ghz-rc-transmitter/1-901ab3.jpg",
    "images/radiolink-rc6gs-v3-7-channels-2-4ghz-rc-transmitter/2-e04ea9.jpg"
   ],
-  "name": "Radiolink RC6GS V3 7 Channels 2.4Ghz RC Transmitter",
-  "brand": "Radiolink",
+  "name": "RadioLink RC6GS V3 7 Channels 2.4GHz RC Transmitter",
+  "brand": "RadioLink",
   "category": "Radios & Receivers",
   "price": 7899,
   "scale": [
@@ -1661,8 +1661,8 @@
    "images/radiolink-rc8p-8-channel-transmitter/3-7a2ee5.jpg",
    "images/radiolink-rc8p-8-channel-transmitter/4-58ebbf.jpg"
   ],
-  "name": "RadioLink RC8P 8-channel Transmitter",
-  "brand": "Radiolink",
+  "name": "RadioLink RC8P 8-Channel Transmitter",
+  "brand": "RadioLink",
   "category": "Radios & Receivers",
   "price": 7499,
   "scale": [
@@ -1722,7 +1722,7 @@
    "images/2-6-metal-beadlock-wheels/5-6b04b5.jpg"
   ],
   "name": "2.6\" Metal Beadlock Wheels",
-  "brand": "Pyfore",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 6549,
   "scale": [
@@ -1803,8 +1803,8 @@
   "images": [
    "images/freedeck-fd24-brushless-motor-and-esc-combo-kit/1-185f73.jpg"
   ],
-  "name": "FreeDeck FD24 brushless motor and ESC combo kit",
-  "brand": "Freedeck",
+  "name": "FreeDeck FD24 Brushless Motor and ESC Combo Kit",
+  "brand": "FreeDeck",
   "category": "Motors & ESCs",
   "price": 6249,
   "scale": [
@@ -1828,7 +1828,7 @@
   "images": [
    "images/zeee-3s-5000mah-hard-case-lipo-battery/1-2f70c1.jpg"
   ],
-  "name": "Zeee 3s 5000mah Hard Case Lipo battery",
+  "name": "Zeee 3S 5000mAh Hard Case LiPo Battery",
   "brand": "Zeee",
   "category": "Batteries & Chargers",
   "price": 3999,
@@ -1856,8 +1856,8 @@
    "images/1-7-desert-truck-udr-mojave-tires/4-df595b.jpg",
    "images/1-7-desert-truck-udr-mojave-tires/5-0877cd.jpg"
   ],
-  "name": "1/7 Desert truck / UDR / Mojave tires",
-  "brand": "Redspider",
+  "name": "1/7 Desert Truck/UDR/Mojave Tyres",
+  "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 7599,
   "scale": [
@@ -1905,7 +1905,7 @@
    "images/1-10-scale-accessories/1-97454f.jpg",
    "images/1-10-scale-accessories/2-6a592c.jpg"
   ],
-  "name": "1/10 Scale accessories",
+  "name": "1/10 Scale Accessories",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 1679,
@@ -1947,7 +1947,7 @@
   "images": [
    "images/trx4m-clearance-links/1-8b97ae.jpg"
   ],
-  "name": "TRX4M Clearance links",
+  "name": "TRX-4M Clearance Links",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 1998,
@@ -1993,7 +1993,7 @@
    "images/24mm-25mm-hexagon-socket/1-cbd570.jpg",
    "images/24mm-25mm-hexagon-socket/2-8aab92.jpg"
   ],
-  "name": "24MM/25MM hexagon socket",
+  "name": "24mm/25mm Hexagon Socket",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 1799,
@@ -2039,7 +2039,7 @@
   "images": [
    "images/axial-scx10-iii-3rd-generation-skid-plate/1-9ba329.jpg"
   ],
-  "name": "AXIAL SCX10 III 3rd generation skid plate",
+  "name": "Axial SCX10 III 3rd Generation Skid Plate",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 1749,
@@ -2064,7 +2064,7 @@
   "images": [
    "images/x-maxx-motor-4985-1717-motor-cooling-fan/1-a2f09e.jpg"
   ],
-  "name": "X-Maxx motor 4985 1717 motor cooling fan",
+  "name": "X-Maxx Motor 4985 1717 Motor Cooling Fan",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 1999,
@@ -2115,7 +2115,7 @@
   "images": [
    "images/arrma-1-8-mojave-dust-cover/1-e0ac21.jpg"
   ],
-  "name": "Arrma 1/8 Mojave Dust Cover",
+  "name": "ARRMA 1/8 Mojave Dust Cover",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 2299,
@@ -2140,7 +2140,7 @@
    "images/traxxas-mini-maxx-mini-xrt-chassis-dust-cover/2-31b813.jpg",
    "images/traxxas-mini-maxx-mini-xrt-chassis-dust-cover/3-2f2428.jpg"
   ],
-  "name": "Traxxas Mini Maxx/Mini Xrt Chassis Dust Cover",
+  "name": "Traxxas Mini Maxx/Mini XRT Chassis Dust Cover",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 2199,
@@ -2163,7 +2163,7 @@
   "images": [
    "images/scx30-servo-horn/1-4954d2.jpg"
   ],
-  "name": "Scx30 Servo Horn",
+  "name": "SCX30 Servo Horn",
   "brand": "Generic",
   "category": "Servos",
   "price": 449,
@@ -2203,7 +2203,7 @@
   "images": [
    "images/0-7-metal-beadlock-wheels-crawler-tires-set-4/1-e3eec0.jpg"
   ],
-  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1499,
@@ -2249,7 +2249,7 @@
    "images/1-3-crawler-tires/1-3c4d63.jpg",
    "images/1-3-crawler-tires/2-603c1e.jpg"
   ],
-  "name": "1.3\" Crawler Tires",
+  "name": "1.3\" Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1299,
@@ -2282,7 +2282,7 @@
    "images/1-3-rock-crawler-tires-2/2-bf8a83.jpg",
    "images/1-3-rock-crawler-tires-2/3-2ba40b.jpg"
   ],
-  "name": "1.3\" Rock Crawler Tires",
+  "name": "1.3\" Rock Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1499,
@@ -2314,7 +2314,7 @@
    "images/traxxas-cooling-fan-for-vxl-3s-3340-540-radiator-slash-stampede/1-b2fde4.jpg",
    "images/traxxas-cooling-fan-for-vxl-3s-3340-540-radiator-slash-stampede/2-d234b3.jpg"
   ],
-  "name": "Traxxas Cooling Fan For Vxl-3S # 3340 540 Radiator [ Slash/Stampede ]",
+  "name": "Traxxas Cooling Fan for VXL-3S # 3340 540 Radiator [Slash/Stampede]",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 1999,
@@ -2362,7 +2362,7 @@
   "images": [
    "images/1-8-rc-4068-4274-4268-brushless-motor-cooling-fan-2/1-dd252a.jpg"
   ],
-  "name": "1/8 RC 4068/4274/4268 brushless motor cooling fan",
+  "name": "1/8 RC 4068/4274/4268 Brushless Motor Cooling Fan",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 1998,
@@ -2410,7 +2410,7 @@
   "images": [
    "images/1-8-rc-4068-4274-4268-brushless-motor-cooling-fan/1-161ac5.jpg"
   ],
-  "name": "1/8 RC  4068/4274/4268 brushless motor cooling fan",
+  "name": "1/8 RC 4068/4274/4268 Brushless Motor Cooling Fan",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 1998,
@@ -2459,7 +2459,7 @@
    "images/0-7-metal-beadlock-wheels-crawler-tires-set-3/1-f56af7.jpg",
    "images/0-7-metal-beadlock-wheels-crawler-tires-set-3/2-cf8159.jpg"
   ],
-  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2148,
@@ -2510,7 +2510,7 @@
    "images/0-7-metal-beadlock-wheels-crawler-tires-set-2/1-9afe8d.jpg",
    "images/0-7-metal-beadlock-wheels-crawler-tires-set-2/2-9c802c.jpg"
   ],
-  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2149,
@@ -2556,7 +2556,7 @@
    "images/traxxas-1-10-maxx-v2-0-skid-plates/1-fd04df.jpg",
    "images/traxxas-1-10-maxx-v2-0-skid-plates/2-7e4c52.jpg"
   ],
-  "name": "TRAXXAS 1/10 MAXX V2.0 Skid plates",
+  "name": "Traxxas 1/10 Maxx V2.0 Skid Plates",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 3899,
@@ -2583,7 +2583,7 @@
    "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2/4-21a55c.jpg",
    "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires-2/5-6baccd.jpg"
   ],
-  "name": "1/14 MJX 14301/14302/14303/14304 Tires [Flat Track Rally Tires]",
+  "name": "1/14 MJX 14301/14302/14303/14304 Tyres [Flat Track Rally Tyres]",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1499,
@@ -2628,7 +2628,7 @@
    "images/1-3-rock-crawler-tires/2-d89ff1.jpg",
    "images/1-3-rock-crawler-tires/3-451b4f.jpg"
   ],
-  "name": "1.3\" Rock Crawler Tires",
+  "name": "1.3\" Rock Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1899,
@@ -2663,7 +2663,7 @@
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-6/4-874e0c.jpg",
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-6/5-5599c1.jpg"
   ],
-  "name": "1.3\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.3\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3449,
@@ -2718,7 +2718,7 @@
    "images/0-7-metal-beadlock-wheels-crawler-tires-set/4-e70531.jpg",
    "images/0-7-metal-beadlock-wheels-crawler-tires-set/5-af9956.jpg"
   ],
-  "name": "0.7\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "0.7\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2149,
@@ -2767,7 +2767,7 @@
    "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires/4-934331.jpg",
    "images/1-14-mjx-14301-14302-14303-14304-tires-flat-track-rally-tires/5-cd892a.jpg"
   ],
-  "name": "1/14 MJX 14301/14302/14303/14304 Tires [Flat Track Rally Tires]",
+  "name": "1/14 MJX 14301/14302/14303/14304 Tyres [Flat Track Rally Tyres]",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1499,
@@ -2811,7 +2811,7 @@
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-5/1-096a1e.jpg",
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-5/2-ac5000.jpg"
   ],
-  "name": "1.3\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.3\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3449,
@@ -2867,7 +2867,7 @@
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-4/4-5a74c4.jpg",
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-4/5-8a4b9b.jpg"
   ],
-  "name": "1.3\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.3\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3449,
@@ -2921,7 +2921,7 @@
    "images/1-3-metal-beadlock-wheels-crawler-tires-set1-3-metal-beadlock-wheels-c/3-b03b49.jpg",
    "images/1-3-metal-beadlock-wheels-crawler-tires-set1-3-metal-beadlock-wheels-c/4-d96d30.jpg"
   ],
-  "name": "1.3\" Metal Beadlock Wheels & Crawler Tires Set1.3\" Metal Beadlock Wheels & Crawler Tires S",
+  "name": "1.3\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3449,
@@ -2977,7 +2977,7 @@
    "images/1-0-metal-beadlock-wheels-crawler-tires-set/4-e9b14c.jpg",
    "images/1-0-metal-beadlock-wheels-crawler-tires-set/5-d8e3c9.jpg"
   ],
-  "name": "1.0\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.0\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3049,
@@ -3085,7 +3085,7 @@
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-3/3-c18a94.jpg",
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-3/4-faf67a.jpg"
   ],
-  "name": "1.3\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.3\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3549,
@@ -3137,7 +3137,7 @@
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-2/3-68eda0.jpg",
    "images/1-3-metal-beadlock-wheels-crawler-tires-set-2/4-f0c03e.jpg"
   ],
-  "name": "1.3\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.3\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3598,
@@ -3191,7 +3191,7 @@
    "images/1-3-metal-beadlock-wheels-crawler-tires-set/4-addefc.jpg",
    "images/1-3-metal-beadlock-wheels-crawler-tires-set/5-e2e109.jpg"
   ],
-  "name": "1.3\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.3\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3599,
@@ -3243,7 +3243,7 @@
    "images/arrma-1-14-rc-truck-mojave-grom-4x4-tires/1-a77e31.jpg",
    "images/arrma-1-14-rc-truck-mojave-grom-4x4-tires/2-c772d6.jpg"
   ],
-  "name": "ARRMA 1/14 RC Truck Mojave GROM 4x4 Tires",
+  "name": "ARRMA 1/14 RC Truck Mojave GROM 4x4 Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1799,
@@ -3267,7 +3267,7 @@
    "images/1-9-inch-rc-rock-crawler-tire-9/1-1d94f5.jpg",
    "images/1-9-inch-rc-rock-crawler-tire-9/2-b6486b.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
+  "name": "1.9\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1899,
@@ -3297,7 +3297,7 @@
   "images": [
    "images/1-3-inch-rc-rock-crawler-tire-8/1-0302e3.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
+  "name": "1.3\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1045,
@@ -3328,7 +3328,7 @@
   "images": [
    "images/1-3-inch-rc-rock-crawler-tire-7/1-4cbf1d.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
+  "name": "1.3\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1049,
@@ -3359,7 +3359,7 @@
   "images": [
    "images/1-3-inch-rc-rock-crawler-tire-6/1-cf53d8.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
+  "name": "1.3\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1048,
@@ -3391,7 +3391,7 @@
    "images/1-9-inch-rc-rock-crawler-tire-8/1-2eee65.jpg",
    "images/1-9-inch-rc-rock-crawler-tire-8/2-8b690a.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
+  "name": "1.9\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1898,
@@ -3420,7 +3420,7 @@
    "images/1-9-inch-rc-rock-crawler-tire-7/1-e1d066.jpg",
    "images/1-9-inch-rc-rock-crawler-tire-7/2-9afe99.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
+  "name": "1.9\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1899,
@@ -3450,7 +3450,7 @@
   "images": [
    "images/1-9-inch-rc-rock-crawler-tire-6/1-1f3b05.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
+  "name": "1.9\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1899,
@@ -3479,8 +3479,8 @@
    "images/1-3-inch-rc-rock-crawler-tire-5/1-c26843.jpg",
    "images/1-3-inch-rc-rock-crawler-tire-5/2-5d6a77.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.3\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 999,
   "scale": [
@@ -3511,8 +3511,8 @@
    "images/1-3-inch-rc-rock-crawler-tire-4/1-5925c3.jpg",
    "images/1-3-inch-rc-rock-crawler-tire-4/2-1f2b05.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.3\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 998,
   "scale": [
@@ -3543,8 +3543,8 @@
    "images/1-3-inch-rc-rock-crawler-tire-3/1-be58ba.jpg",
    "images/1-3-inch-rc-rock-crawler-tire-3/2-c295e0.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.3\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 1098,
   "scale": [
@@ -3575,8 +3575,8 @@
    "images/1-3-inch-rc-rock-crawler-tire-2/1-419fdb.jpg",
    "images/1-3-inch-rc-rock-crawler-tire-2/2-c37a1f.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.3\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 1099,
   "scale": [
@@ -3607,8 +3607,8 @@
    "images/1-3-inch-rc-rock-crawler-tire/1-517955.jpg",
    "images/1-3-inch-rc-rock-crawler-tire/2-25354a.jpg"
   ],
-  "name": "1.3-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.3\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 1129,
   "scale": [
@@ -3639,8 +3639,8 @@
    "images/1-9-inch-rc-rock-crawler-tire-5/1-5b7eaf.jpg",
    "images/1-9-inch-rc-rock-crawler-tire-5/2-101ca3.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.9\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2339,
   "scale": [
@@ -3669,8 +3669,8 @@
    "images/1-9-inch-rc-rock-crawler-tire-4/2-2f8e00.jpg",
    "images/1-9-inch-rc-rock-crawler-tire-4/3-4e1c5f.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.9\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2348,
   "scale": [
@@ -3698,8 +3698,8 @@
    "images/1-9-inch-rc-rock-crawler-tire-3/1-821a4a.jpg",
    "images/1-9-inch-rc-rock-crawler-tire-3/2-a4f130.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.9\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2339,
   "scale": [
@@ -3727,8 +3727,8 @@
    "images/1-9-inch-rc-rock-crawler-tire-2/1-958752.jpg",
    "images/1-9-inch-rc-rock-crawler-tire-2/2-7fec5a.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.9\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2349,
   "scale": [
@@ -3756,8 +3756,8 @@
    "images/1-12-monster-truck-mn78-86-98-99-168-d90-tire/1-e39743.jpg",
    "images/1-12-monster-truck-mn78-86-98-99-168-d90-tire/2-7f2a2f.jpg"
   ],
-  "name": "1/12 Monster Truck Mn78 86 98 99 168 D90 Tire",
-  "brand": "Pyfore",
+  "name": "1/12 Monster Truck MN78 86 98 99 168 D90 Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 1399,
   "scale": [
@@ -3784,8 +3784,8 @@
    "images/redspider-1-9-inch-rc-rock-crawler-tire/3-3983e1.jpg",
    "images/redspider-1-9-inch-rc-rock-crawler-tire/4-73d452.jpg"
   ],
-  "name": "Redspider 1.9-inch RC Rock Crawler Tire",
-  "brand": "Redspider",
+  "name": "Red Spider 1.9\" RC Rock Crawler Tyre",
+  "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 2899,
   "scale": [
@@ -3815,7 +3815,7 @@
    "images/1-9-inch-rc-rock-crawler-tire/3-7593e3.jpg",
    "images/1-9-inch-rc-rock-crawler-tire/4-94dff5.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
+  "name": "1.9\" RC Rock Crawler Tyre",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1889,
@@ -3845,8 +3845,8 @@
    "images/1-9inch-rc-tyres-2/2-1c11b0.jpg",
    "images/1-9inch-rc-tyres-2/3-c28906.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.9\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2499,
   "scale": [
@@ -3875,8 +3875,8 @@
    "images/1-9inch-rc-tyres/2-d9eca4.jpg",
    "images/1-9inch-rc-tyres/3-4fb9ee.jpg"
   ],
-  "name": "1.9-inch RC Rock Crawler Tire",
-  "brand": "Pyfore",
+  "name": "1.9\" RC Rock Crawler Tyre",
+  "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2299,
   "scale": [
@@ -3907,7 +3907,7 @@
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-6/4-f0d817.jpg",
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-6/5-65ff5a.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 4799,
@@ -3963,7 +3963,7 @@
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-5/4-d91f1c.jpg",
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-5/5-01ee04.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 4699,
@@ -4018,7 +4018,7 @@
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-4/3-18a87c.jpg",
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-4/4-c466f4.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 4699,
@@ -4067,7 +4067,7 @@
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-3/3-769f2a.jpg",
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-3/4-d2d646.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 4599,
@@ -4117,7 +4117,7 @@
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set/4-5a8324.jpg",
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set/5-327d55.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels & Crawler Tires Set",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 4699,
@@ -4172,7 +4172,7 @@
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-2/4-63ff67.jpg",
    "images/1-9-metal-beadlock-wheels-mud-terrain-crawler-tires-set-2/5-92b597.jpg"
   ],
-  "name": "1.9\" Metal Beadlock Wheels &  Crawler Tires Set",
+  "name": "1.9\" Metal Beadlock Wheels & Crawler Tyres Set",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 4699,
@@ -4220,8 +4220,8 @@
    "images/1-10-1-12-rc-tyres-3/2-fd44b0.jpg",
    "images/1-10-1-12-rc-tyres-3/3-b7bf7c.jpg"
   ],
-  "name": "1/10 & 1/12 Rc Tyres",
-  "brand": "Redspider",
+  "name": "1/10 & 1/12 RC Tyres",
+  "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 1959,
   "scale": [
@@ -4249,8 +4249,8 @@
    "images/1-10-1-12-rc-tyres-2/2-55c6d5.jpg",
    "images/1-10-1-12-rc-tyres-2/3-c53d24.jpg"
   ],
-  "name": "1/10 & 1/12 Rc Tyres",
-  "brand": "Redspider",
+  "name": "1/10 & 1/12 RC Tyres",
+  "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 1929,
   "scale": [
@@ -4277,7 +4277,7 @@
    "images/1-10-1-12-rc-tyres/2-1f10bf.jpg",
    "images/1-10-1-12-rc-tyres/3-bcaac8.jpg"
   ],
-  "name": "1/10 & 1/12 Rc Tyres",
+  "name": "1/10 & 1/12 RC Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1949,
@@ -4306,7 +4306,7 @@
    "images/1-12-1-10-rc-tyres/2-9ac603.jpg",
    "images/1-12-1-10-rc-tyres/3-7b21bb.jpg"
   ],
-  "name": "1/12 Rc Crawler Tyres",
+  "name": "1/12 RC Crawler Tyres",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1949,
@@ -4332,7 +4332,7 @@
   "images": [
    "images/rcxaz-20kg-25kg-35kg-high-torque-digital-servo/1-dee9e4.jpg"
   ],
-  "name": "RCXAZ 20KG 25KG 35KG High Torque Digital Servo",
+  "name": "RCXAZ 20kg 25kg 35kg High Torque Digital Servo",
   "brand": "RCXAZ",
   "category": "Servos",
   "price": 1199,
@@ -4381,7 +4381,7 @@
    "images/rcxaz-75kg-high-torque-brushless-digital-servo-stainless-steel-gear-wa/2-4b32d4.jpg",
    "images/rcxaz-75kg-high-torque-brushless-digital-servo-stainless-steel-gear-wa/3-47ccf6.jpg"
   ],
-  "name": "RCXAZ 75KG High Torque Brushless Digital Servo Stainless Steel Gear Waterproof HV 6-8.4V",
+  "name": "RCXAZ 75kg High Torque Brushless Digital Servo Stainless Steel Gear Waterproof HV 6-8.4V",
   "brand": "RCXAZ",
   "category": "Servos",
   "price": 3998,
@@ -4474,8 +4474,8 @@
    "images/rc-model-car-repair-stand/3-85f806.jpg",
    "images/rc-model-car-repair-stand/4-26db20.jpg"
   ],
-  "name": "Rc model car repair stand",
-  "brand": "Redspider",
+  "name": "RC Model Car Repair Stand",
+  "brand": "Red Spider",
   "category": "Tools & Accessories",
   "price": 1249,
   "scale": [
@@ -4499,8 +4499,8 @@
    "images/rc-model-car-repair-stand-adjustable-height-hand-crank/3-6657e5.jpg",
    "images/rc-model-car-repair-stand-adjustable-height-hand-crank/4-320e83.jpg"
   ],
-  "name": "Rc model car repair stand  adjustable height hand-crank",
-  "brand": "Redspider",
+  "name": "RC Model Car Repair Stand Adjustable Height Hand-Crank",
+  "brand": "Red Spider",
   "category": "Tools & Accessories",
   "price": 1549,
   "scale": [
@@ -4548,7 +4548,7 @@
    "images/rc-simulation-climbing-model-car-adjustable-adjustable-monkey-climbing/1-27dc27.jpg",
    "images/rc-simulation-climbing-model-car-adjustable-adjustable-monkey-climbing/2-6ace04.jpg"
   ],
-  "name": "Rc simulation climbing model car adjustable adjustable monkey climbing pole",
+  "name": "RC Simulation Climbing Model Car Adjustable Monkey Climbing Pole",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 2199,
@@ -4585,7 +4585,7 @@
   "images": [
    "images/rc-model-climbing-car-simulation-jack/1-c97e4f.jpg"
   ],
-  "name": "RC model climbing car simulation jack",
+  "name": "RC Model Climbing Car Simulation Jack",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 949,
@@ -4632,7 +4632,7 @@
   "images": [
    "images/1-10-1-8-rc-model-car-simulation-jack/1-33b5c4.jpg"
   ],
-  "name": "1/10 1/8 RC model car simulation Jack",
+  "name": "1/10 1/8 RC Model Car Simulation Jack",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 1599,
@@ -4677,7 +4677,7 @@
    "images/ess-one-sense-dual-dual-speaker-simulation-throttle-linkage-sound-effe/3-1c1ff2.jpg",
    "images/ess-one-sense-dual-dual-speaker-simulation-throttle-linkage-sound-effe/4-999de6.jpg"
   ],
-  "name": "ESS ONE+ SENSE DUAL+ Dual Speaker Simulation Throttle Linkage Sound Effect",
+  "name": "ESS ONE+ Sense Dual+ Dual Speaker Simulation Throttle Linkage Sound Effect",
   "brand": "Sense",
   "category": "Lights",
   "price": 5999,
@@ -4748,7 +4748,7 @@
    "images/grc-15mm-rectangular-spotlight/3-929818.jpg",
    "images/grc-15mm-rectangular-spotlight/4-1c9e8a.jpg"
   ],
-  "name": "GRC 15mm rectangular spotlight",
+  "name": "GRC 15mm Rectangular Spotlight",
   "brand": "GRC",
   "category": "Lights",
   "price": 559,
@@ -4773,7 +4773,7 @@
    "images/grc-rc-remote-control-model-car-simulated-searchlight-20mm-rectangular/3-753c0e.jpg",
    "images/grc-rc-remote-control-model-car-simulated-searchlight-20mm-rectangular/4-865509.jpg"
   ],
-  "name": "GRC RC remote control model car, simulated searchlight, 20mm rectangular flip-up spotlight",
+  "name": "GRC RC Remote Control Model Car, Simulated Searchlight, 20mm Rectangular Flip-Up Spotlight",
   "brand": "GRC",
   "category": "Lights",
   "price": 749,
@@ -4811,7 +4811,7 @@
    "images/grc-universal-spare-tire-mount-height-adjustable-suitable-for-12mm-cou/1-acd28f.jpg",
    "images/grc-universal-spare-tire-mount-height-adjustable-suitable-for-12mm-cou/2-7c8164.jpg"
   ],
-  "name": "GRC Universal Spare Tire Mount (Height Adjustable) Suitable for 12mm Coupler Fixed Tire Br",
+  "name": "GRC Universal Spare Tyre Mount (Height Adjustable) Suitable for 12mm Coupler Fixed Tyre Br",
   "brand": "GRC",
   "category": "Tools & Accessories",
   "price": 549,
@@ -4860,7 +4860,7 @@
    "images/grc-16mm-round-spotlights/2-437b7b.jpg",
    "images/grc-16mm-round-spotlights/3-bd18de.jpg"
   ],
-  "name": "GRC 16mm round spotlights",
+  "name": "GRC 16mm Round Spotlights",
   "brand": "GRC",
   "category": "Lights",
   "price": 599,
@@ -4882,7 +4882,7 @@
   "images": [
    "images/grc-8v-output-voltage-regulator-3-15v-input-suitable-for-the-pro-versi/1-5aa055.jpg"
   ],
-  "name": "GRC 8V output voltage regulator, 3-15V input, suitable for the Pro version of 22mm round s",
+  "name": "GRC 8V Output Voltage Regulator, 3-15V Input, Suitable for the Pro Version of 22mm Round S",
   "brand": "GRC",
   "category": "Lights",
   "price": 899,
@@ -4911,7 +4911,7 @@
    "images/grc-22mm-round-spotlight-arb-style-front-bumper-with-auxiliary-lightin/7-47a953.jpg",
    "images/grc-22mm-round-spotlight-arb-style-front-bumper-with-auxiliary-lightin/8-b8b278.jpg"
   ],
-  "name": "GRC 22mm round spotlight, ARB-style front bumper with auxiliary lighting",
+  "name": "GRC 22mm Round Spotlight, ARB-style Front Bumper with Auxiliary Lighting",
   "brand": "GRC",
   "category": "Lights",
   "price": 699,
@@ -5015,7 +5015,7 @@
    "images/grc-spotlight-bracket/5-da70de.jpg",
    "images/grc-spotlight-bracket/6-46c1c5.jpg"
   ],
-  "name": "GRC spotlight bracket",
+  "name": "GRC Spotlight Bracket",
   "brand": "GRC",
   "category": "Lights",
   "price": 449,
@@ -5066,7 +5066,7 @@
    "images/grc-12mm-square-spotlight-2/4-594e57.jpg",
    "images/grc-12mm-square-spotlight-2/5-7ad5b3.jpg"
   ],
-  "name": "GRC 12mm square spotlight",
+  "name": "GRC 12mm Square Spotlight",
   "brand": "GRC",
   "category": "Lights",
   "price": 549,
@@ -5116,7 +5116,7 @@
    "images/grc-12mm-square-spotlight/3-f5cb8d.jpg",
    "images/grc-12mm-square-spotlight/4-a0d73b.jpg"
   ],
-  "name": "GRC 12mm square spotlight",
+  "name": "GRC 12mm Square Spotlight",
   "brand": "GRC",
   "category": "Lights",
   "price": 649,
@@ -5141,7 +5141,7 @@
    "images/1-10-1-12-rc-luggage-bag/3-f1178c.jpg",
    "images/1-10-1-12-rc-luggage-bag/4-762b5e.jpg"
   ],
-  "name": "1:10 1:12 Rc Luggage Bag",
+  "name": "1:10 1:12 RC Luggage Bag",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 429,
@@ -5184,7 +5184,7 @@
    "images/grc-18mm-rectangular-dual-beam-spotlight/2-3821e7.jpg",
    "images/grc-18mm-rectangular-dual-beam-spotlight/3-5156f3.jpg"
   ],
-  "name": "GRC 18mm rectangular dual-beam spotlight",
+  "name": "GRC 18mm Rectangular Dual-Beam Spotlight",
   "brand": "GRC",
   "category": "Lights",
   "price": 849,
@@ -5207,7 +5207,7 @@
    "images/6-ton-hydraulic-bottle-jack-made-for-rc/1-2778ee.jpg",
    "images/6-ton-hydraulic-bottle-jack-made-for-rc/2-5d5766.jpg"
   ],
-  "name": "6-ton hydraulic bottle jack made for RC",
+  "name": "6-Ton Hydraulic Bottle Jack Made for RC",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 1499,
@@ -5246,8 +5246,8 @@
    "images/skyrc-gc401-car-gyroscope/2-e227e9.jpg",
    "images/skyrc-gc401-car-gyroscope/3-be0149.jpg"
   ],
-  "name": "SKYRC GC401 Car Gyroscope",
-  "brand": "SKYRC",
+  "name": "SkyRC GC401 Car Gyroscope",
+  "brand": "SkyRC",
   "category": "Servos",
   "price": 2998,
   "scale": [
@@ -5401,7 +5401,7 @@
    "images/hotrc-f11-automatic-stability-control-gyroscope/3-f7add3.jpg"
   ],
   "name": "HotRC F11 Automatic Stability Control Gyroscope",
-  "brand": "Hotrc",
+  "brand": "HotRC",
   "category": "Servos",
   "price": 1499,
   "scale": [
@@ -5433,8 +5433,8 @@
    "images/dumborc-ddf-350-with-x10fg-x10f-10ch-rc-radio-transmitter-and-receiver/5-0f23fd.jpg",
    "images/dumborc-ddf-350-with-x10fg-x10f-10ch-rc-radio-transmitter-and-receiver/6-a611ad.jpg"
   ],
-  "name": "DUMBORC DDF-350 With X10FG/X10F 10CH RC Radio Transmitter and Receiver",
-  "brand": "DUMBORC",
+  "name": "DumboRC DDF-350 with X10FG/X10F 10CH RC Radio Transmitter and Receiver",
+  "brand": "DumboRC",
   "category": "Radios & Receivers",
   "price": 6999,
   "scale": [
@@ -5483,8 +5483,8 @@
    "images/hotrc-ct-10b-transmitter/7-2893d8.jpg",
    "images/hotrc-ct-10b-transmitter/8-aae663.jpg"
   ],
-  "name": "HotRc CT-10B Transmitter & F-10A 10 Channel Receiver",
-  "brand": "Hotrc",
+  "name": "HotRC CT-10B Transmitter & F-10A 10 Channel Receiver",
+  "brand": "HotRC",
   "category": "Radios & Receivers",
   "price": 4299,
   "scale": [
@@ -5527,7 +5527,7 @@
    "images/dirc-shock-absorbers-100mm-110mm-120mm/2-0ee382.jpg",
    "images/dirc-shock-absorbers-100mm-110mm-120mm/1-7d6ec2.jpg"
   ],
-  "name": "DIRC SHOCK ABSORBERS [100mm/110mm/120mm]",
+  "name": "DIRC Shock Absorbers [100mm/110mm/120mm]",
   "brand": "DIRC",
   "category": "Shocks",
   "price": 4949,
@@ -5576,7 +5576,7 @@
    "images/neebrc-2830-2400kv-outrunner-brushless-motor-am32-45a-tplug-esc-1-12-r/3-6167d8.jpg",
    "images/neebrc-2830-2400kv-outrunner-brushless-motor-am32-45a-tplug-esc-1-12-r/4-e97b48.jpg"
   ],
-  "name": "NEEBRC 2830 2400KV Outrunner Brushless Motor AM32 45A TPlug ESC 1/12 RC Crawler Car MN128/",
+  "name": "NEEBRC 2830 2400KV Outrunner Brushless Motor AM32 45A T-Plug ESC 1/12 RC Crawler Car MN128/",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 2999,
@@ -5645,7 +5645,7 @@
    "images/hobbywing-quicrun-fusion-mini16-30a-3000kv-brushless-2-in-1-esc-motor/1-33817f.jpg",
    "images/hobbywing-quicrun-fusion-mini16-30a-3000kv-brushless-2-in-1-esc-motor/2-050222.jpg"
   ],
-  "name": "HOBBYWING QUICRUN Fusion Mini16 30A 3000KV Brushless 2 in 1 ESC Motor Combo",
+  "name": "Hobbywing QuicRun Fusion Mini16 30A 3000KV Brushless 2 in 1 ESC Motor Combo",
   "brand": "Hobbywing",
   "category": "Motors & ESCs",
   "price": 6499,
@@ -5666,7 +5666,7 @@
    "images/rc-car-jack-stand-accessory/1-6714c5.jpg",
    "images/rc-car-jack-stand-accessory/2-eda676.jpg"
   ],
-  "name": "Rc Car Jack Stand Accessory",
+  "name": "RC Car Jack Stand Accessory",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 899,
@@ -5708,7 +5708,7 @@
   "images": [
    "images/mini-open-lid-metal-fuel-can/1-93d661.jpg"
   ],
-  "name": "Mini open lid metal fuel can",
+  "name": "Mini Open Lid Metal Fuel Can",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 419,
@@ -5761,7 +5761,7 @@
    "images/trx4-m-scx24-1-18-scale-model-accessories/2-c8459d.jpg",
    "images/trx4-m-scx24-1-18-scale-model-accessories/3-4cc67d.jpg"
   ],
-  "name": "TRX4-M SCX24 1/18 Scale Model Accessories",
+  "name": "TRX-4M SCX24 1/18 Scale Model Accessories",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 899,
@@ -5828,7 +5828,7 @@
    "images/roof-light-multi-color-flowing-dual-row-led-lights/4-02f0f2.jpg",
    "images/roof-light-multi-color-flowing-dual-row-led-lights/5-02f0f2.jpg"
   ],
-  "name": "Roof Light Multi-color Flowing Dual-row LED Lights",
+  "name": "Roof Light Multi-colour Flowing Dual-Row LED Lights",
   "brand": "Generic",
   "category": "Lights",
   "price": 1299,
@@ -6091,7 +6091,7 @@
    "images/hobbywing-quicrun-outer-3530-sl-1700kv-2200kv-sensorless-brushless-mot/3-a0195d.jpg",
    "images/hobbywing-quicrun-outer-3530-sl-1700kv-2200kv-sensorless-brushless-mot/4-7363eb.jpg"
   ],
-  "name": "HobbyWing QuicRun Outer 3530 SL 1700KV 2200KV Sensorless Brushless Motor for 1/10 1/12 Car",
+  "name": "Hobbywing QuicRun Outer 3530 SL 1700KV 2200KV Sensorless Brushless Motor for 1/10 1/12 Car",
   "brand": "Hobbywing",
   "category": "Motors & ESCs",
   "price": 3559,
@@ -6129,7 +6129,7 @@
    "images/hobbywing-quicrun-wp-16bl30-g2-30a-esc-2435sl-g3-4500kv-6500kv-motor-f/2-f7ff69.jpg",
    "images/hobbywing-quicrun-wp-16bl30-g2-30a-esc-2435sl-g3-4500kv-6500kv-motor-f/3-c0c15a.jpg"
   ],
-  "name": "Hobbywing QuicRun WP 16BL30 G2 30A ESC/2435SL G3 4500KV/6500KV Motor  for 1/16 1/18 Tourin",
+  "name": "Hobbywing QuicRun WP 16BL30 G2 30A ESC/2435SL G3 4500KV/6500KV Motor for 1/16 1/18 Tourin",
   "brand": "Hobbywing",
   "category": "Motors & ESCs",
   "price": 2099,
@@ -6171,7 +6171,7 @@
    "images/hobbywing-quicrun-3652-3660-sl-g2-brushless-motor-waterproof-suitable/2-516818.jpg",
    "images/hobbywing-quicrun-3652-3660-sl-g2-brushless-motor-waterproof-suitable/3-0b52cc.jpg"
   ],
-  "name": "HobbyWing QuicRun 3652/3660 SL G2 Brushless Motor Waterproof Suitable for 1/10 RC Car",
+  "name": "Hobbywing QuicRun 3652/3660 SL G2 Brushless Motor Waterproof Suitable for 1/10 RC Car",
   "brand": "Hobbywing",
   "category": "Motors & ESCs",
   "price": 2899,
@@ -6228,7 +6228,7 @@
    "images/hobbywing-quicrun-wp-mini24-25a-esc-1621sl-3500kv-brushless-sensorless/2-fbc602.jpg",
    "images/hobbywing-quicrun-wp-mini24-25a-esc-1621sl-3500kv-brushless-sensorless/3-4b518f.jpg"
   ],
-  "name": "Hobbywing QuicRun WP-MINI24 25A ESC, 1621SL 3500KV Brushless Sensorless Motor Combo for 1/",
+  "name": "Hobbywing QuicRun WP-Mini24 25A ESC, 1621SL 3500KV Brushless Sensorless Motor Combo for 1/",
   "brand": "Hobbywing",
   "category": "Motors & ESCs",
   "price": 2999,
@@ -6270,8 +6270,8 @@
    "images/hobbywing-quicrun-wp-10bl80-waterproof-esc-for-1-10-rc-car-2-4s-lipo-8/1-be87d8.jpg",
    "images/hobbywing-quicrun-wp-10bl80-waterproof-esc-for-1-10-rc-car-2-4s-lipo-8/2-fdb9f2.jpg"
   ],
-  "name": "HobbyWing QuicRun WP 10BL80 Waterproof ESC for 1/10 RC Car 2-4S LiPo 80A",
-  "brand": "HOBBYWING",
+  "name": "Hobbywing QuicRun WP 10BL80 Waterproof ESC for 1/10 RC Car 2-4S LiPo 80A",
+  "brand": "Hobbywing",
   "category": "Motors & ESCs",
   "price": 4998,
   "scale": [
@@ -6312,7 +6312,7 @@
   "images": [
    "images/jx-servo-20-45kg-digital-servo-motor-metal-gear-rc-servo/1-a10fd2.jpg"
   ],
-  "name": "JX Servo 20-45KG Digital Servo Motor Metal Gear RC Servo",
+  "name": "JX Servo 20-45kg Digital Servo Motor Metal Gear RC Servo",
   "brand": "JX Servo",
   "category": "Servos",
   "price": 1499,
@@ -6370,7 +6370,7 @@
    "images/mini-20a-esc-rc-boat-car-prototank-top-2khz-forward-reverse-speed-cont/1-99d9a2.jpg",
    "images/mini-20a-esc-rc-boat-car-prototank-top-2khz-forward-reverse-speed-cont/2-9c218c.jpg"
   ],
-  "name": "Mini 20A ESC RC Boat Car Prototank Top 2KHz Forward Reverse Speed Controller Metal Brush B",
+  "name": "Mini 20A ESC RC Boat Car Prototank Top 2kHz Forward Reverse Speed Controller Metal Brush B",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 599,
@@ -6392,7 +6392,7 @@
    "images/dsservo-45kg-coreless-ds3245-digital-servo-metal-motor-7-4v-waterproof/1-aa9bf3.jpg",
    "images/dsservo-45kg-coreless-ds3245-digital-servo-metal-motor-7-4v-waterproof/2-196638.jpg"
   ],
-  "name": "Dsservo 45kg Coreless DS3245 Digital Servo Metal Motor 7.4V Waterproof IP66 with 25T Servo",
+  "name": "DSServo 45kg Coreless DS3245 Digital Servo Metal Motor 7.4V Waterproof IP66 with 25T Servo",
   "brand": "DS servo",
   "category": "Servos",
   "price": 2299,
@@ -6414,7 +6414,7 @@
    "images/dsservo-35kg-ds3235-pro-digital-servo-steel-gear-coreless-motor-waterp/1-29c1ff.jpg",
    "images/dsservo-35kg-ds3235-pro-digital-servo-steel-gear-coreless-motor-waterp/2-988d0b.jpg"
   ],
-  "name": "Dsservo 35kg DS3235 PRO Digital Servo Steel Gear Coreless Motor Waterproof",
+  "name": "DSServo 35kg DS3235 Pro Digital Servo Steel Gear Coreless Motor Waterproof",
   "brand": "DS Servo",
   "category": "Servos",
   "price": 2099,
@@ -6438,7 +6438,7 @@
    "images/3548-1200kv-outer-rotor-brushless-motor-80a-esc-combo-for-1-8-1-10-rc/3-927840.jpg",
    "images/3548-1200kv-outer-rotor-brushless-motor-80a-esc-combo-for-1-8-1-10-rc/4-0b4936.jpg"
   ],
-  "name": "3548 1200KV Outer Rotor Brushless Motor 80A ESC Combo for 1/8 1/10 RC Crawler Car Upgrade ",
+  "name": "3548 1200KV Outer Rotor Brushless Motor 80A ESC Combo for 1/8 1/10 RC Crawler Car Upgrade",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 3999,
@@ -6506,7 +6506,7 @@
    "images/1212-3500kv-outrunner-brushless-motor-25a-metal-esc-combo-for-1-18-trx/3-b1dbb4.jpg",
    "images/1212-3500kv-outrunner-brushless-motor-25a-metal-esc-combo-for-1-18-trx/4-ead67f.jpg"
   ],
-  "name": "1212 3500KV/5000KV Outrunner Brushless Motor 25A Metal ESC Combo for 1/18 TRX4M FCX18 1/24",
+  "name": "1212 3500KV/5000KV Outrunner Brushless Motor 25A Metal ESC Combo for 1/18 TRX-4M FCX18 1/24",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 2999,
@@ -6616,7 +6616,7 @@
    "images/1-30-aluminum-transmission-gearbox-assembly-for-axial-scx30/5-7e7ff8.jpg",
    "images/1-30-aluminum-transmission-gearbox-assembly-for-axial-scx30/6-3eeb1b.jpg"
   ],
-  "name": "1/30 Aluminum Transmission Gearbox Assembly for Axial SCX30",
+  "name": "1/30 Aluminium Transmission Gearbox Assembly for Axial SCX30",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 2499,
@@ -6737,7 +6737,7 @@
    "images/pyfore-anti-wear-grease/5-ba67af.jpg",
    "images/pyfore-anti-wear-grease/6-713fcb.jpg"
   ],
-  "name": "PYFORE Anti-wear Grease",
+  "name": "PYFORE Anti-Wear Grease",
   "brand": "PYFORE",
   "category": "Gears & Drivetrain",
   "price": 439,
@@ -6970,7 +6970,7 @@
    "images/1-9-inch-beadlock-wheels-7/3-86ec1d.jpg",
    "images/1-9-inch-beadlock-wheels-7/4-cfe72d.jpg"
   ],
-  "name": "1.9 Inch Beadlock Wheels",
+  "name": "1.9\" Beadlock Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "scale": [
@@ -7034,7 +7034,7 @@
   "images": [
    "images/1-9-inch-beadlock-wheels-6/1-6bd387.jpg"
   ],
-  "name": "1.9 inch Beadlock Wheels",
+  "name": "1.9\" Beadlock Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2998,
@@ -7079,7 +7079,7 @@
   "images": [
    "images/1-9-inch-beadlock-wheels-5/1-705fff.jpg"
   ],
-  "name": "1.9 inch Beadlock Wheels",
+  "name": "1.9\" Beadlock Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2998,
@@ -7173,7 +7173,7 @@
    "images/pyfore-1-9-inch-beadlock-wheels/3-0ab0f7.jpg",
    "images/pyfore-1-9-inch-beadlock-wheels/4-4fdecf.jpg"
   ],
-  "name": "PYFORE 1.9 inch Beadlock Wheels",
+  "name": "PYFORE 1.9\" Beadlock Wheels",
   "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 2998,
@@ -7216,7 +7216,7 @@
    "images/retro-1-9inch-brass-beadlock-wheels-weighted/3-55e27e.jpg",
    "images/retro-1-9inch-brass-beadlock-wheels-weighted/4-e16f59.jpg"
   ],
-  "name": "Retro 1.9inch Brass Beadlock Wheels [Weighted]",
+  "name": "Retro 1.9\" Brass Beadlock Wheels [Weighted]",
   "brand": "PYFORE",
   "category": "Tyres & Wheels",
   "price": 4249,
@@ -7259,7 +7259,7 @@
   "images": [
    "images/1-9-inch-beadlock-wheels-4/1-1b4e51.jpg"
   ],
-  "name": "1.9 inch Beadlock Wheels",
+  "name": "1.9\" Beadlock Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2998,
@@ -7308,7 +7308,7 @@
    "images/1-9-inch-beadlock-wheels-3/4-b8f7d9.jpg",
    "images/1-9-inch-beadlock-wheels-3/5-e2862b.jpg"
   ],
-  "name": "1.9 inch Beadlock Wheels",
+  "name": "1.9\" Beadlock Wheels",
   "brand": "Cool Racing",
   "category": "Tyres & Wheels",
   "price": 3289,
@@ -7354,7 +7354,7 @@
    "images/1-9-inch-beadlock-wheels-2/6-bf688f.jpg",
    "images/1-9-inch-beadlock-wheels-2/7-685ecf.jpg"
   ],
-  "name": "1.9 inch Beadlock Wheels",
+  "name": "1.9\" Beadlock Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 2998,
@@ -7420,7 +7420,7 @@
    "images/1-10-or-1-8-scale-simulation-luggage-bag/3-71dc9c.jpg",
    "images/1-10-or-1-8-scale-simulation-luggage-bag/4-ca5d96.jpg"
   ],
-  "name": "1/10 or 1/8 scale simulation luggage bag",
+  "name": "1/10 or 1/8 Scale Simulation Luggage Bag",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 1149,
@@ -7527,7 +7527,7 @@
   "images": [
    "images/high-quality-metal-17mm-socket-removing-tire-nuts/1-a7dcab.jpg"
   ],
-  "name": "High Quality Metal 17mm Socket Removing Tire Nuts",
+  "name": "High Quality Metal 17mm Socket Removing Tyre Nuts",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 389,
@@ -7550,7 +7550,7 @@
    "images/8-1-10-rc-remote-control-off-road-climbing-car-simulation-metal-electr/2-5eff74.jpg",
    "images/8-1-10-rc-remote-control-off-road-climbing-car-simulation-metal-electr/3-21473b.jpg"
   ],
-  "name": "/8 1/10 RC Remote Control Off-Road Climbing Car Simulation Metal Electric Winch",
+  "name": "1/8 1/10 RC Remote Control Off-Road Climbing Car Simulation Metal Electric Winch",
   "brand": "Generic",
   "category": "Winch",
   "price": 2999,
@@ -7681,7 +7681,7 @@
   "images": [
    "images/metal-multi-function-ball-head-shock-absorber-pliers/1-172091.jpg"
   ],
-  "name": "Metal Multi-function Ball Head Shock Absorber Pliers",
+  "name": "Metal Multi-Function Ball Head Shock Absorber Pliers",
   "brand": "Generic",
   "category": "Tools & Accessories",
   "price": 1249,
@@ -7929,7 +7929,7 @@
    "images/1-10-model-climbing-car-simulation-electric-winch/1-cd32ef.jpg"
   ],
   "name": "1/10 Model Climbing Car Simulation Electric Winch",
-  "brand": "Redspider",
+  "brand": "Red Spider",
   "category": "Winch",
   "price": 2899,
   "scale": [
@@ -8100,7 +8100,7 @@
    "images/grc-1-9inch-camel-cup-vintage-metal-wheel-hub/2-cf3719.jpg",
    "images/grc-1-9inch-camel-cup-vintage-metal-wheel-hub/3-d07a48.jpg"
   ],
-  "name": "GRC 1.9inch Camel Cup Vintage Metal Wheel Hub",
+  "name": "GRC 1.9\" Camel Cup Vintage Metal Wheel Hub",
   "brand": "GRC Racing",
   "category": "Tyres & Wheels",
   "price": 4299,
@@ -8281,7 +8281,7 @@
    "images/scx30-brass-steering-cup/2-4c5d84.jpg",
    "images/scx30-brass-steering-cup/3-c379ab.jpg"
   ],
-  "name": "SCX30 Brass Steering cup",
+  "name": "SCX30 Brass Steering Cup",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 1579,
@@ -8305,7 +8305,7 @@
    "images/scx30-metal-clearance-links/4-a133f8.jpg",
    "images/scx30-metal-clearance-links/5-bd1e4c.jpg"
   ],
-  "name": "Scx30 Metal Clearance links",
+  "name": "SCX30 Metal Clearance Links",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 1589,
@@ -8431,7 +8431,7 @@
    "images/scx30-0-7-inch-wheels-4/2-050f6f.jpg",
    "images/scx30-0-7-inch-wheels-4/3-4f7f9a.jpg"
   ],
-  "name": "SCX30 0.7 inch Wheels",
+  "name": "SCX30 0.7\" Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1749,
@@ -8474,7 +8474,7 @@
    "images/scx30-0-7-inch-wheels-3/3-e487cf.jpg",
    "images/scx30-0-7-inch-wheels-3/4-0e45d6.jpg"
   ],
-  "name": "SCX30 0.7 inch Wheels",
+  "name": "SCX30 0.7\" Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1819,
@@ -8516,7 +8516,7 @@
    "images/scx30-0-7-inch-wheels-2/2-663321.jpg",
    "images/scx30-0-7-inch-wheels-2/3-2955f9.jpg"
   ],
-  "name": "SCX30 0.7 inch Wheels",
+  "name": "SCX30 0.7\" Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1739,
@@ -8558,7 +8558,7 @@
    "images/scx30-0-7-inch-brass-wheels/2-463419.jpg",
    "images/scx30-0-7-inch-brass-wheels/3-56b033.jpg"
   ],
-  "name": "SCX30 0.7 inch Brass Wheels",
+  "name": "SCX30 0.7\" Brass Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1999,
@@ -8595,7 +8595,7 @@
    "images/scx30-0-7-inch-wheels/2-fb8b74.jpg",
    "images/scx30-0-7-inch-wheels/3-d77ad1.jpg"
   ],
-  "name": "SCX30 0.7 inch Wheels",
+  "name": "SCX30 0.7\" Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1789,
@@ -8714,7 +8714,7 @@
    "images/rtw-screwdriver-handle-aluminum/5-9b786a.jpg",
    "images/rtw-screwdriver-handle-aluminum/6-0ee87d.jpg"
   ],
-  "name": "RTW Screwdriver Handle [Aluminum]",
+  "name": "RTW Screwdriver Handle [Aluminium]",
   "brand": "RTW",
   "category": "Tools & Accessories",
   "price": 789,
@@ -8767,7 +8767,7 @@
   "images": [
    "images/scx30-silicone-tyre-inserts/1-0e629f.jpg"
   ],
-  "name": "Scx30 silicone tyre inserts",
+  "name": "SCX30 Silicone Tyre Inserts",
   "brand": "",
   "category": "Tyres & Wheels",
   "price": 749,
@@ -8816,7 +8816,7 @@
   "images": [
    "images/mjx-h18p-front-axle-cvd/1-0cfc81.jpg"
   ],
-  "name": "MJX H18P Front Axle Cvd",
+  "name": "MJX H18P Front Axle CVD",
   "brand": "MJX",
   "category": "Gears & Drivetrain",
   "price": 599,
@@ -8836,7 +8836,7 @@
   "images": [
    "images/mjx-h18p-front-rear-axle/1-9f1e1d.jpg"
   ],
-  "name": "MJX H18P Front/ Rear Axle Rod",
+  "name": "MJX H18P Front/Rear Axle Rod",
   "brand": "MJX",
   "category": "Gears & Drivetrain",
   "price": 499,
@@ -8876,7 +8876,7 @@
   "images": [
    "images/mjx-h18p-skid-plate/1-309d68.jpg"
   ],
-  "name": "MJX H18P Skid plate",
+  "name": "MJX H18P Skid Plate",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 599,
@@ -8901,7 +8901,7 @@
    "images/mjx-h18p-steering-link/5-a4daad.jpg",
    "images/mjx-h18p-steering-link/6-0ad3fd.jpg"
   ],
-  "name": "MJX H18P Steering link",
+  "name": "MJX H18P Steering Link",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 999,
@@ -8954,8 +8954,8 @@
    "images/red-spider-1-10-scale-headlight/3-f6e22d.jpg",
    "images/red-spider-1-10-scale-headlight/4-65335e.jpg"
   ],
-  "name": "Red spider 1/10 Scale headlight",
-  "brand": "Redspider",
+  "name": "Red Spider 1/10 Scale Headlight",
+  "brand": "Red Spider",
   "category": "Lights",
   "price": 699,
   "scale": [
@@ -8996,7 +8996,7 @@
    "images/mjx-h18p-metal-clearance-links/5-6f211c.jpg",
    "images/mjx-h18p-metal-clearance-links/6-29424d.jpg"
   ],
-  "name": "MJX H18P Metal Clearance links",
+  "name": "MJX H18P Metal Clearance Links",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 1499,
@@ -9071,8 +9071,8 @@
   "images": [
    "images/mjx-h18p-metal-axle-housing-front-rear/1-8e93f8.jpg"
   ],
-  "name": "MJX H18P Metal Axle Housing[Front & Rear]",
-  "brand": "GENERIC",
+  "name": "MJX H18P Metal Axle Housing [Front & Rear]",
+  "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 2750,
   "scale": [
@@ -9091,7 +9091,7 @@
   "images": [
    "images/rlaarlo-1-7-skid-plate-set/1-a4ed61.jpg"
   ],
-  "name": "Rlaarlo 1/7 Skid plate set",
+  "name": "Rlaarlo 1/7 Skid Plate Set",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 2999,
@@ -9205,7 +9205,7 @@
   "images": [
    "images/rlaarlo-1-7-wheel-weights/1-e082d2.jpg"
   ],
-  "name": "Rlaarlo 1/7 Wheel Weights [set of 4]",
+  "name": "Rlaarlo 1/7 Wheel Weights [Set of 4]",
   "brand": "Rlaarlo",
   "category": "Tyres & Wheels",
   "price": 6000,
@@ -9325,7 +9325,7 @@
    "images/scx30-wheels/2-15d699.jpg",
    "images/scx30-wheels/3-fe0551.jpg"
   ],
-  "name": "SCX30 0.7 inch Wheels",
+  "name": "SCX30 0.7\" Wheels",
   "brand": "Generic 0.7inch Wheels",
   "category": "Tyres & Wheels",
   "price": 1749,
@@ -9366,7 +9366,7 @@
    "images/scx30-driveshafts/1-0f93fa.jpg",
    "images/scx30-driveshafts/2-f90796.jpg"
   ],
-  "name": "SCX30 Driveshafts [K10, Bronco, wrangler]",
+  "name": "SCX30 Driveshafts [K10, Bronco, Wrangler]",
   "brand": "Generic",
   "category": "Gears & Drivetrain",
   "price": 1100,
@@ -9388,7 +9388,7 @@
    "images/scx30-brushless-upgrade-set/2-f3e6a1.jpg",
    "images/scx30-brushless-upgrade-set/3-000cc9.jpg"
   ],
-  "name": "FLYUEACE 1212 5000KV Outrunner Brushless Motor and FAM32 25A ESC Combo Set for 1/30 RC Cra",
+  "name": "Flyueace 1212 5000KV Outrunner Brushless Motor and FAM32 25A ESC Combo Set for 1/30 RC Cra",
   "brand": "Generic",
   "category": "Motors & ESCs",
   "price": 2998,
@@ -9505,7 +9505,7 @@
   "images": [
    "images/mjx-h18p-metal-differential-set/1-419321.jpg"
   ],
-  "name": "MJX H18P Metal Differentials & Portal gears",
+  "name": "MJX H18P Metal Differentials & Portal Gears",
   "brand": "MJX",
   "category": "Gears & Drivetrain",
   "price": 1125,
@@ -9639,7 +9639,7 @@
    "images/red-spider-1-9-inch-beadlock-wheels-2/2-c94b02.jpg",
    "images/red-spider-1-9-inch-beadlock-wheels-2/3-2435a9.jpg"
   ],
-  "name": "Red Spider 1.9 inch Beadlock Wheels",
+  "name": "Red Spider 1.9\" Beadlock Wheels",
   "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 3580,
@@ -9730,7 +9730,7 @@
    "images/1-9-inch-beadlock-wheels/2-fedcaf.jpg",
    "images/1-9-inch-beadlock-wheels/3-4aeb74.jpg"
   ],
-  "name": "1.9 inch Beadlock Wheels",
+  "name": "1.9\" Beadlock Wheels",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 3279,
@@ -9872,7 +9872,7 @@
   "images": [
    "images/2-6-inch-wheels-and-tyres-for-1-7/1-6b8b6a.jpg"
   ],
-  "name": "2.6 inch Wheels and Tyres for 1/7",
+  "name": "2.6\" Wheels and Tyres for 1/7",
   "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 7600,
@@ -9916,7 +9916,7 @@
   "images": [
    "images/red-spider-1-9-inch-wheels-with-tyres/1-9011fe.jpg"
   ],
-  "name": "Red Spider 1.9 inch Wheels with Tyres",
+  "name": "Red Spider 1.9\" Wheels with Tyres",
   "brand": "Red Spider",
   "category": "Tyres & Wheels",
   "price": 5800,
@@ -10011,8 +10011,8 @@
   "images": [
    "images/hobbypark-65kg-servo/1-31ea10.jpg"
   ],
-  "name": "Hobbypark 65kg Servo",
-  "brand": "Hobbypark",
+  "name": "HobbyPark 65kg Servo",
+  "brand": "HobbyPark",
   "category": "Servos",
   "price": 6749,
   "scale": [
@@ -10277,8 +10277,8 @@
   "images": [
    "images/flysky-r7d-receiver/1-b5d048.jpg"
   ],
-  "name": "Flysky R7D Receiver",
-  "brand": "Flysky",
+  "name": "FlySky R7D Receiver",
+  "brand": "FlySky",
   "category": "Radios & Receivers",
   "price": 1750,
   "scale": [
@@ -10302,8 +10302,8 @@
   "images": [
    "images/flysky-r11p-receiver/1-32509d.jpg"
   ],
-  "name": "Flysky R11P Receiver",
-  "brand": "Flysky",
+  "name": "FlySky R11P Receiver",
+  "brand": "FlySky",
   "category": "Radios & Receivers",
   "price": 2000,
   "scale": [
@@ -10439,8 +10439,8 @@
   "images": [
    "images/flysky-r11p-bs-receiver/1-09ef99.webp"
   ],
-  "name": "Flysky R11P BS Receiver",
-  "brand": "Flysky",
+  "name": "FlySky R11P BS Receiver",
+  "brand": "FlySky",
   "category": "Radios & Receivers",
   "price": 1700,
   "scale": [
@@ -10519,8 +10519,8 @@
    "images/flysky-g11p-transmitter-english/2-7f822f.webp",
    "images/flysky-g11p-transmitter-english/3-69b509.png"
   ],
-  "name": "Flysky G11P Transmitter[English]",
-  "brand": "Flysky",
+  "name": "FlySky G11P Transmitter [English]",
+  "brand": "FlySky",
   "category": "Radios & Receivers",
   "price": 17500,
   "scale": [
@@ -11088,7 +11088,7 @@
    "images/1-9-inch-silicone-tyre-inserts/5-216cec.jpg",
    "images/1-9-inch-silicone-tyre-inserts/6-90dca6.jpg"
   ],
-  "name": "1.9 inch Silicone Tyre Inserts",
+  "name": "1.9\" Silicone Tyre Inserts",
   "brand": "Generic",
   "category": "Tyres & Wheels",
   "price": 1460,
@@ -11136,7 +11136,7 @@
   "images": [
    "images/injora-1-0-inch-crawler-tyres/1-873e71.png"
   ],
-  "name": "Injora 1.0 inch Crawler Tyres",
+  "name": "Injora 1.0\" Crawler Tyres",
   "brand": "Injora",
   "category": "Tyres & Wheels",
   "price": 2150,

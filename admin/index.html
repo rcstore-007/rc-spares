@@ -321,30 +321,58 @@ textarea{resize:vertical;min-height:84px}
   /* ---------- AI (Gemini, free tier) ---------- */
   var PROMPT='You write product listings for a small online shop in India that sells RC car spare parts.\n\nProduct the shop owner typed: "{name}"\n\nUse Google Search if available to check the product. Return ONLY a JSON object with these keys:\n- "name": clean product title, brand first if known, max 80 characters\n- "brand": brand name, or ""\n- "description": 2 to 3 plain sentences for a hobbyist customer: what the part is, what it is used for, one or two key facts. No hype, no emojis, no prices, no shipping promises.\n- "fits": short list of RC models or vehicle types it fits, or ""\n- "specs": object of up to 6 key specifications. Only facts you are sure of.\n- "category": exactly one of '+JSON.stringify(CATS)+'\n- "scales": list using only these values: '+JSON.stringify(SCALES)+'\n- "notes": one short sentence telling the shop owner anything uncertain they should check, or ""\nNever invent compatibility or specs you are not sure about.';
   var GBASE='https://generativelanguage.googleapis.com/v1beta';
-  var FALLBACK=['gemini-2.5-flash','gemini-3.5-flash','gemini-3-flash-preview','gemini-2.5-flash-lite','gemini-3.1-flash-lite'];
-  var SKIP=['image','tts','live','audio','embedding','robotics','thinking','learnlm','gemma','aqa'];
+  // free models, newest first; Google keeps renaming these, so the page also asks Google which ones this key has
+  var FALLBACK=['gemini-3.8-flash','gemini-3.6-flash','gemini-flash-latest','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-flash-lite-latest','gemini-3.5-flash','gemma-4-27b-it'];
+  var RETIRED=/^gemini-(1\.|2\.0|2\.5)/;
+  var SKIP=['image','tts','live','audio','embedding','robotics','thinking','learnlm','aqa','nano','computer-use'];
   async function models(){
     var order=[load('rc-ai-model'),CFG.gemini_model].concat(FALLBACK).filter(Boolean),avail=[];
     try{
       var r=await fetch(GBASE+'/models?pageSize=1000&key='+encodeURIComponent(CFG.gemini_key));
       if(r.status===400||r.status===403)throw new Error('Google refused the Gemini key.');
       if(r.ok)avail=((await r.json()).models||[]).filter(function(m){return (m.supportedGenerationMethods||[]).indexOf('generateContent')>=0;})
-        .map(function(m){return m.name.replace('models/','');}).filter(function(n){return n.indexOf('gemini')===0&&!SKIP.some(function(w){return n.indexOf(w)>=0;});});
+        .map(function(m){return m.name.replace('models/','');}).filter(function(n){return (n.indexOf('gemini')===0||n.indexOf('gemma-4')===0)&&!SKIP.some(function(w){return n.indexOf(w)>=0;});});
     }catch(e){if(e.message.indexOf('refused')>=0)throw e;}
     if(avail.length){
       order=order.filter(function(m){return avail.indexOf(m)>=0;});
-      avail.sort(function(a,b){return (a.indexOf('flash')<0)-(b.indexOf('flash')<0)||(a.indexOf('lite')>=0)-(b.indexOf('lite')>=0);}).forEach(function(m){if(order.indexOf(m)<0)order.push(m);});
+      function ver(n){var v=/-(\d+(?:\.\d+)?)-/.exec(n);return v?parseFloat(v[1]):0;}
+      function grp(n){return n.indexOf('flash')>=0?0:(n.indexOf('gemma')===0?2:1);}
+      avail.sort(function(a,b){return grp(a)-grp(b)||(a.indexOf('lite')>=0)-(b.indexOf('lite')>=0)||(a.indexOf('preview')>=0)-(b.indexOf('preview')>=0)||ver(b)-ver(a);}).forEach(function(m){if(order.indexOf(m)<0)order.push(m);});
     }
-    return order.filter(function(m,i){return order.indexOf(m)===i;}).slice(0,5);
+    return order.filter(function(m,i){return m&&!RETIRED.test(m)&&order.indexOf(m)===i;}).slice(0,10);
+  }
+  // when Gemini can't help: a plain listing built from the part name alone
+  function basicListing(name){
+    var n=String(name).replace(/\s+/g,' ').trim(),low=n.toLowerCase();
+    var CW=[['Tyres & Wheels',/\b(tyres?|tires?|wheels?|rims?|beadlock|inserts?|hex)\b/],['Motors & ESCs',/\b(motor|esc|brushless|brushed|kv|speed controller|combo)\b/],
+      ['Servos',/\b(servo|horn)\b/],['Shocks',/\b(shocks?|dampers?|springs?|absorbers?)\b/],['Batteries & Chargers',/\b(battery|batteries|lipo|nimh|charger|mah)\b/],
+      ['Gears & Drivetrain',/\b(gears?|pinion|spur|axles?|diff|differential|driveshafts?|transmission|gearbox|cvd|knuckles?|links?|portal)\b/],
+      ['Lights',/\b(lights?|led|lamp|lightbar)\b/],['Winch',/\bwinch\b/],['Radios & Receivers',/\b(transmitter|receiver|radio|remote|antenna)\b/]];
+    var cat='Tools & Accessories';for(var i=0;i<CW.length;i++)if(CW[i][1].test(low)){cat=CW[i][0];break;}
+    var sc=[],fits=[],m,rx=/\b1\s*[\/:]\s*(\d{1,2})\b/g;
+    while((m=rx.exec(n))){var x='1:'+m[1];if(SCALES.indexOf(x)>=0&&sc.indexOf(x)<0)sc.push(x);}
+    [[/\bscx24\b/,'Axial SCX24','1:24'],[/\bscx10\b/,'Axial SCX10','1:10'],[/\bscx30\b/,'Axial SCX30','1:30'],[/\btrx-?4m\b/,'Traxxas TRX-4M','1:18'],
+     [/\bfcx24\b/,'FMS FCX24','1:24'],[/\bfcx18\b/,'FMS FCX18','1:18'],[/\bh18p\b/,'MJX H18P','1:18'],[/\bmn ?(82|99s|168|78|128)\b/,'MN 1/12 series','1:12']]
+     .forEach(function(c){if(c[0].test(low)){fits.push(c[1]);if(sc.indexOf(c[2])<0)sc.push(c[2]);}});
+    if(!sc.length&&(m=/\b(1\.0|1\.3|1\.9|2\.2)\s*-?\s*(inch|")/.exec(low)))sc=({'1.0':['1:24'],'1.3':['1:18'],'1.9':['1:10'],'2.2':['1:10','1:8']})[m[1]];
+    var sp={};if((m=/(\d+(?:\.\d+)?)\s*-?\s*inch/.exec(low)))sp.Size=m[1]+' inch';if((m=/\b(\d{3,5})\s*kv\b/.exec(low)))sp.KV=m[1]+'KV';
+    if((m=/\b(\d{3,5})\s*mah\b/.exec(low)))sp.Capacity=m[1]+' mAh';
+    var brands=['Traxxas','Axial','Arrma','Hobbywing','Redcat','FMS','MJX','Injora','GRC','RTW','Flysky','Radiolink','SkyRC','HOTA','Rlaarlo','Pyfore','Red Spider','Hobbypark'];
+    var brand='';brands.forEach(function(b){if(!brand&&low.indexOf(b.toLowerCase())>=0)brand=b;});
+    var noun={'Tyres & Wheels':'tyre and wheel part','Motors & ESCs':'motor and speed-controller part','Servos':'steering servo part','Shocks':'suspension part','Batteries & Chargers':'power part','Gears & Drivetrain':'drivetrain part','Lights':'lighting part','Winch':'winch part','Radios & Receivers':'radio part','Tools & Accessories':'accessory'}[cat];
+    var st=sc.length?' for '+sc.map(function(x){return x.replace(':','/');}).join(' and ')+' scale RC cars':' for RC cars';
+    return {name:n,brand:brand,category:cat,scales:sc,fits:fits.join(', '),specs:sp,
+      description:n+' – a '+noun+st+'. Check the size, mounting and fit against your own car before ordering, or send us a photo on WhatsApp and we\'ll confirm it fits.'};
   }
   function parseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?/,'').replace(/```$/,'').trim();var a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1));}
   async function writeListing(name){
     var tried=[],list=await models();
     for(var i=0;i<list.length;i++){
       var m=list[i];
-      var bodies=[
-        {contents:[{role:'user',parts:[{text:PROMPT.replace('{name}',name)}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.3}},
-        {contents:[{role:'user',parts:[{text:PROMPT.replace('{name}',name)}]}],generationConfig:{temperature:0.3,responseMimeType:'application/json'}}
+      var c=[{role:'user',parts:[{text:PROMPT.replace('{name}',name)}]}];
+      var bodies=m.indexOf('gemma')===0?[{contents:c,generationConfig:{temperature:0.3}}]:[
+        {contents:c,tools:[{google_search:{}}],generationConfig:{temperature:0.3}},
+        {contents:c,generationConfig:{temperature:0.3,responseMimeType:'application/json'}}
       ];
       for(var j=0;j<bodies.length;j++){
         var r;
@@ -358,11 +386,13 @@ textarea{resize:vertical;min-height:84px}
           }catch(e){tried.push(m+': reply could not be read');continue;}
         }
         var em=(j2.error&&j2.error.message)||('error '+r.status);
+        if(r.status===429&&!bodies[j]._waited){var wait=0;((j2.error&&j2.error.details)||[]).forEach(function(d){if(d.retryDelay)wait=parseFloat(d.retryDelay)||0;});
+          if(wait>0&&wait<=25){bodies[j]._waited=1;await new Promise(function(res){setTimeout(res,(wait+1)*1000);});j--;continue;}}
         if(r.status===400&&j===0)continue;          // this model can't search: try without search
         tried.push(m+': '+(r.status===429?'free limit reached':em.slice(0,100)));break;
       }
     }
-    throw new Error('AI could not write the details. '+tried.slice(0,3).join(' | '));
+    var e=new Error('Gemini is busy right now ('+tried.slice(0,4).join(' | ')+').');e.basic=basicListing(name);throw e;
   }
   $('aiBtn').addEventListener('click',function(){
     var name=$('fName').value.trim();if(!name){msg('aiMsg','warn','Type the product name first.');return;}
@@ -375,7 +405,13 @@ textarea{resize:vertical;min-height:84px}
       if(CATS.indexOf(d.category)>=0)$('fCat').value=d.category;
       F.scales=(d.scales||[]).filter(function(s){return SCALES.indexOf(s)>=0;});renderScales();
       msg('aiMsg','info','AI filled in the details. <b>Check them</b> and add the price.'+(d.notes?'<br><b>Check:</b> '+esc(d.notes):''));
-    }).catch(function(e){msg('aiMsg','warn',esc(e.message)+' You can type the details yourself.');})
+    }).catch(function(e){
+      var d=e.basic;if(!d){msg('aiMsg','warn',esc(e.message)+' You can type the details yourself.');return;}
+      $('fName').value=d.name;if(!$('fBrand').value)$('fBrand').value=d.brand;$('fDesc').value=d.description;
+      $('fSpecs').value=Object.keys(d.specs).map(function(k){return k+': '+d.specs[k];}).join('\n');
+      $('fFits').value=d.fits;$('fCat').value=d.category;F.scales=d.scales;renderScales();
+      msg('aiMsg','warn','Gemini couldn\'t help right now, so a <b>basic description</b> was filled in from the part name. Check the category and scale, improve the text if you like, then add the price.');
+    })
     .then(function(){b.disabled=false;});
   });
 

@@ -147,12 +147,6 @@
    "photo": "images/cars/jjrc-c8815-cda5fc.jpg"
   },
   {
-   "name": "WPL D12",
-   "scale": "1:10",
-   "pattern": "wpl ?d12|\\bd12\\b",
-   "photo": "images/cars/wpl-d12-a8307c.jpg"
-  },
-  {
    "name": "Yikong YK4107",
    "scale": "1:10",
    "pattern": "yikong|\\byk ?41\\d\\d\\b",
