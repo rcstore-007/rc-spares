@@ -1433,3 +1433,26 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 /* hint shown when "Custom build / not in list" is picked */
 .customhint{margin:-6px 0 14px;padding:12px 16px;border-radius:12px;background:var(--tint,#e2eae8);color:var(--ink);font-size:15px;line-height:1.55}
 .customhint a{color:var(--acc);font-weight:600}
+
+/* product cards: photo fills the picture area on a clean white background (no small white square on grey) */
+.card .pic,.card .pic.photo{background:#fff!important}
+.card .pic img{inset:4%!important;width:92%!important;height:92%!important;mix-blend-mode:normal!important}
+.card .pic img.alt{padding:4%!important;inset:0!important;width:100%!important;height:100%!important}
+.pic.two .swipe{background:#fff}
+.pic.two .swipe img{padding:4%!important;mix-blend-mode:normal!important}
+.card .pic .scale{background:rgba(255,255,255,.92)}
+
+/* "Similar parts" at the bottom of a part page */
+.similar{margin-top:48px;margin-bottom:56px}
+.similar h2{margin:0 0 18px}
+.simrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.simc{display:flex;flex-direction:column;background:var(--paper,#faf9f6);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none}
+.simc:hover{border-color:var(--acc)}
+.simpic{display:block;aspect-ratio:4/3;background:#fff;position:relative}
+.simpic img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}
+.simpic.art{display:grid;place-items:center}
+.simb{font-size:13px;color:var(--muted);padding:12px 14px 0}
+.simn{font-size:15px;line-height:1.35;padding:4px 14px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.simp{font-weight:600;padding:8px 14px 14px;margin-top:auto}
+@media (max-width:900px){.simrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.simrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}.simrow::-webkit-scrollbar{display:none}.simc{flex:0 0 62%;scroll-snap-align:start}}

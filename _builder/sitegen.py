@@ -570,7 +570,59 @@ def holo_panel(p):
             f'<div class="holo-foot">{esc(scales + " scale") if scales else ""}</div></div>')
 
 
-def build_part(settings, p):
+def similar_parts(p, products, n=8):
+    """Parts most like this one: same car, same job on the car, same category, overlapping scales, same brand."""
+    mods = set(car_link(p)[0] or [])
+    zone = (fit_for(p) or [""])[0]
+    sc = set(p.get("scale") or [])
+    words = set(w for w in re.findall(r"[a-z0-9]+", p["name"].lower()) if len(w) > 2)
+    scored = []
+    for q in products:
+        if q["id"] == p["id"] or q.get("name") == p.get("name"):
+            continue
+        s = 0
+        if q.get("category") == p.get("category"):
+            s += 4
+        if mods and mods & set(car_link(q)[0] or []):
+            s += 3
+        if zone and zone != "all" and (fit_for(q) or [""])[0] == zone:
+            s += 3
+        if sc & set(q.get("scale") or []):
+            s += 1.5
+        if p.get("brand") and q.get("brand") == p.get("brand"):
+            s += 1
+        s += 0.4 * len(words & set(re.findall(r"[a-z0-9]+", q["name"].lower())))
+        if q.get("images"):
+            s += 0.5
+        if s >= 4:
+            scored.append((s, q))
+    scored.sort(key=lambda x: -x[0])
+    out, seen = [], set()
+    for _, q in scored:   # skip repeats of the same listing name
+        k = q["name"].strip().lower()
+        if k not in seen:
+            seen.add(k)
+            out.append(q)
+        if len(out) == n:
+            break
+    return out
+
+
+def _similar_html(p, products, root):
+    rel = similar_parts(p, products) if products else []
+    if not rel:
+        return ""
+    cards = "".join(
+        f'<a class="simc" href="{root}parts/{esc(q["slug"])}.html">'
+        + (f'<span class="simpic"><img src="{root}{esc(q["images"][0])}" alt="" loading="lazy"></span>' if q.get("images")
+           else f'<span class="simpic art" style="{category_vars(q.get("category"))}">{category_art(q.get("category"))}</span>')
+        + f'<span class="simb">{esc(q.get("brand", ""))}</span><span class="simn">{esc(q["name"])}</span>'
+        + f'<span class="simp">{_from_price(q)}</span></a>' for q in rel)
+    return (f'<section class="similar wrap" aria-label="Similar parts"><h2>Similar parts</h2>'
+            f'<div class="simrow">{cards}</div></section>')
+
+
+def build_part(settings, p, products=None):
     pub = public_settings(settings)
     base = site_url(settings)
     root = "../"
@@ -701,7 +753,8 @@ def build_part(settings, p):
       <div class="strip"><span><b>Need a different part?</b> We source parts on request for any brand and scale.</span><a href="../index.html#request">Request a part →</a></div>
     </div>
   </div>
-</main>'''
+</main>
+{_similar_html(p, products, root)}'''
     product_for_js = {k: p.get(k) for k in ("id", "slug", "name", "price", "category", "images", "brand", "scale")}
     product_for_js["variants"] = var
     body = "\n".join([
@@ -1089,7 +1142,7 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
     for p in products:
         name = f"{p['slug']}.html"
         keep.add(name)
-        (site / "parts" / name).write_text(themed(build_part(settings, p), settings), encoding="utf-8")
+        (site / "parts" / name).write_text(themed(build_part(settings, p, products), settings), encoding="utf-8")
     for f in (site / "parts").glob("*.html"):
         if f.name not in keep:
             f.unlink()

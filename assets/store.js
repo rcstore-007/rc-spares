@@ -167,7 +167,7 @@
   var TOUCH=window.matchMedia&&matchMedia('(hover:none)').matches;
   function swipeHTML(im){
     if(!TOUCH)return '';
-    return '<span class="swipe">'+im.map(function(src,i){return '<img src="'+ROOT+esc(src)+'" alt="" loading="'+(i?'lazy':'eager')+'" draggable="false">';}).join('')+'</span>'+
+    return '<span class="swipe">'+im.map(function(src,i){return '<img src="'+ROOT+esc(src)+'" alt="" loading="eager" draggable="false">';}).join('')+'</span>'+
       '<span class="sdots">'+im.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span>';
   }
   document.addEventListener('scroll',function(e){
@@ -435,7 +435,13 @@
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   /* ---------- "Shop" in the menu opens the shop with the search box ready for typing ---------- */
-  function focusSearch(){var q=$('q');if(q)setTimeout(function(){try{q.focus({preventScroll:true});}catch(e){q.focus();}},60);}
+  // jump past the page title and category circles straight to the search box and filters
+  function focusSearch(){var q=$('q');if(!q)return;setTimeout(function(){
+    var bar=$('filterBar')||q,nav=document.querySelector('.nav,header');
+    var y=bar.getBoundingClientRect().top+window.scrollY-((nav?nav.offsetHeight:0)+8);
+    window.scrollTo(0,Math.max(0,y));
+    try{q.focus({preventScroll:true});}catch(e){q.focus();}
+  },80);}
   document.querySelectorAll('[data-shopsearch]').forEach(function(a){
     a.addEventListener('click',function(e){
       if(PAGE==='home'){e.preventDefault();if(location.hash!=='#shop'){location.hash='shop';}else{window.scrollTo(0,0);}focusSearch();}
