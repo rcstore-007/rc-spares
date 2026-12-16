@@ -1,5 +1,36 @@
 [
  {
+  "id": "RC-0320",
+  "slug": "1-0-crawler-tires-3",
+  "added": "2026-12-16",
+  "pop": 5,
+  "images": [
+   "images/1-0-crawler-tires-3/1-a0b25f.jpg",
+   "images/1-0-crawler-tires-3/2-d1965f.jpg"
+  ],
+  "name": "1.0\" Crawler Tires",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 998,
+  "scale": [
+   "1:18",
+   "1:24"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": [
+   "Traxxas TRX-4M",
+   "FMS FCX18 / FCX18 II (LC80, Bronco, F-100, K10)",
+   "Redcat Ascent-18 / APEX",
+   "MJX H18P",
+   "Axial SCX24 (all versions)"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-16"
+ },
+ {
   "id": "RC-0319",
   "slug": "1-0-crawler-tires-2",
   "added": "2026-12-16",
