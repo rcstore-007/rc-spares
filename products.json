@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0328",
+  "slug": "2-2-metal-beadlock-wheels-3",
+  "added": "2026-12-16",
+  "pop": 5,
+  "images": [
+   "images/2-2-metal-beadlock-wheels-3/1-578510.jpg"
+  ],
+  "name": "2.2\" Metal Beadlock Wheels",
+  "brand": "Redspider",
+  "category": "Tyres & Wheels",
+  "price": 3989,
+  "scale": [
+   "1:8",
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-16"
+ },
+ {
   "id": "RC-0327",
   "slug": "1-55-metal-beadlock-wheels",
   "added": "2026-12-16",
