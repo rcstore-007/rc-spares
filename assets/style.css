@@ -1429,3 +1429,7 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .step .n:before{content:""!important}
 .step h3{font-size:21px!important;margin:0 0 8px!important}
 .step p{font-size:15px!important;line-height:1.6!important}
+
+/* hint shown when "Custom build / not in list" is picked */
+.customhint{margin:-6px 0 14px;padding:12px 16px;border-radius:12px;background:var(--tint,#e2eae8);color:var(--ink);font-size:15px;line-height:1.55}
+.customhint a{color:var(--acc);font-weight:600}

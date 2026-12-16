@@ -219,12 +219,22 @@
     if(!state.car)return true;
     return madeFor(p)||(p.scale||[]).indexOf(carScale())>=0;   // the car's own parts, then anything in its scale
   }
-  function setCar(n){state.car=n||'';state.scale=state.car?(carScale()||'All'):'All';}
+  function setCar(n){state.car=n||'';state.custom=false;state.scale=state.car?(carScale()||'All'):'All';}
   function carOptions(sel,blank){
     var groups={};CARS.forEach(function(c){(groups[c.scale]=groups[c.scale]||[]).push(c);});
     var o='<option value="">'+blank+'</option>';
     Object.keys(groups).sort(function(a,b){return parseFloat(b.split(':')[1])-parseFloat(a.split(':')[1]);}).forEach(function(s){o+='<optgroup label="'+s+' scale">'+groups[s].map(function(c){return '<option value="'+esc(c.name)+'"'+(state.car===c.name?' selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</optgroup>';});
+    o+='<optgroup label="Not listed"><option value="__custom"'+(state.custom?' selected':'')+'>Custom build / not in list</option></optgroup>';
     sel.innerHTML=o;
+  }
+  // "Custom build / not in list": no car filter, pick a scale instead, with a short hint under the car bar
+  function pickCustom(){state.car='';state.custom=true;state.scale='All';}
+  function customHint(){
+    var bar=document.querySelector('.carbar');if(!bar)return;
+    var h=$('customHint');
+    if(!h){h=document.createElement('p');h.id='customHint';h.className='customhint';bar.parentNode.insertBefore(h,bar.nextSibling);}
+    h.hidden=!state.custom;
+    if(state.custom){var n=waNum();h.innerHTML='Running a custom build or a car we don\'t list? Choose your <b>scale</b> below to see every part that fits it'+(n?', or <a href="https://wa.me/'+n+'?text='+encodeURIComponent('Hi, I have a custom / unlisted RC car. Can you help me find parts? (photo attached)')+'" target="_blank" rel="noopener">send us a photo on WhatsApp</a> and we\'ll match the parts for you.':'.');}
   }
   function sizeOK(p){
     if(!state.size)return true;
@@ -241,6 +251,7 @@
     return true;
   }
   function renderFilters(){
+    customHint();
     if($('shopCats'))$('shopCats').innerHTML=['All'].concat(CATS).map(function(c){return catIcon(c,'data-cat',state.cat===c);}).join('');
     $('catSel').innerHTML=['All'].concat(CATS).map(function(c){
       var n=P.filter(function(p){return match(p,'cat')&&(c==='All'||p.category===c);}).length;
@@ -254,7 +265,7 @@
     var b=['All'];P.forEach(function(p){if(p.brand&&b.indexOf(p.brand)<0)b.push(p.brand);});
     b=[b[0]].concat(b.slice(1).sort());
     if($('carSel'))carOptions($('carSel'),'Any car / custom build');
-    if($('carClear'))$('carClear').hidden=!state.car;
+    if($('carClear'))$('carClear').hidden=!(state.car||state.custom);
     if($('carTiles')){
       var top=CARS.filter(function(c){return !c.parent;});
       $('carTiles').innerHTML=top.map(function(c){
@@ -563,8 +574,8 @@
     if($('carMore'))$('carMore').addEventListener('click',function(){showTiles($('carTiles').hidden);});
     if($('carTiles'))$('carTiles').addEventListener('click',function(e){var b=e.target.closest('[data-car]');if(!b)return;var n=b.getAttribute('data-car');setCar(state.car===n?'':n);showTiles(false);refresh();});
     if($('carClear'))$('carClear').addEventListener('click',function(){setCar('');refresh();});
-    if($('carSel'))$('carSel').addEventListener('change',function(e){setCar(e.target.value);refresh();});
-    if($('hCarSel')){carOptions($('hCarSel'),'Choose your car');$('hCarSel').addEventListener('change',function(e){if(!e.target.value)return;setCar(e.target.value);state.cat='All';goShop();e.target.value='';});}
+    if($('carSel'))$('carSel').addEventListener('change',function(e){if(e.target.value==='__custom'){pickCustom();refresh();var sc=$('scaleSel');if(sc)sc.focus();}else{state.custom=false;setCar(e.target.value);refresh();}});
+    if($('hCarSel')){carOptions($('hCarSel'),'Choose your car');$('hCarSel').addEventListener('change',function(e){if(!e.target.value)return;if(e.target.value==='__custom'){pickCustom();}else{state.custom=false;setCar(e.target.value);}state.cat='All';goShop();e.target.value='';});}
     $('sortSel').addEventListener('change',function(e){state.sort=e.target.value;renderGrid();});
     $('clearF').addEventListener('click',function(){state={cat:'All',scale:'All',brand:'All',q:'',sort:state.sort,car:'',size:''};$('q').value='';refresh();});
     ['rqPart','rqCar'].forEach(function(id){$(id).addEventListener('input',renderReq);});

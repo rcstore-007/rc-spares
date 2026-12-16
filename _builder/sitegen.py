@@ -25,18 +25,18 @@ TEMPLATE = HERE / "site_template"
 
 FIX_ICONS = {'gear': '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>', 'spring': '<path d="M8 3h8M8 21h8M12 3v2M12 19v2M7 7l10 2-10 2 10 2-10 2 10 2"/>', 'steer': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2v6.3M9.9 11.3 4 9.5M14.1 11.3 20 9.5"/>', 'battery': '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 12h4M9 10v4"/>', 'tyre': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>', 'bolt': '<path d="M13 2 5 13.5h6L10 22l8-11.5h-6z"/>', 'hook': '<path d="M12 3v9a4 4 0 1 1-4-4"/><path d="M9 3h6"/>', 'signal': '<path d="M4.9 9a10 10 0 0 1 14.2 0M7.8 12a6 6 0 0 1 8.4 0M10.6 15a2 2 0 0 1 2.8 0"/><circle cx="12" cy="18.5" r="1"/>', 'light': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'}
 FIXES = [  # (problem, usual cause, icon, topic on the Fix & upgrade page, area, first thing to check)
-    ("Stripped or grinding gears", "Usually incorrect gear mesh or a fully locked slipper clutch.", "gear", "stripped-gears", "Drivetrain", "Gear mesh, using the paper-strip test."),
-    ("Bottoming out on jumps", "Shock oil too thin for the heat, or springs too soft for the weight.", "spring", "bottoming-out", "Suspension", "Oil level and thickness (cSt) in each shock."),
-    ("Weak or slow steering", "Check dual rate and endpoints, then binding, then servo torque.", "steer", "weak-steering", "Steering", "The D/R knob on your transmitter, then binding."),
-    ("Short run time", "Ageing LiPo cells, voltage sag tripping the cutoff, or drivetrain drag.", "battery", "short-run-time", "Battery", "Each cell's voltage after a full charge."),
-    ("Sliding, no grip", "Tread or compound wrong for the surface, or tired foam inserts.", "tyre", "no-grip", "Tyres", "Tread and compound for your surface; clean rubber."),
-    ("Not fast enough", "A throttle limit left on, an uncalibrated ESC, or conservative gearing.", "bolt", "not-fast", "Power", "Throttle limit switch and ESC calibration."),
-    ("Stuck on the trail", "Weight sitting too high or too far back, or tyres too hard for rock.", "hook", "stuck-on-trail", "Crawling", "Weight placement: low and towards the front."),
-    ("Signal dropouts", "Antenna placement, interference from power wiring, or a servo brownout.", "signal", "signal-dropouts", "Radio", "Transmitter batteries and antenna routing."),
-    ("Lights dim or flickering", "12V lights running off a 5–6V receiver port, or loose pins.", "light", "lights", "Lighting", "The light's voltage against the port powering it."),
-    ("Motor or ESC overheating", "Pinion too large, drag in the drivetrain, or summer heat.", "bolt", "overheating", "Thermal", "Pinion size: drop one or two teeth."),
-    ("ESC blinking, no drive", "Usually a protection mode: low voltage, heat or calibration.", "bolt", "esc-blinking", "Electronics", "Battery charge and the cutoff setting for its type."),
-    ("Wheel wobble", "A loose nut, a rounded wheel hex or a bent axle.", "tyre", "wheel-wobble", "Wheels", "The wheel nut, then the hex for rounded corners."),
+    ("Stripped or grinding gears", "Nearly always the gear mesh set too tight or too loose, or a slipper clutch wound fully shut.", "gear", "stripped-gears", "Drivetrain", "Gear mesh, using the paper-strip test."),
+    ("Bottoming out on jumps", "Shock oil thinned out by the heat, or springs too soft to carry the weight.", "spring", "bottoming-out", "Suspension", "Oil level and thickness (cSt) in each shock."),
+    ("Weak or slow steering", "A dual-rate knob turned down, a sticky linkage, or a servo outmatched by the tyres.", "steer", "weak-steering", "Steering", "The D/R knob on your transmitter, then binding."),
+    ("Short run time", "A tired LiPo sagging under load and tripping the cutoff, or hidden drag in the drivetrain.", "battery", "short-run-time", "Battery", "Each cell's voltage after a full charge."),
+    ("Sliding, no grip", "Tread or rubber that doesn't suit the ground, dusty tyres, or foam inserts gone soft.", "tyre", "no-grip", "Tyres", "Tread and compound for your surface; clean rubber."),
+    ("Not fast enough", "A throttle limiter left on, a speed controller never calibrated, or gearing built for crawling.", "bolt", "not-fast", "Power", "Throttle limit switch and ESC calibration."),
+    ("Stuck on the trail", "Weight perched too high or too far back, or tyres too firm to bite into rock.", "hook", "stuck-on-trail", "Crawling", "Weight placement: low and towards the front."),
+    ("Signal dropouts", "A poorly routed antenna, electrical noise from power wiring, or a servo starving the receiver.", "signal", "signal-dropouts", "Radio", "Transmitter batteries and antenna routing."),
+    ("Lights dim or flickering", "12V lights starved on a 5–6V receiver port, LEDs wired back to front, or loose pins.", "light", "lights", "Lighting", "The light's voltage against the port powering it."),
+    ("Motor or ESC overheating", "A pinion too big for the job, drag in the drivetrain, or the bite of summer heat.", "bolt", "overheating", "Thermal", "Pinion size: drop one or two teeth."),
+    ("ESC blinking, no drive", "Usually a protective mode, not damage: low voltage, overheating or calibration.", "bolt", "esc-blinking", "Electronics", "Battery charge and the cutoff setting for its type."),
+    ("Wheel wobble", "A wheel nut working loose, a rounded wheel hex, or a bent axle.", "tyre", "wheel-wobble", "Wheels", "The wheel nut, then the hex for rounded corners."),
 ]
 
 
@@ -927,7 +927,7 @@ def build_guides(settings, products):
     main_html = f'''<main class="wrap gwrap">
   <div class="crumbs"><a href="index.html#home">Home</a> › Fix &amp; upgrade</div>
   <h1>Fix &amp; upgrade</h1>
-  <p class="gsub">Common problems and upgrades, explained for beginners. Open a topic for the quick version, or read the complete guide for every step.</p>
+  <p class="gsub">Whether something has gone wrong or you're ready to make your car better, start here. Every topic explains what's really going on, what to check first and which parts sort it out – in plain language, with the jargon explained as you go. Open a topic for the short version, or read the complete guide for every step.</p>
   <div class="gsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="What's wrong? e.g. steering weak, battery dies fast" autocomplete="off" aria-label="Describe the problem"><button type="button" id="gclear" aria-label="Clear search" hidden>✕</button></div>
   <div class="gchips" id="gchips"><span>Common:</span>{chips}</div>
   <div class="gtabs" role="group" aria-label="Show">{tabs}</div>

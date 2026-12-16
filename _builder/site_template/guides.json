@@ -4,26 +4,26 @@
   "kind": "problem",
   "icon": "gear",
   "title": "Gears grinding or stripped",
-  "summary": "You hear grinding or clicking, or the motor spins but the car doesn't move.",
+  "summary": "A crunching or clicking sound from the gearbox, or a motor that whirs happily while the wheels stay put.",
   "words": "grinding clicking stripped gear gears teeth broken noise crunching motor spins car not moving no drive pinion spur mesh slipper clutch",
   "causes": [
-   "The gear mesh (how tightly the teeth of the two gears sit together) is too tight or too loose.",
-   "The motor screws have come loose, so the motor moves away from the gear.",
-   "The slipper clutch (a part that lets the gears slip a little to protect them from hard hits) is tightened all the way.",
-   "Landing jumps with the throttle on, or small stones getting into the gears."
+   "The gear mesh is off. Mesh is how snugly the teeth of the small motor gear and the big gear interlock – too tight and they overheat and melt, too loose and the teeth skip and shear.",
+   "The motor screws have worked loose, letting the motor creep away from the big gear mid-run.",
+   "The slipper clutch is locked solid. It's a small friction clutch meant to slip for a split second on hard landings; locked tight, every shock goes straight into the gear teeth.",
+   "Landing jumps with the throttle held on, or grit and pebbles finding their way into an open gearbox."
   ],
   "steps": [
-   "Unplug the battery and take off the gear cover.",
-   "Look at the teeth on the pinion (the small metal gear on the motor) and the spur gear (the big gear it drives). Missing or melted teeth mean the gear needs replacing.",
-   "Loosen the motor screws just enough for the motor to slide.",
-   "Put a strip of normal paper between the two gears, push the motor in so the paper is squeezed between the teeth, and tighten the motor screws.",
-   "Turn the gears to roll the paper out. It should come out with tooth marks but not torn.",
-   "Hold the spur gear still and gently rock the pinion. You should feel a tiny click of play. No play at all means too tight; a clear wobble means too loose.",
-   "Turn the spur gear a quarter turn and check again, all the way round. Spur gears are rarely perfectly round, so set the mesh at the tightest spot.",
-   "If your car has a slipper clutch, don't tighten it fully. Tighten it, then loosen it about half a turn."
+   "Unplug the battery and remove the gear cover so you can see both gears clearly.",
+   "Examine the pinion (the small metal gear on the motor shaft) and the spur gear (the large gear it drives). Missing, hooked or melted teeth mean that gear has to be replaced before anything else.",
+   "Loosen the motor screws just enough that the motor can slide.",
+   "Slip a strip of ordinary printer paper between the two gears, press the motor in so the paper is pinched between the teeth, then tighten the motor screws.",
+   "Roll the gears to feed the paper out. You want neat tooth impressions with no tearing – torn paper means too tight.",
+   "Hold the spur still and gently rock the pinion. A tiny, crisp click of play is perfect; none at all is too tight, an obvious wobble is too loose.",
+   "Rotate the spur a quarter turn and repeat all the way round. Spur gears are rarely perfectly round, so set the mesh at the tightest point.",
+   "If your car has a slipper clutch, tighten it fully, then back it off roughly half a turn so it can slip under a hard hit."
   ],
-  "warn": "Never mix gear pitches (the size of the teeth), even if two gears look the same. A 32P gear will not work with a Mod 0.8 or 48P gear, and both will strip.",
-  "tip": "Put a small drop of threadlock (a screw glue that can still be undone later) on the grub screw (the tiny screw that holds the pinion on the motor shaft).",
+  "warn": "Never mix gear pitches – the size and shape of the teeth – even when two gears look identical. A 32P pinion on a Mod 0.8 or 48P spur will strip both in short order.",
+  "tip": "A tiny drop of threadlock (a removable screw glue) on the pinion's grub screw stops the gear slowly working its way loose on the shaft.",
   "cats": [
    "Gears & Drivetrain"
   ],
@@ -51,12 +51,12 @@
     "No. They look almost identical but the tooth shapes differ, and mixing them strips both gears quickly. Always match the pitch printed on the spur gear."
    ]
   ],
-  "cause": "Usually the gear mesh is too tight or too loose, or the slipper clutch is locked fully.",
+  "cause": "Nearly always the gear mesh – the two gears sit too tight or too loose – or a slipper clutch wound fully shut.",
   "quick": [
-   "Check the pinion and spur for missing or melted teeth, and replace damaged gears.",
-   "Reset the mesh with the paper-strip test: light tooth marks, no tearing.",
-   "Back the slipper clutch off about half a turn from fully tight.",
-   "Never mix gear pitches (32P, 48P, Mod 0.8), even if they look the same."
+   "Inspect the pinion and spur gear. Chipped, missing or melted teeth mean that gear is done – replace it.",
+   "Reset the mesh with the paper-strip test: the paper should come out with faint tooth marks, never torn.",
+   "Ease the slipper clutch about half a turn back from fully tight, so it can absorb hard hits.",
+   "Never mix tooth sizes (32P, 48P, Mod 0.8). They look alike but chew each other up in minutes."
   ]
  },
  {
@@ -64,22 +64,22 @@
   "kind": "problem",
   "icon": "spring",
   "title": "Bottoming out or bouncy suspension",
-  "summary": "The chassis slams the ground on jumps, the car bounces a lot, or a shock leaks oil.",
+  "summary": "The chassis slaps the ground on landings, the car pogo-sticks over bumps, or a shock is weeping oil.",
   "words": "bottoming out bottom hits ground jumps landing bouncy bounce suspension too soft shocks leaking oil leak shock absorber damper spring sag",
   "causes": [
-   "The shock oil (the oil inside each shock that slows its movement) is too thin. Heat makes it even thinner, so this is worse in summer.",
-   "The springs are too soft for the weight of the car.",
-   "Oil has leaked out, or there are air bubbles inside the shock."
+   "The shock oil is too thin. That oil is what slows each shock down and soaks up a landing – thin oil lets the suspension crash through its travel, and heat thins it further.",
+   "The springs are too soft for the weight of the car, so it squats and runs out of travel early.",
+   "Oil has leaked out, or air bubbles are trapped inside, leaving a shock that's half oil and half spring."
   ],
   "steps": [
-   "Look for oil on the outside of each shock. Oil at the top means the cap or bladder (the rubber cup under the cap) is damaged; oil at the bottom means the O-rings (small rubber seals around the shaft) are worn.",
-   "Push down each corner of the car and let go. Left and right should come back up at the same speed.",
-   "Refill with thicker shock oil. Shock oil thickness is measured in cSt (centistokes); a bigger number means thicker. Go up about 50 to 100 cSt at a time.",
-   "When filling, pour the oil in slowly, move the shaft up and down gently a few times, then leave the shock standing for 5 to 10 minutes so air bubbles rise out before closing it.",
-   "If the car sits low even when standing still, it needs stiffer springs. Spring collars only raise the car; they don't make the spring stiffer."
+   "Look for oily residue on each shock. Oil at the top points to a damaged cap or bladder (the rubber cup under the cap); oil at the bottom points to worn O-rings, the small rubber seals around the shaft.",
+   "Push each corner of the car down and let go. Left and right should rise at the same unhurried pace – a fast or uneven rebound gives away the tired shock.",
+   "Refill with thicker oil. Thickness is rated in cSt (centistokes) – the higher the number, the thicker the oil. Step up 50 to 100 cSt at a time.",
+   "Pour the oil in slowly, stroke the shaft gently a few times, then stand the shock upright for 5 to 10 minutes so trapped air can rise and escape before you close it.",
+   "If the car sits low at rest, fit stiffer springs. Spring collars only lift the ride height; they don't make the spring any firmer."
   ],
-  "warn": "Never hold a shock shaft with bare pliers. Scratches on the shaft cause leaks. Wrap it in tape first or use shock pliers.",
-  "tip": "Check the cSt number, not the 'wt' number. Different brands' 30wt oils can be very different thicknesses.",
+  "warn": "Never grip a shock shaft with bare pliers. Even a faint scratch on that polished shaft will tear the seals and leak. Wrap it in tape or use proper shock pliers.",
+  "tip": "Go by the cSt number, not 'wt'. One brand's 30wt can be noticeably thicker or thinner than another's.",
   "cats": [
    "Shocks"
   ],
@@ -107,11 +107,11 @@
     "No. Preload collars only raise ride height. To make the suspension stiffer you need stiffer springs or thicker oil."
    ]
   ],
-  "cause": "Usually shock oil that's too thin (worse in summer heat), springs too soft, or a leaking shock.",
+  "cause": "Usually shock oil that's too thin (Indian summers make it worse), springs too soft for the weight, or a leaking shock.",
   "quick": [
-   "Look for oil on the outside of each shock and fix the leak first.",
-   "Refill with thicker oil, 50–100 cSt higher at a time, and let the bubbles rise out.",
-   "If the car sags even when parked, fit stiffer springs. Collars only raise ride height."
+   "Check every shock for oil on the outside, and cure any leak before tuning anything else.",
+   "Refill with thicker oil, 50–100 cSt at a time, and let the air bubbles rise out before sealing.",
+   "If the car sags even when parked, it needs stiffer springs. Spring collars only raise ride height."
   ]
  },
  {
@@ -119,25 +119,25 @@
   "kind": "problem",
   "icon": "steer",
   "title": "Weak, slow or buzzing steering",
-  "summary": "The wheels turn in the air but not on the ground, steering is slow, or the servo buzzes.",
+  "summary": "The wheels flick left and right in the air but give up on the ground, the steering feels lazy, or the servo whines.",
   "words": "steering weak slow won't turn not turning wheels don't turn servo buzzing humming jitter shaking not centering pulls one side steering not straight servo saver dual rate",
   "causes": [
-   "The D/R (dual rate, a knob on the controller that limits how far the wheels turn) has been turned down.",
-   "Something in the steering is stiff, bent or rubbing.",
-   "The servo saver (a spring part that protects the servo from hits) is too soft and gives way.",
-   "The servo (the small motor that turns the wheels) is too weak for the tyres, or its gears are worn.",
-   "The BEC (the part that gives power to the servo, usually inside the speed controller) can't supply enough power for a big servo."
+   "The D/R (dual rate) is turned down. It's a knob or setting on the controller that limits how far the wheels can turn, and it's easy to knock by accident.",
+   "Something in the steering is stiff, bent or rubbing, so the servo wastes its strength fighting friction.",
+   "The servo saver – a spring-loaded link that protects the servo from knocks – is too soft and gives way under load.",
+   "The servo, the little motor that turns the wheels, is simply too weak for the tyres, or its gears are worn.",
+   "The BEC, the part that powers the servo (usually built into the speed controller), can't deliver enough current for a strong servo."
   ],
   "steps": [
-   "Check the steering D/R knob on your controller is turned all the way up.",
-   "Take the servo horn (the arm on top of the servo) off the servo and move the front wheels by hand. They should swing side to side smoothly. If not, look for bent parts, dirt or tight screws.",
-   "Check the plugs: steering goes in channel 1 (CH1) on the receiver.",
-   "To centre it properly, switch on the controller and the car with the horn off, then fit the horn straight across.",
-   "Set the EPA (end point adjustment, how far the servo is allowed to turn each way) so the servo stops just before the wheels hit their limit. A servo that buzzes at full lock is pushing against a stop and will overheat.",
-   "If the steering still gives way on the ground, tighten the servo saver or fit a stronger servo. For a 1/10 crawler, look for at least 20 kg torque with metal gears."
+   "Make sure the steering D/R on your controller is turned fully up.",
+   "Remove the servo horn (the arm on top of the servo) and move the front wheels by hand. They should sweep side to side smoothly – if not, hunt for bent links, packed-in dirt or over-tightened screws.",
+   "Check the plugs: steering belongs in channel 1 (CH1) on the receiver.",
+   "To centre the steering properly, switch on the controller and the car with the horn off, then refit the horn pointing straight across.",
+   "Set the EPA (end point adjustment – how far the servo may turn each way) so it stops just before the wheels hit their mechanical limit. A servo buzzing at full lock is shoving against a wall and will cook itself.",
+   "If the steering still folds on the ground, firm up the servo saver or fit a stronger servo. For a 1/10 crawler, aim for at least 20 kg of torque with metal gears."
   ],
-  "warn": "If your servo is rated for high voltage (HV), check the BEC voltage it gets. A servo rated at 7.4V loses roughly a fifth of its strength on 6V.",
-  "tip": "A slow, sticky or shaky servo can also be worn inside. If it jitters even with the horn off, it's time for a new one.",
+  "warn": "If you fit a high-voltage (HV) servo, check what voltage the BEC actually supplies. A servo rated at 7.4V loses roughly a fifth of its strength on 6V.",
+  "tip": "A servo that jitters, creeps or hesitates even with the horn removed is worn inside – no setting will rescue it.",
   "cats": [
    "Servos"
   ],
@@ -170,12 +170,12 @@
     "Use a servo saver on fast bashers so impacts don't strip the servo. A rigid aluminium horn suits slow crawlers, but only with a metal-gear servo and properly set endpoints."
    ]
   ],
-  "cause": "Usually the dual rate (D/R) is turned down, something in the linkage binds, or the servo is too weak.",
+  "cause": "Usually the dual-rate knob turned down, something binding in the linkage, or a servo outmatched by the tyres.",
   "quick": [
-   "Turn the steering D/R knob on your controller fully up.",
-   "Take the servo horn off and check the wheels swing freely by hand.",
-   "Set the end points (EPA) so the servo doesn't buzz at full lock.",
-   "Still weak on the ground? Fit a metal-gear servo, 20 kg or more for a 1/10 crawler."
+   "Turn the steering dual-rate (D/R) knob on your controller all the way up.",
+   "Pop the servo horn off and check the front wheels swing freely by hand.",
+   "Set the end points (EPA) so the servo stops just short of the steering stops and goes quiet at full lock.",
+   "Still weak on rocks? Fit a metal-gear servo – 20 kg or more for a 1/10 crawler."
   ]
  },
  {
@@ -183,23 +183,23 @@
   "kind": "problem",
   "icon": "battery",
   "title": "Battery runs out too fast",
-  "summary": "The car slows down or stops after only a few minutes.",
+  "summary": "The car fades or stops dead after just a few minutes, long before a full pack should be spent.",
   "words": "battery dies fast quickly short run time runtime stops after few minutes cuts out cutoff slows down lipo nimh drains charge not lasting low voltage",
   "causes": [
-   "The battery is old. LiPo batteries (the usual flat rechargeable packs) wear out after a few hundred charges.",
-   "The LVC (low-voltage cutoff, a safety feature in the speed controller that stops the car when the battery gets low) is switching off early because the battery voltage drops under load.",
-   "Something is dragging, like a stiff bearing or gears that are too tight.",
-   "Dirty or loose battery plugs."
+   "The battery is past its best. LiPos (the usual flat rechargeable packs) gradually lose capacity and punch over a few hundred charges.",
+   "The LVC (low-voltage cutoff) is tripping early. It's a safety feature in the speed controller that cuts power when the battery runs low, and a tired pack sags under load and sets it off too soon.",
+   "Something is dragging – a dry or gritty bearing, gears meshed too tightly, grass wound around an axle.",
+   "Dirty or loose battery connectors wasting power as heat."
   ],
   "steps": [
-   "Charge the battery fully and check each cell (each section inside the battery) with a cell checker. A full cell reads 4.20V, and all cells should read almost the same.",
-   "Spin each wheel by hand with the battery unplugged. They should spin freely. Gritty or stiff wheels mean the bearings (small metal rings the wheel spins on) need cleaning or replacing.",
-   "Clean the battery and speed controller plugs with isopropyl alcohol and a cotton bud.",
-   "Check the speed controller is set to the right battery type (LiPo or NiMH). The wrong setting can cut power early.",
-   "Charge with a balance charger at 1C (the battery's capacity in amps: a 2200 mAh battery charges at 2.2A)."
+   "Charge fully and read each cell (each section inside the pack) with a cell checker. A full cell reads 4.20V, and all of them should sit within a few hundredths of each other.",
+   "With the battery unplugged, spin each wheel by hand. They should coast freely. Rough or stiff wheels mean the bearings – the small metal rings the wheel spins on – need cleaning or replacing.",
+   "Clean the battery and speed controller connectors with isopropyl alcohol on a cotton bud.",
+   "Confirm the speed controller is set to the right battery type (LiPo or NiMH). The wrong setting can cut power early.",
+   "Charge on a balance charger at 1C, which simply means the pack's capacity in amps – a 2200 mAh battery charges at 2.2A."
   ],
-  "warn": "If a LiPo battery is puffed up (swollen), stop using it. Don't charge it, press it or puncture it. Never charge a LiPo when nobody is around. If one catches fire, use sand, not water.",
-  "tip": "If you won't use a LiPo for more than a day or two, use the charger's storage mode to keep it at about 3.80 to 3.85V per cell. Stored full, it wears out much faster.",
+  "warn": "If a LiPo has puffed up or swollen, stop using it immediately. Don't charge it, squeeze it or puncture it, and never charge any LiPo unattended. If one ever catches fire, smother it with sand – not water.",
+  "tip": "If you won't drive for more than a day or two, use the charger's storage mode to park the pack at about 3.80–3.85V per cell. Left full, a LiPo ages remarkably fast.",
   "cats": [
    "Batteries & Chargers"
   ],
@@ -227,12 +227,12 @@
     "Smart packs add convenience features but cost more and need matching chargers. A regular LiPo with a standard balance lead works with any balance charger and is usually the better value."
    ]
   ],
-  "cause": "Usually an ageing LiPo, the low-voltage cutoff tripping early, or drag in the drivetrain.",
+  "cause": "Usually an ageing LiPo, the low-voltage cutoff tripping early, or hidden drag in the drivetrain.",
   "quick": [
-   "Fully charge and check each cell: about 4.20V each, all close together.",
-   "Spin each wheel by hand. Anything gritty or stiff is wasting battery.",
-   "Make sure the ESC is set to the right battery type (LiPo or NiMH).",
-   "Stop using any battery that has puffed up."
+   "Fully charge, then check each cell: about 4.20V each, all within a hair of one another.",
+   "Spin every wheel by hand. Anything gritty or stiff is quietly eating your battery.",
+   "Make sure the ESC is set to your battery type (LiPo or NiMH).",
+   "Retire any battery that has puffed up – no exceptions."
   ]
  },
  {
@@ -240,23 +240,23 @@
   "kind": "problem",
   "icon": "tyre",
   "title": "Sliding, no grip or can't climb",
-  "summary": "The wheels spin, the car slides around, or it can't get up rocks and slopes.",
+  "summary": "Wheels spin uselessly, the car skates around corners, or it stalls at the foot of every rock and slope.",
   "words": "no grip sliding slipping spinning wheels spin traction can't climb slope rocks tyres slipping slides out spin out loose",
   "causes": [
-   "The tyre tread (the pattern on the tyre) or compound (how soft the rubber is) doesn't suit the surface.",
-   "Old, hard or dirty tyres.",
-   "The foam inserts (the sponge inside the tyre that holds its shape) are squashed or wet.",
-   "On crawlers, the weight is too high or too far back."
+   "The tread (the pattern on the tyre) or the compound (how soft and sticky the rubber is) doesn't suit the surface you drive on.",
+   "The tyres are old and hardened, or coated in fine dust.",
+   "The foam inserts – the sponge inside the tyre that gives it shape – are crushed, worn out or waterlogged.",
+   "On a crawler, the weight sits too high or too far back, so the front lifts and the tyres lose their bite."
   ],
   "steps": [
-   "Match the tread to where you drive: big blocks or lugs for dirt, mud and rocks; small pins for grass and turf; smooth slicks only for clean, flat ground.",
-   "Wash the tyres in warm soapy water and let them dry. Dust on the rubber kills grip.",
-   "Check the tyre is still glued to the rim all the way round.",
-   "Press the tyre. If it folds flat easily, the insert is worn and needs replacing.",
-   "For crawlers, add weight low down and towards the front, like brass (heavy metal) wheels, hubs or steering parts. It helps the car climb without tipping back."
+   "Match the tread to your ground: big blocks or lugs for dirt, mud and rock; small pins for grass and turf; smooth slicks only for clean, flat surfaces.",
+   "Wash the tyres in warm soapy water and let them dry. Dust on the rubber acts like a layer of marbles.",
+   "Check the tyre is still glued to the rim all the way round. A loose bead squirms and steals grip.",
+   "Press the tyre with your thumb. If it collapses with no resistance, the insert has given up and should be replaced.",
+   "On a crawler, add weight low and towards the front – brass wheels, hubs or steering parts. It plants the tyres and stops the nose lifting on steep climbs."
   ],
   "warn": "",
-  "tip": "Softer tyres grip better on rocks but wear faster on rough ground and hot roads.",
+  "tip": "Softer tyres cling better to rock but wear quickly on rough ground and hot tarmac – choose for where you drive most.",
   "cats": [
    "Tyres & Wheels"
   ],
@@ -287,12 +287,12 @@
     "Clean the bead and rim with isopropyl alcohol, centre the insert, then run a thin line of CA tyre glue into the bead groove a section at a time, pressing firmly. Let it cure fully before driving."
    ]
   ],
-  "cause": "Usually the wrong tread or compound for the surface, dirty tyres, or worn foam inserts.",
+  "cause": "Usually the wrong tread or rubber for the surface, dusty tyres, or foam inserts that have gone soft.",
   "quick": [
-   "Match the tread to the ground: lugs for dirt and rock, pins for grass.",
-   "Wash the tyres in warm soapy water. Dust kills grip.",
-   "Squeeze each tyre. If it folds flat easily, replace the insert.",
-   "On crawlers, add weight low and towards the front."
+   "Match the tread to the ground: chunky lugs for dirt and rock, fine pins for grass.",
+   "Wash the tyres in warm soapy water – a film of dust wipes out grip.",
+   "Squeeze each tyre. If it folds flat with no fight, the insert is finished.",
+   "On a crawler, add weight low down and towards the front."
   ]
  },
  {
@@ -300,23 +300,23 @@
   "kind": "problem",
   "icon": "bolt",
   "title": "Car is too slow",
-  "summary": "Top speed is lower than it should be, or the car feels lazy.",
+  "summary": "Top speed falls short of what the box promised, or the car feels lazy and flat off the line.",
   "words": "slow not fast enough top speed speed more speed power lacks power sluggish lazy faster acceleration punch",
   "causes": [
-   "A speed limit setting is switched on, on the controller or the speed controller.",
-   "The ESC (electronic speed controller, the box that controls the motor) hasn't been set up with your controller.",
-   "Something in the drivetrain (all the parts between motor and wheels) is dragging.",
-   "The gearing is set for climbing or control, not speed."
+   "A speed limiter is switched on, either on the controller or on the speed controller itself.",
+   "The ESC (electronic speed controller – the box that meters power to the motor) has never been calibrated, so it doesn't know where your full throttle is.",
+   "Something in the drivetrain, the chain of parts between motor and wheels, is dragging.",
+   "The gearing favours crawling control or climbing torque over outright speed."
   ],
   "steps": [
-   "Check your controller for a throttle limit switch or knob (often marked 50% / 75% / 100%) and set it to 100%.",
-   "Check the ESC isn't in a training or beginner mode. The manual shows how to switch modes.",
-   "Calibrate the ESC so it knows your controller's full throttle and brake. Usually you hold the set button, then show it neutral, full throttle and full brake, following the beeps in the manual.",
-   "Lift the car and spin the wheels by hand. They should turn easily.",
-   "For more speed, fit a pinion (the small gear on the motor) one or two teeth bigger. More teeth means more speed but more heat."
+   "Look for a throttle-limit switch or knob on your controller (often marked 50%, 75%, 100%) and set it to 100%.",
+   "Check the ESC isn't in a training or beginner mode – many ship that way. The manual explains how to switch modes.",
+   "Calibrate the ESC so it learns your controller's neutral, full throttle and full brake. Usually you hold the set button and follow the beeps, step by step, as the manual describes.",
+   "Lift the car and spin the wheels by hand. They should turn easily and coast for a moment.",
+   "For more top speed, fit a pinion (the small gear on the motor) one or two teeth larger. More teeth buys speed but adds heat."
   ],
-  "warn": "After changing gearing, drive for 3 to 5 minutes and touch the motor. If you can't hold your finger on it for 3 seconds, it's too hot. Go back to the smaller pinion.",
-  "tip": "The biggest speed jump is going from a brushed motor to a brushless one (a motor without brushes inside, which wastes far less power). Read 'Going brushless' under Upgrades first.",
+  "warn": "After any gearing change, drive 3 to 5 minutes and touch the motor. If you can't hold a finger on it for 3 seconds, it's running too hot – go back to the smaller pinion.",
+  "tip": "The single biggest leap in speed is swapping a brushed motor for a brushless one, which wastes far less energy as heat. See 'Going brushless' under Upgrades.",
   "cats": [
    "Motors & ESCs"
   ],
@@ -342,12 +342,12 @@
     "Yes, more teeth gives more top speed but less acceleration and more heat. Change one or two teeth at a time and check the motor temperature after each run."
    ]
   ],
-  "cause": "Usually a throttle limit left on, an ESC in training mode or not calibrated, or conservative gearing.",
+  "cause": "Usually a throttle limit left switched on, a speed controller in training mode or never calibrated, or gearing chosen for control rather than speed.",
   "quick": [
    "Set the throttle limit on your controller to 100%.",
-   "Switch the ESC out of training mode and calibrate it to your controller.",
-   "Check the wheels spin freely by hand.",
-   "For more speed, go one or two teeth up on the pinion and watch motor heat."
+   "Take the ESC out of training mode and calibrate it to your controller.",
+   "Spin the wheels by hand to check nothing is dragging.",
+   "For more pace, go one or two teeth up on the pinion – and keep a finger on motor temperature."
   ]
  },
  {
@@ -355,23 +355,23 @@
   "kind": "problem",
   "icon": "hook",
   "title": "Stuck on the trail",
-  "summary": "Your crawler can't get over an obstacle, tips over on climbs, or the winch struggles.",
+  "summary": "Your crawler balks at an obstacle, topples backwards on climbs, or the winch strains and gives up.",
   "words": "stuck trail can't climb crawler rock tips over flips backward hill winch recovery pull rescue stall",
   "causes": [
-   "Weight sits too high or too far back, so the car tips on climbs.",
-   "Tyres or inserts are too hard to grip the rock.",
-   "A winch powered from the receiver doesn't get enough power under load."
+   "The weight sits too high or too far rearward, so the car rears up and flips on steep faces.",
+   "The tyres or inserts are too firm to wrap around the rock and find purchase.",
+   "A winch powered only from the receiver can't draw enough current under a heavy pull."
   ],
   "steps": [
-   "Drive slowly. Most crawler climbs are won with steady, low throttle.",
-   "Add weight low and to the front: brass wheels, hubs or steering cups.",
-   "Fit softer tyres or inserts so the tyre wraps around the rock.",
-   "For a heavy pull, double the winch line with a snatch block (a small pulley hooked to the car), which halves the load on the winch.",
-   "Power the winch straight from the battery or from a separate BEC, not only from the receiver.",
-   "If the winch stops and blinks, its overload protection has switched on. Let it cool for a few minutes."
+   "Slow down. Most crawler climbs are won with patient, feathered throttle rather than a run-up.",
+   "Add weight low and towards the front: brass wheels, hubs or steering cups keep the nose planted.",
+   "Fit softer tyres or inserts so the tread conforms to the rock instead of skating over it.",
+   "For a heavy recovery, double the winch line through a snatch block (a small pulley hooked to the car). It halves the load the winch has to pull.",
+   "Feed the winch straight from the battery or a separate BEC, not only from the receiver.",
+   "If the winch stops and blinks, its overload protection has kicked in. Give it a few minutes to cool before trying again."
   ],
   "warn": "",
-  "tip": "A cheap bumper winch looks great, but for real pulling a stronger winch with metal gears lasts much longer.",
+  "tip": "A budget bumper winch looks the part, but for genuine recoveries a stronger winch with metal gears will outlast it many times over.",
   "cats": [
    "Winch",
    "Tyres & Wheels"
@@ -397,11 +397,11 @@
     "Use brass wheels, hubs, steering cups or knuckles: low down and towards the front. Avoid weight high up on the body, which makes the car tip."
    ]
   ],
-  "cause": "Usually weight too high or too far back, tyres too hard for rock, or an underpowered winch.",
+  "cause": "Usually weight sitting too high or too far back, tyres too hard to bite into rock, or a winch starved of power.",
   "quick": [
-   "Drive slowly with steady, low throttle.",
-   "Add weight low and at the front: brass wheels, hubs or steering cups.",
-   "Fit softer tyres or inserts so the tyre wraps the rock.",
+   "Drive slowly, with smooth and steady throttle.",
+   "Add weight low and up front: brass wheels, hubs or steering cups.",
+   "Fit softer tyres or inserts so the tread can mould around the rock.",
    "Power the winch from the battery or its own BEC, not just the receiver."
   ]
  },
@@ -410,24 +410,24 @@
   "kind": "problem",
   "icon": "signal",
   "title": "Car not responding or glitching",
-  "summary": "The car twitches, ignores the controller, loses signal at short range, or runs off on its own.",
+  "summary": "The car twitches, ignores your inputs, loses contact a few metres away, or wanders off on its own.",
   "words": "signal glitch glitching not responding no response lost signal range twitching runs away controller not working remote not working receiver bind pairing antenna dropouts failsafe",
   "causes": [
-   "Weak batteries in the controller.",
-   "The receiver antenna (the thin wire coming out of the receiver) is cut, kinked or sitting against metal.",
-   "The receiver sits right next to the motor, speed controller or battery wires.",
-   "A big servo pulls so much power that the receiver resets for a moment."
+   "The controller's batteries are running low, weakening its signal.",
+   "The receiver antenna – the fine wire trailing from the receiver – is cut, kinked or lying against metal.",
+   "The receiver sits right beside the motor, speed controller or heavy battery leads, which drown out the signal with electrical noise.",
+   "A powerful servo draws so much current that the receiver briefly browns out and resets."
   ],
   "steps": [
-   "Put fresh batteries in the controller.",
-   "Check the antenna wire isn't cut or bent sharply. Run it up through a plastic antenna tube so the tip stands straight up, away from metal and carbon fibre.",
-   "Move the receiver as far as you can from the motor, speed controller and thick battery wires.",
-   "Check every plug is pushed fully into the receiver: steering in CH1, speed controller in CH2.",
-   "Re-bind (pair) the controller and receiver again, following the manual.",
-   "Test the failsafe (what the car does when it loses signal): with the wheels off the ground, switch off the controller. The car should stop, not keep driving."
+   "Fit fresh batteries in the controller.",
+   "Inspect the antenna wire for cuts or sharp bends. Thread it through a plastic antenna tube so the tip stands upright, well away from metal and carbon fibre.",
+   "Relocate the receiver as far as practical from the motor, speed controller and thick battery leads.",
+   "Make sure every plug is fully seated in the receiver: steering in CH1, speed controller in CH2.",
+   "Re-bind (re-pair) the controller and receiver, following the manual.",
+   "Test the failsafe – what the car does when it loses signal. With the wheels off the ground, switch the controller off. The car should stop, not keep driving."
   ],
-  "warn": "Controllers and receivers from different brands, or even different systems from the same brand, usually can't pair. Check they match before buying.",
-  "tip": "If the glitches happen when you steer hard, the servo is draining the power. A separate BEC fixes it.",
+  "warn": "Controllers and receivers from different brands – and often different systems from the same brand – won't pair. Check they speak the same protocol before you buy.",
+  "tip": "If the glitches line up with hard steering, the servo is starving the receiver of power. A separate BEC cures it.",
   "cats": [
    "Radios & Receivers"
   ],
@@ -452,12 +452,12 @@
     "Usually not. Even within one brand, different protocols don't bind. Buy the controller and receiver as a matching set."
    ]
   ],
-  "cause": "Usually weak controller batteries, a damaged or badly placed antenna, or a receiver too close to power wiring.",
+  "cause": "Usually tired controller batteries, a damaged or poorly placed antenna, or a receiver tucked too close to power wiring.",
   "quick": [
    "Put fresh batteries in the controller.",
-   "Run the antenna wire straight up in a tube, away from metal and carbon.",
-   "Move the receiver away from the motor, ESC and battery wires.",
-   "Re-bind, then test that the car stops when you switch the controller off."
+   "Route the antenna wire straight up through a tube, clear of metal and carbon.",
+   "Move the receiver away from the motor, ESC and battery leads.",
+   "Re-bind, then confirm the car stops when you switch the controller off."
   ]
  },
  {
@@ -465,23 +465,23 @@
   "kind": "problem",
   "icon": "light",
   "title": "Lights dim, flickering or not working",
-  "summary": "New lights won't switch on, glow weakly, or flicker while driving.",
+  "summary": "New lights refuse to come on, glow feebly, or flicker the moment you start driving.",
   "words": "lights not working dim flicker flickering led headlight light bar night spotlight lamp roof light dark",
   "causes": [
-   "The light needs more voltage than the receiver gives. Receiver ports give about 5 to 6V; many light bars need 12V.",
-   "The LEDs are connected the wrong way round.",
-   "A plug is loose or only half pushed in.",
-   "Too many lights on the receiver, so they dim when the servo works."
+   "The light needs more voltage than the receiver offers. Receiver ports supply roughly 5 to 6V, while many light bars expect 12V.",
+   "The LEDs are connected back to front – they only work one way round.",
+   "A plug is loose or only half seated.",
+   "Too many lights hang off the receiver, so they dim every time the servo works hard."
   ],
   "steps": [
-   "Check the voltage on the light's label or listing. 12V lights need power straight from the battery (a 3S LiPo) or from a 12V BEC, not from the receiver.",
-   "Check LED direction: the longer leg is plus (+); the flat edge on the LED is minus (−).",
-   "Connect several LEDs side by side (in parallel), not one after another.",
-   "Push every plug in fully and check none of the little pins have backed out.",
-   "If lights flicker when you steer, they share power with the servo. Give them their own power supply."
+   "Find the voltage on the light's label or listing. 12V lights need power from the main battery (a 3S LiPo) or a 12V BEC – not the receiver.",
+   "Check LED direction: the longer leg is plus (+); the flat edge on the LED body marks minus (−).",
+   "Connect several LEDs side by side (in parallel), not in a chain one after another.",
+   "Press every plug home and check none of the tiny pins have backed out of their housings.",
+   "If the lights flicker as you steer, they're sharing power with the servo. Give them a dedicated supply."
   ],
-  "warn": "Never connect a bare LED straight to a battery without the right resistor. It burns out instantly.",
-  "tip": "A light controller lets you switch lights from your transmitter and keeps the wiring neat when you take the body off.",
+  "warn": "Never connect a bare LED straight to a battery without the correct resistor – it burns out in an instant.",
+  "tip": "A light controller lets you switch lights from your transmitter and keeps the wiring tidy when you lift the body off.",
   "cats": [
    "Lights"
   ],
@@ -502,11 +502,11 @@
     "Loose receiver pins, or a BEC that sags when the servo works. Seat every plug fully and give the lights their own power supply."
    ]
   ],
-  "cause": "Usually 12V lights on a 5–6V receiver port, LEDs wired the wrong way round, or loose plugs.",
+  "cause": "Usually 12V lights on a 5–6V receiver port, LEDs connected the wrong way round, or loose plugs.",
   "quick": [
-   "Check the light's voltage. 12V lights need battery power or a 12V BEC.",
-   "Check LED direction: long leg is plus (+), flat edge is minus (−).",
-   "If they flicker when you steer, give them their own power supply."
+   "Check the light's rated voltage. 12V lights need battery power or a 12V BEC.",
+   "Check LED direction: the long leg is plus (+), the flat edge is minus (−).",
+   "If they flicker when you steer, give them a power supply of their own."
   ]
  },
  {
@@ -514,24 +514,24 @@
   "kind": "problem",
   "icon": "bolt",
   "title": "Speed controller blinking or car won't move",
-  "summary": "The ESC flashes or beeps, the motor stops, or the car has no power at all.",
+  "summary": "The ESC flashes or beeps, the motor falls silent, or the car shows no sign of life at all.",
   "words": "esc blinking flashing beeping red light green light won't move car not moving no power motor not working motor stopped cuts out thermal shutdown calibrate",
   "causes": [
-   "The battery is flat, or the low-voltage cutoff has switched on.",
-   "The ESC (electronic speed controller) or motor got too hot and paused to protect itself.",
-   "The ESC isn't calibrated to your controller, or the throttle trim isn't at zero.",
-   "A loose motor or battery wire."
+   "The battery is flat, or the low-voltage cutoff has stepped in to protect it.",
+   "The ESC (electronic speed controller) or motor got too hot and paused itself to prevent damage.",
+   "The ESC isn't calibrated to your controller, or the throttle trim has drifted off zero.",
+   "A loose motor wire or battery connector."
   ],
   "steps": [
-   "Most blinking is a safety message, not damage. Look up the blink pattern in your ESC's manual first.",
-   "Charge the battery and check the ESC is set to the right battery type.",
-   "If the motor or ESC is very hot, let them cool by themselves. Don't put them in a fridge or freezer.",
-   "Set the throttle trim knob on the controller back to zero.",
-   "Calibrate the ESC again following its manual.",
-   "Check the three motor wires and the battery plug are pushed in fully and not burnt."
+   "Treat blinking as a status message, not a death sentence. Look up the pattern in your ESC's manual first.",
+   "Charge the battery and confirm the ESC is set to the correct battery type.",
+   "If the motor or ESC is hot, let it cool naturally. Never chill it in a fridge or freezer – condensation does real harm.",
+   "Return the throttle trim knob on the controller to zero.",
+   "Recalibrate the ESC, following its manual step by step.",
+   "Check the three motor wires and the battery plug are fully seated, with no scorch marks."
   ],
-  "warn": "If it keeps overheating, fit a smaller pinion and check nothing is dragging. Running hot again and again will damage the motor and ESC.",
-  "tip": "A program card lets you change ESC settings like cutoff voltage and brake strength without counting beeps.",
+  "warn": "If it keeps overheating, fit a smaller pinion and hunt down any drag. Running hot again and again will eventually damage the motor and ESC for good.",
+  "tip": "A program card lets you change ESC settings such as cutoff voltage and brake strength on a small screen instead of counting beeps.",
   "cats": [
    "Motors & ESCs"
   ],
@@ -555,12 +555,12 @@
     "Most ESCs: hold the set button while switching on, then show it neutral, full throttle and full brake as the beeps or lights prompt. Follow your ESC's manual for the exact sequence."
    ]
   ],
-  "cause": "Usually a safety mode: flat battery, low-voltage cutoff, overheating or calibration.",
+  "cause": "Usually a protective mode rather than damage: a flat battery, the low-voltage cutoff, overheating, or calibration.",
   "quick": [
-   "Look up the blink pattern in your ESC's manual first. Most blinking isn't damage.",
+   "Look up the blink pattern in your ESC's manual first. Most blinking is a message, not a fault.",
    "Charge the battery and check the ESC's battery-type setting.",
-   "Let a hot motor or ESC cool naturally, then set throttle trim back to zero.",
-   "Recalibrate the ESC and check every motor and battery wire is pushed fully in."
+   "Let a hot motor or ESC cool on its own, then return throttle trim to zero.",
+   "Recalibrate the ESC and check every motor and battery wire is pushed fully home."
   ]
  },
  {
@@ -568,23 +568,23 @@
   "kind": "problem",
   "icon": "bolt",
   "title": "Motor or ESC getting too hot",
-  "summary": "The motor is too hot to touch, or the car keeps cutting out after a few minutes.",
+  "summary": "The motor is too hot to touch after a short run, or the car keeps cutting out a few minutes in.",
   "words": "hot overheating overheat motor hot esc hot too hot thermal heat shuts down summer temperature burning smell",
   "causes": [
-   "The pinion is too big for the motor, battery or tyres.",
-   "Something is dragging: tight gears, dirty bearings, grass wrapped around an axle.",
-   "Hot weather. In 40°C summers there is very little room before parts overheat.",
-   "Bigger, heavier tyres than stock, which work like a bigger pinion."
+   "The pinion is too large for the motor, battery or tyres, so the motor labours constantly.",
+   "Something is dragging: tight gears, dirty bearings, grass or string wrapped around an axle.",
+   "The weather. At 40°C there's very little headroom left before electronics hit their limits.",
+   "Bigger or heavier tyres than stock, which load the motor just like a bigger pinion would."
   ],
   "steps": [
-   "Drive 3 to 5 minutes, stop, and touch the motor. If you can't keep your finger on it for 3 seconds (about 75°C), it's too hot.",
+   "Drive for 3 to 5 minutes, stop, and touch the motor. If you can't keep a finger on it for 3 seconds (roughly 75°C), it's running too hot.",
    "Fit a pinion one or two teeth smaller and test again.",
-   "Spin the wheels by hand to check nothing drags, and pull out any grass or string around the axles.",
-   "Fit a motor cooling fan and keep the fins clean.",
-   "In summer, drive early morning or in the evening, and rest the car between batteries."
+   "Spin the wheels by hand to check nothing drags, and pick out any grass or thread around the axles.",
+   "Add a motor cooling fan and keep the cooling fins free of dust.",
+   "In summer, drive early in the morning or towards evening, and let the car rest between batteries."
   ],
-  "warn": "Don't check temperature right after driving through water. The water cools the outside and hides the heat.",
-  "tip": "Keep LiPo batteries in a cool room indoors, never in a parked car or a sunny shed.",
+  "warn": "Don't judge temperature right after a run through water – it cools the outer shell and hides how hot the inside really is.",
+  "tip": "Keep LiPo batteries in a cool room indoors – never in a parked car or a sun-baked shed.",
   "cats": [
    "Motors & ESCs",
    "Gears & Drivetrain"
@@ -605,11 +605,11 @@
     "The ESC's thermal protection is pausing power to protect the electronics. Let it cool naturally, then fit a smaller pinion or add a fan."
    ]
   ],
-  "cause": "Usually a pinion too large for the setup, drag in the drivetrain, or summer heat.",
+  "cause": "Usually a pinion too big for the setup, drag in the drivetrain, or the sheer heat of an Indian summer.",
   "quick": [
-   "After 3–5 minutes, touch the motor. If you can't hold it for 3 seconds, it's too hot.",
+   "After 3–5 minutes, touch the motor. If you can't hold a finger there for 3 seconds, it's too hot.",
    "Fit a pinion one or two teeth smaller.",
-   "Clear anything dragging, like tight gears or grass around the axles.",
+   "Clear anything dragging – tight gears, gritty bearings, grass wound round the axles.",
    "Add a cooling fan and drive in the cooler hours."
   ]
  },
@@ -618,22 +618,22 @@
   "kind": "problem",
   "icon": "tyre",
   "title": "Wheel wobbling or coming off",
-  "summary": "A wheel shakes, sits crooked, or the wheel nut keeps coming loose.",
+  "summary": "A wheel shimmies, sits crooked, or its nut keeps working loose no matter how often you tighten it.",
   "words": "wheel wobble wobbling shaking wheel loose falls off wheel nut hex stripped crooked bent axle tyre came off rim",
   "causes": [
-   "A loose wheel nut.",
-   "A worn or stripped wheel hex (the six-sided adapter between the axle and the wheel).",
+   "A wheel nut that has loosened.",
+   "A worn or stripped wheel hex – the six-sided adapter that locks the wheel to the axle.",
    "A bent axle or driveshaft.",
-   "Wet foam inside the tyre, which makes it heavy on one side."
+   "Waterlogged foam inside the tyre, making one side heavier than the other."
   ],
   "steps": [
-   "Tighten the wheel nut until it's snug. Too tight can stop the wheel turning freely.",
-   "Take the wheel off and check the hex and its small drive pin. Rounded corners mean it needs replacing.",
-   "Roll the axle on a flat table. If it wobbles as it rolls, it's bent.",
-   "Squeeze the tyre. If water comes out, let it dry fully before driving again."
+   "Tighten the wheel nut until it's snug. Overtightening can stop the wheel spinning freely.",
+   "Remove the wheel and inspect the hex and its small drive pin. Rounded corners mean it needs replacing.",
+   "Roll the axle across a flat table. If it hops or wobbles as it rolls, it's bent.",
+   "Squeeze the tyre. If water seeps out, let it dry completely before driving again."
   ],
   "warn": "",
-  "tip": "A nut with a nylon ring inside (a lock nut) won't shake loose as easily.",
+  "tip": "A nyloc nut – one with a nylon ring inside – grips the thread and resists vibrating loose.",
   "cats": [
    "Tyres & Wheels",
    "Gears & Drivetrain"
@@ -657,9 +657,9 @@
   ],
   "cause": "Usually a loose wheel nut, a rounded wheel hex, or a bent axle.",
   "quick": [
-   "Tighten the wheel nut until snug, not so tight the wheel binds.",
-   "Check the hex and drive pin. Rounded corners mean replace it.",
-   "Roll the axle on a flat table. A wobble means it's bent."
+   "Tighten the wheel nut until snug – not so tight that the wheel binds.",
+   "Inspect the hex and its drive pin. Rounded corners mean replace it.",
+   "Roll the axle across a flat table. Any wobble means it's bent."
   ]
  },
  {
@@ -667,20 +667,20 @@
   "kind": "problem",
   "icon": "gear",
   "title": "Driveshaft popping out or clicking",
-  "summary": "A driveshaft falls out, or the car clicks or jerks when turning or climbing.",
+  "summary": "A driveshaft falls free, or the car clicks and lurches as you turn or crawl uphill.",
   "words": "driveshaft drive shaft popping out falls out dogbone cvd clicking jerking lurching turning full lock universal joint",
   "causes": [
-   "The driveshaft is too short or the suspension drops too far, so it slips out.",
-   "The joints at each end of a driveshaft aren't lined up, which makes the car jerk at low speed.",
-   "Worn plastic driveshafts or cups."
+   "The driveshaft is too short, or the suspension droops so far that it slides out of its cups.",
+   "The joints at each end of the shaft aren't aligned, which makes the car shudder at low speed.",
+   "Plastic driveshafts or cups that have worn loose."
   ],
   "steps": [
-   "With the battery out, turn the steering to full lock and let the suspension hang down. Check the driveshaft still sits fully in its cups.",
-   "Line up both end joints of each driveshaft so they face the same way. This is called phasing and stops low-speed jerks.",
-   "Replace plastic driveshafts with metal ones, especially after a motor upgrade."
+   "With the battery out, turn the steering to full lock and let the suspension hang to full droop. The driveshaft should still sit fully inside its cups.",
+   "Align both end joints of each driveshaft so their yokes face the same direction. This is phasing, and it smooths out low-speed jerks.",
+   "Replace plastic driveshafts with metal ones, particularly once you've added a stronger motor."
   ],
   "warn": "",
-  "tip": "Metal driveshafts should match your car model exactly. Lengths differ even between similar trucks.",
+  "tip": "Metal driveshafts must match your exact model – lengths differ even between trucks that look alike.",
   "cats": [
    "Gears & Drivetrain"
   ],
@@ -704,8 +704,8 @@
   ],
   "cause": "Usually a driveshaft too short for the suspension travel, joints out of phase, or worn plastic shafts.",
   "quick": [
-   "At full lock with the suspension hanging down, check the shaft stays in its cups.",
-   "Line up both end joints so they face the same way (phasing).",
+   "At full lock with the suspension hanging down, check the shaft stays seated in its cups.",
+   "Align both end joints so they face the same way – this is called phasing.",
    "Swap worn plastic shafts for metal ones, especially after a motor upgrade."
   ]
  },
@@ -714,21 +714,21 @@
   "kind": "problem",
   "icon": "gear",
   "title": "Body shell cracking or paint peeling",
-  "summary": "The polycarbonate body splits at the corners or mounting holes, or the paint flakes off.",
+  "summary": "The clear plastic body splits at the corners and post holes, or the paint flakes away in patches.",
   "words": "body shell cracked cracking split broken lexan polycarbonate paint peeling flaking body post holes repair reinforce",
   "causes": [
-   "Thin polycarbonate (Lexan) splits at corners and body-post holes after repeated impacts, especially in cold weather.",
-   "Paint flakes when the shell wasn't washed before painting, or when the wrong paint type was used."
+   "Thin polycarbonate (often called Lexan) splits at corners and body-post holes after repeated impacts, especially in cold weather.",
+   "Paint flakes when the shell wasn't washed first, or when an ordinary, inflexible paint was used."
   ],
   "steps": [
-   "Wash the inside of the shell with warm soapy water to remove mould-release oil before any repair or paint.",
-   "Reinforce high-stress areas from the inside with self-adhesive fibreglass mesh tape, then a thin layer of flexible shoe-repair adhesive over it.",
-   "Stitch existing cracks with small zip ties through drilled holes, then cover with the same adhesive.",
+   "Wash the inside of the shell with warm soapy water to strip off the oily mould-release film left from manufacturing.",
+   "Reinforce high-stress areas from the inside with self-adhesive fibreglass mesh tape, then brush a thin coat of flexible shoe-repair adhesive over it.",
+   "Stitch existing cracks with small zip ties through drilled holes, then seal over them with the same adhesive.",
    "Paint only with polycarbonate paint, sprayed on the inside of the shell, darkest colours first.",
-   "Let paint cure 24–48 hours before adding decals or reinforcement."
+   "Let the paint cure for 24–48 hours before adding decals or reinforcement."
   ],
-  "warn": "Ordinary hobby or acrylic paint isn't flexible enough for a polycarbonate shell and will crack off at the first impact.",
-  "tip": "Reinforce a new body before its first run. It's far easier than repairing it later.",
+  "warn": "Ordinary hobby or acrylic paint can't flex with a polycarbonate shell and will crack off at the first knock.",
+  "tip": "Reinforce a new body before its very first run – it's far easier than patching it up later.",
   "cats": [],
   "pwords": [
    "body shell",
@@ -745,11 +745,11 @@
     "Either the mould-release oil wasn't washed off, or non-polycarbonate paint was used. Polycarbonate paint, sprayed inside the shell, flexes with it."
    ]
   ],
-  "cause": "Usually repeated impacts splitting thin polycarbonate at corners and post holes, or the wrong paint.",
+  "cause": "Usually repeated knocks splitting thin polycarbonate at its weak spots, or the wrong kind of paint.",
   "quick": [
    "Wash the inside of the shell before any repair or paint.",
-   "Reinforce stress points from inside with fibreglass mesh tape and flexible glue.",
-   "Paint only with polycarbonate paint, on the inside of the shell."
+   "Reinforce stress points from the inside with fibreglass mesh tape and a flexible glue.",
+   "Paint only with polycarbonate paint, sprayed on the inside of the shell."
   ]
  },
  {
@@ -757,19 +757,19 @@
   "kind": "upgrade",
   "icon": "gear",
   "title": "Your first upgrades, in the right order",
-  "summary": "What's worth upgrading first, so your money makes the car better and more reliable.",
+  "summary": "Where to spend first so every rupee makes the car more fun and more dependable – not just shinier.",
   "words": "first upgrade upgrades beginner start what to buy new car starter where to start best upgrade order",
   "causes": [],
   "steps": [
-   "A good balance charger and a spare battery. More driving time and safer charging come first.",
-   "Good hex drivers (screwdrivers with six-sided tips). Cheap ones round off screws.",
-   "Tyres that suit where you drive. This changes how the car feels more than anything else.",
-   "A stronger metal-gear servo, so the steering keeps up with the new tyres.",
-   "Sealed bearings, if your car came with plastic bushings (simple sleeves instead of bearings).",
-   "Then drive it until something breaks, and upgrade that part. Your car will show you its own weak spots."
+   "A good balance charger and a spare battery. More time driving and safer charging beat any shiny part.",
+   "Quality hex drivers (screwdrivers with six-sided tips). Cheap ones round off screw heads and turn a five-minute job into an afternoon.",
+   "Tyres that suit where you drive. Nothing changes how the car feels more dramatically.",
+   "A stronger metal-gear servo, so the steering can keep up with the extra grip.",
+   "Sealed bearings, if your car came with plastic bushings (simple sleeves in place of proper bearings).",
+   "Then drive it until something breaks, and upgrade that. Your car will reveal its own weak links."
   ],
   "warn": "",
-  "tip": "Before upgrading the motor, make the drivetrain stronger. More power just breaks weak gears faster.",
+  "tip": "Before adding power, toughen the drivetrain. A stronger motor on stock gears just finds the weakest tooth faster.",
   "cats": [
    "Batteries & Chargers",
    "Tools & Accessories",
@@ -801,7 +801,7 @@
   "quick": [
    "A balance charger and a spare battery.",
    "Proper hex drivers, so screws don't round off.",
-   "Tyres that suit your ground, then a metal-gear servo to turn them.",
+   "Tyres that suit your ground, then a metal-gear servo strong enough to turn them.",
    "After that, upgrade whatever breaks first."
   ]
  },
@@ -810,19 +810,19 @@
   "kind": "upgrade",
   "icon": "bolt",
   "title": "Going brushless",
-  "summary": "How to move from a brushed to a brushless motor without breaking the rest of the car.",
+  "summary": "How to make the leap from a brushed to a brushless motor without shredding the rest of the car.",
   "words": "brushless upgrade brushed to brushless motor esc combo kv more power faster 2s 3s conversion",
   "causes": [],
   "steps": [
-   "Buy a matched brushless combo (motor and ESC sold together), so they work together out of the box.",
-   "Choose the KV (how fast the motor spins per volt) for your battery. Higher voltage needs a lower KV, or the motor will overheat.",
-   "Before fitting it, strengthen the drivetrain: metal gears and metal driveshafts.",
-   "Start on 2S (a 2-cell LiPo battery). Only move to 3S once the car survives 2S without breaking.",
-   "When you go up in battery cells, fit a pinion one or two teeth smaller.",
-   "Check the motor temperature after every few runs until you know the setup is safe."
+   "Buy a matched brushless combo – motor and ESC sold as a pair – so they're tuned to work together straight out of the box.",
+   "Choose the KV to suit your battery. KV is how many rpm the motor turns per volt, so higher voltage calls for a lower KV or the motor will overheat.",
+   "Before fitting it, toughen the drivetrain: metal gears and metal driveshafts.",
+   "Begin on 2S (a two-cell LiPo). Only step up to 3S once the car survives 2S without breaking anything.",
+   "Each time you add battery cells, fit a pinion one or two teeth smaller.",
+   "Check motor temperature every few runs until you're confident the setup is comfortable."
   ],
-  "warn": "Check your car's maximum battery rating before going to 3S or higher. Many small cars are only built for 2S.",
-  "tip": "Brushless motors waste much less power as heat, so you usually get more speed and longer run time from the same battery.",
+  "warn": "Check your car's maximum battery rating before going to 3S or beyond. Many smaller models are built for 2S only.",
+  "tip": "Brushless motors waste far less energy as heat, so you usually gain both speed and run time from the very same battery.",
   "cats": [
    "Motors & ESCs",
    "Gears & Drivetrain"
@@ -848,7 +848,7 @@
   ],
   "quick": [
    "Buy a matched motor and ESC combo.",
-   "Pick a lower KV for higher-voltage batteries.",
+   "Choose a lower KV for higher-voltage batteries.",
    "Strengthen the drivetrain first: metal gears and driveshafts.",
    "Start on 2S, and drop a pinion tooth or two when you add cells."
   ]
@@ -858,17 +858,17 @@
   "kind": "upgrade",
   "icon": "gear",
   "title": "Metal or plastic? Where metal actually helps",
-  "summary": "More metal isn't always better. Here's where it helps and where plastic is the smarter choice.",
+  "summary": "More metal isn't automatically better. Here's where it earns its place – and where plastic is the smarter pick.",
   "words": "metal aluminium aluminum plastic upgrade alloy cnc which parts metal vs plastic stronger durable",
   "causes": [],
   "steps": [
-   "Keep suspension arms and bumpers plastic. Good plastic bends and springs back in a crash; metal bends for good and passes the hit on to more expensive parts.",
-   "Go metal for parts that must stay stiff and exact: steering knuckles, shock towers, motor mounts, servo horns and shock caps.",
-   "On crawlers, metal or brass parts low down also add useful weight.",
-   "Skip cheap 'full metal' upgrade kits. They make the car heavier and often less reliable."
+   "Keep suspension arms and bumpers plastic. Good plastic flexes and springs back in a crash; metal bends for good and passes the impact on to costlier parts.",
+   "Go metal on parts that must stay rigid and precise: steering knuckles, shock towers, motor mounts, servo horns and shock caps.",
+   "On crawlers, metal or brass parts mounted low also add useful weight right where you want it.",
+   "Steer clear of cheap 'full metal' upgrade kits. They make the car heavier and often less reliable, not more."
   ],
   "warn": "",
-  "tip": "A cheap plastic part that breaks is often protecting a more expensive part behind it.",
+  "tip": "A cheap plastic part that snaps is often doing its job – sacrificing itself to protect something far more expensive.",
   "cats": [
    "Gears & Drivetrain",
    "Tyres & Wheels"
@@ -892,8 +892,8 @@
    ]
   ],
   "quick": [
-   "Keep arms and bumpers plastic. They flex and protect costlier parts.",
-   "Go metal where parts must stay stiff: knuckles, towers, motor mounts, servo horns.",
+   "Keep arms and bumpers plastic. They flex and shield the pricier parts behind them.",
+   "Go metal where parts must stay rigid: knuckles, towers, motor mounts, servo horns.",
    "Skip cheap 'full metal' kits. They add weight, not reliability."
   ]
  },
@@ -902,18 +902,18 @@
   "kind": "upgrade",
   "icon": "hook",
   "title": "Better crawling",
-  "summary": "Upgrades that make a scale crawler climb better, in the order that helps most.",
+  "summary": "The upgrades that help a scale crawler conquer more terrain, in the order that pays off most.",
   "words": "crawler crawling better climbing scale trail rock upgrades scx24 scx10 trx4 fcx crawl",
   "causes": [],
   "steps": [
-   "Soft tyres with good inserts. This is the single biggest improvement.",
-   "Weight low and at the front: brass wheels, hubs or steering cups.",
-   "A strong, metal-gear steering servo, so the wheels turn even when pressed into rocks.",
-   "Slightly thicker shock oil, so the car settles smoothly instead of bouncing.",
-   "A motor and ESC with good low-speed control and drag brake (holds the car still on slopes when you let go of the throttle)."
+   "Soft tyres with quality inserts. This alone transforms how a crawler climbs.",
+   "Weight low and towards the front: brass wheels, hubs or steering cups.",
+   "A strong metal-gear steering servo, so the wheels still turn when they're wedged against rock.",
+   "Slightly thicker shock oil, so the chassis settles gracefully instead of bouncing.",
+   "A motor and ESC with smooth low-speed control and drag brake – the feature that holds the car still on a slope when you ease off the throttle."
   ],
   "warn": "",
-  "tip": "Practice slow, steady throttle. Driving style matters as much as parts on the rocks.",
+  "tip": "Practise slow, deliberate throttle. On the rocks, driving finesse matters as much as any part.",
   "cats": [
    "Tyres & Wheels",
    "Servos",
@@ -940,10 +940,10 @@
    ]
   ],
   "quick": [
-   "Soft tyres with good inserts: the biggest single gain.",
-   "Weight low and at the front.",
+   "Soft tyres with good inserts – the single biggest gain.",
+   "Weight low and towards the front.",
    "A strong metal-gear steering servo.",
-   "A motor and ESC with smooth low-speed control and drag brake."
+   "A motor and ESC with silky low-speed control and drag brake."
   ]
  },
  {
@@ -951,18 +951,18 @@
   "kind": "upgrade",
   "icon": "gear",
   "title": "Which gear fits my car?",
-  "summary": "How to read pitch, tooth count and shaft size before buying a pinion or spur gear.",
+  "summary": "How to decode pitch, tooth count and shaft size before buying a pinion or spur gear.",
   "words": "which gear fits pitch module mod 0.8 32p 48p 64p mod1 pinion size teeth tooth count shaft bore 3.175 5mm gear compatibility",
   "causes": [],
   "steps": [
-   "Find the pitch (tooth size) of your spur gear. It's usually printed on the gear or in the manual: 48P, 32P, Mod 0.8 and Mod 1 are the common ones.",
-   "Buy a pinion with the same pitch. 32P and Mod 0.8 look almost the same but are not the same.",
-   "Check the bore (the hole for the motor shaft): 3.175 mm (1/8 inch) on most 1/10 motors, 5 mm on bigger ones.",
-   "Count the teeth. More teeth on the pinion means more speed and more heat; fewer means more climbing power and cooler running.",
-   "Change one or two teeth at a time, and check the motor temperature after each change."
+   "Find the pitch – the size of the teeth – of your spur gear. It's usually moulded on the gear or listed in the manual: 48P, 32P, Mod 0.8 and Mod 1 are the common ones.",
+   "Buy a pinion of exactly the same pitch. 32P and Mod 0.8 look almost identical but won't run together.",
+   "Check the bore, the hole for the motor shaft: 3.175 mm (1/8 inch) on most 1/10 motors, 5 mm on larger ones.",
+   "Count the teeth. More on the pinion means more speed and more heat; fewer means more climbing grunt and cooler running.",
+   "Change one or two teeth at a time, and check motor temperature after each change."
   ],
-  "warn": "Copying someone else's tooth count only works if they have the same car. Different gearboxes change the final result.",
-  "tip": "Roughly: 48P for 1/10 buggies and touring cars, 32P or Mod 0.8 for 1/10 trucks and crawlers, Mod 1 for 1/8 and heavy trucks.",
+  "warn": "Copying someone else's tooth count only works if they run the identical car – different gearboxes change the final result.",
+  "tip": "As a rough guide: 48P for 1/10 buggies and touring cars, 32P or Mod 0.8 for 1/10 trucks and crawlers, Mod 1 for 1/8 and heavy trucks.",
   "cats": [
    "Gears & Drivetrain"
   ],
@@ -984,8 +984,8 @@
   ],
   "quick": [
    "Find your spur gear's pitch (48P, 32P, Mod 0.8, Mod 1) and match it exactly.",
-   "Check the bore: 3.175 mm on most 1/10 motors, 5 mm on bigger ones.",
-   "More pinion teeth means more speed and heat. Change one or two at a time."
+   "Check the bore: 3.175 mm on most 1/10 motors, 5 mm on larger ones.",
+   "More pinion teeth means more speed and more heat. Change one or two at a time."
   ]
  },
  {
@@ -993,19 +993,19 @@
   "kind": "care",
   "icon": "gear",
   "title": "5-minute check after every run",
-  "summary": "A quick routine that prevents most breakdowns.",
+  "summary": "A quick post-run ritual that heads off most breakdowns before they ever happen.",
   "words": "maintenance after run check routine care cleaning service regular checklist prevent",
   "causes": [],
   "steps": [
    "Unplug the battery straight away.",
-   "Brush dirt off the motor and speed controller so they can cool.",
-   "Spin each wheel by hand and listen for grinding bearings.",
-   "Check the screws that shake loose most: servo horn, steering links, lower shock screws, suspension pins and wheel nuts.",
-   "Every 5 runs, check gear mesh, driveshafts, tyre glue and steering endpoints.",
-   "Every 10 to 15 batteries, or after mud or water, clean and oil the bearings and check the shocks."
+   "Brush dirt off the motor and speed controller so they can shed heat.",
+   "Spin each wheel by hand and listen for the gritty rasp of a dying bearing.",
+   "Check the usual suspects that vibrate loose: servo horn, steering links, lower shock screws, suspension pins and wheel nuts.",
+   "Every 5 runs, check gear mesh, driveshafts, tyre glue and steering end points.",
+   "Every 10 to 15 batteries, or after mud or water, clean and oil the bearings and look over the shocks."
   ],
   "warn": "",
-  "tip": "Store the car on a stand so the tyres don't get flat spots.",
+  "tip": "Park the car on a stand so the tyres don't develop flat spots.",
   "cats": [
    "Tools & Accessories"
   ],
@@ -1029,9 +1029,9 @@
    ]
   ],
   "quick": [
-   "Unplug the battery and brush dirt off the motor and ESC.",
+   "Unplug the battery and brush the dirt off the motor and ESC.",
    "Spin each wheel and listen for grinding bearings.",
-   "Check the screws that shake loose: servo horn, links, shock screws, wheel nuts."
+   "Check the screws that love to shake loose: servo horn, links, shock screws, wheel nuts."
   ]
  },
  {
@@ -1039,18 +1039,18 @@
   "kind": "care",
   "icon": "bolt",
   "title": "Driving in Indian summer heat",
-  "summary": "At 40°C and above, parts overheat much sooner. Simple changes keep the car running.",
+  "summary": "At 40°C and beyond, parts overheat far sooner. A few simple habits keep the car running all season.",
   "words": "summer heat hot weather temperature india 40 degrees overheating sun afternoon",
   "causes": [],
   "steps": [
-   "Drive early in the morning or in the evening, not in the afternoon sun.",
-   "Fit a pinion one or two teeth smaller than in winter.",
-   "Add a cooling fan to the motor and keep air flowing through the body.",
-   "Use slightly thicker shock oil, because heat thins it.",
-   "Rest the car between batteries and let the motor cool.",
-   "Keep LiPo batteries indoors in a cool room. Never leave them in a parked car or in the sun."
+   "Drive early in the morning or towards evening, not under the afternoon sun.",
+   "Fit a pinion one or two teeth smaller than your winter setup.",
+   "Add a cooling fan to the motor and keep air moving through the body.",
+   "Use slightly thicker shock oil, because heat thins it out.",
+   "Rest the car between batteries and let the motor cool down.",
+   "Store LiPo batteries indoors in a cool room. Never leave them in a parked car or out in the sun."
   ],
-  "warn": "Don't charge a LiPo that is still hot from driving. Let it cool down first.",
+  "warn": "Never charge a LiPo that's still warm from driving. Let it cool to room temperature first.",
   "tip": "",
   "cats": [
    "Motors & ESCs",
@@ -1073,7 +1073,7 @@
    "Drive early morning or evening.",
    "Run a pinion one or two teeth smaller than in winter, and add a cooling fan.",
    "Use slightly thicker shock oil.",
-   "Keep LiPos indoors and never charge one that's still hot."
+   "Keep LiPos indoors, and never charge one that's still hot."
   ]
  },
  {
@@ -1081,18 +1081,18 @@
   "kind": "care",
   "icon": "tyre",
   "title": "Dust and monsoon care",
-  "summary": "Fine dust and wet weather wear out bearings and rust metal parts fast. Here's what to do.",
+  "summary": "Fine dust and wet weather wear out bearings and rust metal surprisingly fast. Here's how to fight back.",
   "words": "dust dirt mud water wet rain monsoon rust corrosion waterproof cleaning washing after rain",
   "causes": [],
   "steps": [
-   "Use rubber-sealed bearings (marked 2RS) instead of metal-shielded ones. They keep fine dust out much longer.",
-   "Keep the gear cover on and closed.",
-   "Brush dust off with a soft brush. Don't blow hard with compressed air; it pushes grit into the bearings.",
-   "After a wet run, unplug the battery, spin the water out of the tyres, and wipe or rinse off mud gently. Never use a pressure washer.",
-   "Dry the car, then spray a little water-displacing spray on screws, pins and drive cups and wipe off the extra.",
-   "Open the receiver box and let it air-dry for a few hours. Never close a damp car in a bag."
+   "Use rubber-sealed bearings (marked 2RS) instead of metal-shielded ones. They keep fine dust out far longer.",
+   "Keep the gear cover fitted and closed.",
+   "Brush dust off with a soft brush. Compressed air drives grit deeper into the bearings.",
+   "After a wet run, unplug the battery, spin the water out of the tyres, and gently wipe or rinse off the mud. Never use a pressure washer.",
+   "Dry the car, then mist a little water-displacing spray onto screws, pins and drive cups and wipe away the excess.",
+   "Open the receiver box and let it air-dry for a few hours. Never seal a damp car in a bag."
   ],
-  "warn": "'Waterproof' electronics don't stop bearings, screws and foams from rusting or rotting. They still need drying after every wet run.",
+  "warn": "'Waterproof' electronics don't stop bearings, screws and foam inserts from rusting or rotting. They still need drying after every wet run.",
   "tip": "",
   "cats": [
    "Tools & Accessories"
@@ -1116,8 +1116,8 @@
   ],
   "quick": [
    "Fit rubber-sealed (2RS) bearings and keep the gear cover on.",
-   "Brush dust off. Don't blast it with compressed air.",
-   "After a wet run, dry everything and spray screws and pins with water-displacing spray."
+   "Brush dust away – don't blast it with compressed air.",
+   "After a wet run, dry everything and mist screws and pins with water-displacing spray."
   ]
  },
  {
@@ -1125,19 +1125,19 @@
   "kind": "care",
   "icon": "battery",
   "title": "LiPo battery safety and storage",
-  "summary": "How to charge, store and get rid of LiPo batteries safely so they last longer.",
+  "summary": "How to charge, store and retire LiPo batteries safely – and make every pack last years, not months.",
   "words": "lipo battery safety storage charging puffed swollen fire storage voltage balance charge dispose old battery",
   "causes": [],
   "steps": [
-   "Always use a balance charger (a charger that fills each cell evenly) on the LiPo setting.",
+   "Always use a balance charger – one that fills each cell evenly – on its LiPo setting.",
    "Charge at 1C: a 2200 mAh battery at 2.2A, a 5000 mAh battery at 5A.",
-   "Never charge when nobody is around, and never charge on a bed, sofa or carpet.",
-   "If you won't use it for more than a day or two, use storage mode (about 3.80 to 3.85V per cell).",
+   "Never charge when nobody's around, and never on a bed, sofa or carpet.",
+   "If the pack won't be used for more than a day or two, put it in storage mode (about 3.80 to 3.85V per cell).",
    "Never run a cell below 3.0V. Set the speed controller's cutoff to LiPo.",
-   "Keep batteries in a fireproof LiPo bag or a metal box, in a cool room."
+   "Keep batteries in a fire-resistant LiPo bag or metal box, in a cool room."
   ],
-  "warn": "A puffed (swollen) battery should never be charged, pressed or punctured. Tape the plug, keep it away from anything that burns, and take it to an e-waste or battery collection point.",
-  "tip": "A LiPo kept at storage voltage lasts hundreds of charges. One stored full or run flat often lasts under a hundred.",
+  "warn": "A puffed (swollen) battery must never be charged, squeezed or punctured. Tape over the plug, keep it away from anything flammable, and take it to an e-waste or battery collection point.",
+  "tip": "A LiPo kept at storage voltage can see hundreds of charges. One left full, or run completely flat, often doesn't reach a hundred.",
   "cats": [
    "Batteries & Chargers"
   ],
@@ -1162,9 +1162,9 @@
    ]
   ],
   "quick": [
-   "Charge on a balance charger at 1C, never unattended.",
-   "Use storage mode (about 3.8V per cell) if you won't run it for a few days.",
-   "Never run a cell below 3.0V. Set the ESC cutoff to LiPo.",
+   "Charge on a balance charger at 1C, and never leave it unattended.",
+   "Use storage mode (about 3.8V per cell) if it'll sit for more than a few days.",
+   "Never run a cell below 3.0V – set the ESC cutoff to LiPo.",
    "Retire any puffed battery safely."
   ]
  }
