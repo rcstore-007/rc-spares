@@ -1,5 +1,64 @@
 [
  {
+  "id": "RC-0329",
+  "slug": "1-1-metal-beadlock-wheels",
+  "added": "2026-12-16",
+  "pop": 5,
+  "images": [
+   "images/1-1-metal-beadlock-wheels/1-1682bf.jpg"
+  ],
+  "name": "1.1\" Metal Beadlock Wheels",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 2299,
+  "scale": [
+   "1:18",
+   "1:24"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Silver",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Orange",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Blue",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Purple",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Grey",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-16"
+ },
+ {
   "id": "RC-0328",
   "slug": "2-2-metal-beadlock-wheels-3",
   "added": "2026-12-16",
