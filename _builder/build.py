@@ -50,7 +50,7 @@ def fetch_pending_photos(products):
         images = list(p.get("images") or [])
         got, at = 0, {}
         for url in chosen:
-            if len(images) >= 8:
+            if len(images) >= 10:
                 break
             try:
                 data, ext = download(url)

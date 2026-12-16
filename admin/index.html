@@ -150,7 +150,7 @@ textarea{resize:vertical;min-height:84px}
 
       <div class="card">
         <h2>Photos</h2>
-        <p class="hint">Up to 4. Photo 1 is the main photo.</p>
+        <p class="hint">Up to 10. Photo 1 is the main photo.</p>
         <div class="photos" id="photos"></div>
         <div class="row">
           <label class="btn plain" for="camIn" style="text-align:center">Take photo</label>
@@ -427,7 +427,7 @@ textarea{resize:vertical;min-height:84px}
   }
   function addFiles(files){
     [].slice.call(files).forEach(function(f){
-      if(F.photos.length>=8)return;
+      if(F.photos.length>=10)return;
       F.photos.push({kind:'loading',src:''});renderPhotos();
       var slot=F.photos[F.photos.length-1];
       shrink(f).then(function(p){var i=F.photos.indexOf(slot);if(i>=0)F.photos[i]=p;renderPhotos();})
@@ -462,7 +462,7 @@ textarea{resize:vertical;min-height:84px}
     var b=e.target.closest('[data-sg]');if(!b)return;var u=F.sugg[+b.dataset.sg];
     var i=F.photos.findIndex(function(p){return p.kind==='web'&&p.url===u;});
     if(i>=0)F.photos.splice(i,1);
-    else{if(F.photos.length>=8){msg('formErr','warn','Up to 8 photos. Remove one first.');return;}F.photos.push({kind:'web',url:u,src:u});}
+    else{if(F.photos.length>=10){msg('formErr','warn','Up to 10 photos. Remove one first.');return;}F.photos.push({kind:'web',url:u,src:u});}
     renderPhotos();renderSugg();
   });
 
@@ -618,7 +618,7 @@ textarea{resize:vertical;min-height:84px}
 
   var CP=CarPick($('cpEd'));
   var VE=VarEditor($('vEd'),vePhotos,function(file){
-    if(F.photos.length>=8)throw new Error('This part already has 8 photos. Remove one at the top first.');
+    if(F.photos.length>=10)throw new Error('This part already has 10 photos. Remove one at the top first.');
     return shrink(file).then(function(p){F.photos.push(p);renderPhotos();return {ref:phRef(p),src:p.src};});
   });
   function resetForm(){
@@ -811,7 +811,7 @@ textarea{resize:vertical;min-height:84px}
     $('fFits').value=w.fits||'';$('fDesc').value=w.desc||'';
     $('fSpecs').value=Object.keys(w.specs||{}).map(function(k){return k+': '+w.specs[k];}).join('\n');
     F.scales=(w.scale||[]).filter(function(s){return SCALES.indexOf(s)>=0;});
-    F.sugg=(w.candidates||[]).slice(0,8);
+    F.sugg=(w.candidates||[]).slice(0,16);
     var p0=wPhoto(w);if(p0)F.photos=[{kind:'web',url:p0,src:p0}];
     if(w.pick&&F.sugg.indexOf(w.pick)<0)F.sugg.unshift(w.pick);
     renderScales();renderPhotos();renderSugg();

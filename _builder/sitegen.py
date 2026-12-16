@@ -566,11 +566,11 @@ def fit_for(p):
 
 def holo_panel(p):
     zone, label = fit_for(p)
-    scales = ", ".join(p.get("scale") or [])
+    scales = "All" if set(p.get("scale") or []) >= set(SCALES) else ", ".join(p.get("scale") or [])
     key, _ = HOLO_MAP.get(p.get("category"), ("all", ""))
     return (f'<div class="holo" data-hl="{key}" data-fit="{zone}"><div class="holo-head"><span>Where it fits</span><b>{esc(label)}</b></div>'
             f'<div class="holo-stage"><div class="holo-tag">{esc(label)}</div>{HOLO_SVG}</div>'
-            f'<div class="holo-foot">{esc(scales + " scale") if scales else ""}</div></div>')
+            f'<div class="holo-foot">{esc("All scales" if scales == "All" else scales + " scale") if scales else ""}</div></div>')
 
 
 def similar_parts(p, products, n=8):
@@ -736,14 +736,12 @@ def build_part(settings, p, products=None):
     wa_icon = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>')
     main_html = f'''<main class="wrap">
   <div class="crumbs"><a href="../index.html#home">Home</a> › <a href="../index.html#shop">Shop</a> › {esc(p.get("category", ""))}</div>
+  <div class="ptop"><span class="cbrand">{esc(p.get("brand", ""))}</span><h1>{esc(p["name"])}</h1></div>
   <div class="part">
     <div class="gallery">{gallery}</div>
     <div class="pinfo">
-      <div class="cbrand">{esc(p.get("brand", ""))}</div>
-      <h1>{esc(p["name"])}</h1>
       <div class="pp"><span class="price" id="pPrice">{price}</span></div>
       <div class="meta">{scales}<span>{esc(p.get("category", ""))}</span><span class="kind k-{part_kind(p).lower()}">{part_kind(p)}</span></div>
-      {fit_html}
       {var_html}
       <p class="desc">{esc(short)}</p>
       <div class="pbtns">
@@ -756,6 +754,7 @@ def build_part(settings, p, products=None):
       <div class="deliv">Usually ships within <b>{esc(pub["delivery"])} days</b>. Shipping cost is confirmed on WhatsApp.</div>
       <h2>Details</h2>
       <table class="specs">{rows}</table>
+      {fit_html}
       {holo_panel(p)}
       <div class="strip"><span><b>Need a different part?</b> We source parts on request for any brand and scale.</span><a href="../index.html#request">Request a part →</a></div>
     </div>

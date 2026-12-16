@@ -101,10 +101,12 @@
     });
     var pa=$('pAdd'),pc=$('pInCart');
     if(pa&&PAGE==='part'&&P[0]){initPartWa();
-      var q=qty(keyOf(P[0],selOpt));
-      pa.textContent=q?'Add one more':'Add to cart';
+      var k=keyOf(P[0],selOpt),q=qty(k);
+      // once it's in the cart, the button turns into  −  n in cart  +  so the amount can go down as well as up
+      pa.textContent='Add to cart';pa.hidden=!!q;
       pc.hidden=!q;
-      if(q)pc.innerHTML='<span aria-hidden="true">✓</span> '+q+(q===1?' piece':' pieces')+(selOpt?' of '+esc(selOpt.name):' of this part')+' in your cart · <button type="button" data-viewcart>View cart</button>';
+      if(q)pc.innerHTML='<div class="stepper pstep"><button type="button" data-dec="'+esc(k)+'" aria-label="One less">−</button><span><span aria-hidden="true">✓</span> '+q+' in cart'+(selOpt?' ('+esc(selOpt.name)+')':'')+'</span><button type="button" data-inc="'+esc(k)+'" aria-label="One more">+</button></div>'+
+        '<p class="pview">'+(q===1?'1 piece':q+' pieces')+' in your cart · <button type="button" data-viewcart>View cart</button></p>';
     }
     var da=$('dAdd');
     if(da&&cur){var q2=qty(cur.id);da.textContent=q2?'✓ '+q2+' in cart · add one more':'Add to cart';}
@@ -222,9 +224,8 @@
   function setCar(n){state.car=n||'';state.custom=false;state.scale=state.car?(carScale()||'All'):'All';}
   function carOptions(sel,blank){
     var groups={};CARS.forEach(function(c){(groups[c.scale]=groups[c.scale]||[]).push(c);});
-    var o='<option value="">'+blank+'</option>';
+    var o='<option value="">'+blank+'</option><option value="__custom"'+(state.custom?' selected':'')+'>Any car / custom build</option>';
     Object.keys(groups).sort(function(a,b){return parseFloat(b.split(':')[1])-parseFloat(a.split(':')[1]);}).forEach(function(s){o+='<optgroup label="'+s+' scale">'+groups[s].map(function(c){return '<option value="'+esc(c.name)+'"'+(state.car===c.name?' selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</optgroup>';});
-    o+='<optgroup label="Not listed"><option value="__custom"'+(state.custom?' selected':'')+'>Custom build / not in list</option></optgroup>';
     sel.innerHTML=o;
   }
   // "Custom build / not in list": no car filter, pick a scale instead, with a short hint under the car bar
@@ -264,7 +265,7 @@
     }).join('');
     var b=['All'];P.forEach(function(p){if(p.brand&&b.indexOf(p.brand)<0)b.push(p.brand);});
     b=[b[0]].concat(b.slice(1).sort());
-    if($('carSel'))carOptions($('carSel'),'Any car / custom build');
+    if($('carSel'))carOptions($('carSel'),'Select your car');
     if($('carClear'))$('carClear').hidden=!(state.car||state.custom);
     if($('carTiles')){
       var top=CARS.filter(function(c){return !c.parent;});
@@ -282,6 +283,36 @@
       $('sizeSel').innerHTML=o;$('sizeSel').hidden=!any&&!state.size;
     }
     if($('brandSel'))$('brandSel').innerHTML=b.map(function(x){return '<option value="'+esc(x)+'"'+(x===state.brand?' selected':'')+'>'+(x==='All'?'All brands':esc(x))+'</option>';}).join('');
+  }
+  /* ---------- search suggestions under the box, like Google ---------- */
+  function hideSug(){var b=$('qSug');if(b&&!b.contains(document.activeElement))b.hidden=true;}
+  function suggest(){
+    var q=$('q');if(!q)return;
+    var raw=q.value.trim().toLowerCase(),box=$('qSug');
+    if(!box){box=document.createElement('div');box.id='qSug';box.className='qsug';box.setAttribute('role','listbox');q.parentNode.appendChild(box);
+      box.addEventListener('keydown',function(e){var it=[].slice.call(box.querySelectorAll('a')),i=it.indexOf(document.activeElement);
+        if(e.key==='ArrowDown'&&i<it.length-1){e.preventDefault();it[i+1].focus();}
+        else if(e.key==='ArrowUp'){e.preventDefault();if(i>0)it[i-1].focus();else q.focus();}
+        else if(e.key==='Escape'){box.hidden=true;q.focus();}});
+      box.addEventListener('focusout',function(){setTimeout(function(){if(!box.contains(document.activeElement)&&document.activeElement!==q)box.hidden=true;},120);});}
+    if(raw.length<2){box.hidden=true;return;}
+    var w=raw.split(/\s+/).filter(Boolean),stem=function(x){return x.length>3?x.replace(/(es|s)$/,''):x;};
+    var hits=P.map(function(p){
+      var n=p.name.toLowerCase(),hay=(p.name+' '+p.brand+' '+(p.fits||'')+' '+p.category+' '+(p.models||[]).join(' ')).toLowerCase(),sc=0,ok=true;
+      w.forEach(function(x){var k=stem(x);if(hay.indexOf(k)<0){ok=false;return;}sc+=n.indexOf(k)===0?5:(new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(n)?4:(n.indexOf(k)>=0?2:1));});
+      return ok?[sc+(p.pop||0)/1000,p]:null;}).filter(Boolean).sort(function(a,b){return b[0]-a[0];});
+    var cats=CATS.filter(function(c){var l=c.toLowerCase();return w.every(function(x){return l.indexOf(stem(x))>=0;});});
+    var mark=function(t){var s=esc(t),lt=t.toLowerCase();w.forEach(function(x){var k=lt.indexOf(x)>=0?x:stem(x);if(k.length<2)return;s=s.replace(new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<b>$1</b>');});return s;};
+    var h=cats.slice(0,2).map(function(c){return '<a href="#shop" class="qs-cat" data-qcat="'+esc(c)+'" role="option"><span class="qs-ic">⌕</span><span class="qs-n"><span class="qs-t">All <b>'+esc(c)+'</b></span><small>Category</small></span></a>';}).join('');
+    h+=hits.slice(0,6).map(function(x){var p=x[1],im=p.images&&p.images[0];
+      return '<a href="'+partURL(p)+'" role="option">'+(im?'<img src="'+ROOT+esc(im)+'" alt="" loading="lazy">':'<span class="qs-ic">⌕</span>')+
+        '<span class="qs-n"><span class="qs-t">'+mark(p.name)+'</span><small>'+esc(p.category)+' · '+money(priceRange(p)[0])+'</small></span></a>';}).join('');
+    if(hits.length>6)h+='<a href="#shop" class="qs-all" data-qall role="option">See all '+hits.length+' results for “'+esc(q.value.trim())+'”</a>';
+    if(!h)h='<div class="qs-none">No parts match “'+esc(q.value.trim())+'”. <a href="index.html#request" data-go-request>Ask us to find it →</a></div>';
+    box.innerHTML=h;box.hidden=false;
+    box.style.top=(q.offsetTop+q.offsetHeight+6)+'px';box.style.left=q.offsetLeft+'px';box.style.width=Math.max(q.offsetWidth,300)+'px';box.style.right='auto';
+    box.querySelectorAll('[data-qcat]').forEach(function(a){a.addEventListener('mousedown',function(e){e.preventDefault();});a.addEventListener('click',function(e){e.preventDefault();state.cat=a.getAttribute('data-qcat');state.q='';q.value='';box.hidden=true;refresh();});});
+    var all=box.querySelector('[data-qall]');if(all){all.addEventListener('mousedown',function(e){e.preventDefault();});all.addEventListener('click',function(e){e.preventDefault();box.hidden=true;q.blur();var g=$('countLine');if(g)g.scrollIntoView({block:'start'});window.scrollBy(0,-90);});}
   }
   function renderGrid(){
     var f={pop:function(a,b){return(b.pop||0)-(a.pop||0);},lo:function(a,b){return priceRange(a)[0]-priceRange(b)[0];},hi:function(a,b){return priceRange(b)[1]-priceRange(a)[1];},az:function(a,b){return a.name.localeCompare(b.name);},new:function(a,b){return String(b.added||'').localeCompare(String(a.added||''));}}[state.sort];
@@ -571,7 +602,15 @@
   document.querySelectorAll('.wa').forEach(function(a){a.addEventListener('click',function(e){if(a.getAttribute('aria-disabled')==='true')e.preventDefault();});});
 
   if(PAGE==='home'){
-    $('q').addEventListener('input',function(e){state.q=e.target.value;refresh();});
+    $('q').addEventListener('input',function(e){state.q=e.target.value;refresh();suggest();});
+    $('q').addEventListener('focus',suggest);
+    $('q').addEventListener('blur',function(){setTimeout(hideSug,180);});
+    $('q').addEventListener('keydown',function(e){
+      var box=$('qSug'),items=box?[].slice.call(box.querySelectorAll('a')):[],i=items.indexOf(document.activeElement);
+      if(e.key==='Escape'){hideSug();}
+      else if(e.key==='Enter'){hideSug();e.target.blur();}
+      else if(e.key==='ArrowDown'&&items.length){e.preventDefault();items[0].focus();}
+    });
     if($('brandSel'))$('brandSel').addEventListener('change',function(e){state.brand=e.target.value;refresh();});
     $('catSel').addEventListener('change',function(e){state.cat=e.target.value;refresh();});
     $('scaleSel').addEventListener('change',function(e){state.scale=e.target.value;if(state.car&&state.scale!==carScale())state.car='';refresh();});
