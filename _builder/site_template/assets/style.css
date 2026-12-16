@@ -1523,3 +1523,5 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .altall{all:unset;cursor:pointer;color:var(--acc);font-weight:600;font-size:14px}
 .altgrid{display:grid}
 .grid.altgrid{padding-bottom:0}
+.pview{margin:12px 0 0}
+.pview button{font-size:17px!important;padding:4px 8px}

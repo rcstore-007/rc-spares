@@ -106,7 +106,7 @@
       pa.textContent='Add to cart';pa.hidden=!!q;
       pc.hidden=!q;
       if(q)pc.innerHTML='<div class="stepper pstep"><button type="button" data-dec="'+esc(k)+'" aria-label="One less">−</button><span><span aria-hidden="true">✓</span> '+q+' in cart'+(selOpt?' ('+esc(selOpt.name)+')':'')+'</span><button type="button" data-inc="'+esc(k)+'" aria-label="One more">+</button></div>'+
-        '<p class="pview">'+(q===1?'1 piece':q+' pieces')+' in your cart · <button type="button" data-viewcart>View cart</button></p>';
+        '<p class="pview"><button type="button" data-viewcart>View cart →</button></p>';
     }
     var da=$('dAdd');
     if(da&&cur){var q2=qty(cur.id);da.textContent=q2?'✓ '+q2+' in cart · add one more':'Add to cart';}
