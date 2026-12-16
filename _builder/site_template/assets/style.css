@@ -1512,3 +1512,14 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .qs-none{padding:14px;font-size:15px;color:var(--muted)}
 .qs-none a{color:var(--acc);font-weight:600}
 .qs-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* no results: suggestions from other categories */
+#grid .nores{grid-column:1/-1;text-align:left;font-size:16px;padding:18px 20px}
+#grid .nores b{color:var(--ink)}
+#grid .didmean,#grid .altgrp{grid-column:1/-1}
+.didmean{margin:22px 0 6px;font-size:22px}
+.althead{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 10px;font-weight:600;font-size:16px}
+.althead small{color:var(--muted);font-weight:400}
+.altall{all:unset;cursor:pointer;color:var(--acc);font-weight:600;font-size:14px}
+.altgrid{display:grid}
+.grid.altgrid{padding-bottom:0}

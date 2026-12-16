@@ -251,6 +251,45 @@
     if(q){var h=(p.name+' '+p.brand+' '+p.fits+' '+(p.models||[]).join(' ')+' '+(p.kind||'')+' '+p.category+' '+(p.scale||[]).join(' ')+' '+p.id).toLowerCase();if(!q.split(/\s+/).every(function(w){return h.indexOf(w)>=0;}))return false;}
     return true;
   }
+  /* ---------- nothing found: say so, then suggest close matches from other categories ---------- */
+  function qWords(){return state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);}
+  function hay(p){return (p.name+' '+p.brand+' '+(p.fits||'')+' '+(p.models||[]).join(' ')+' '+(p.kind||'')+' '+p.category).toLowerCase();}
+  function qHit(p,words,loose){
+    if(!words.length)return true;
+    var h=hay(p),st=function(w){return w.length>3?w.replace(/(es|s)$/,''):w;};
+    var n=words.filter(function(w){return h.indexOf(st(w))>=0;}).length;
+    return loose?n>0:n===words.length;
+  }
+  function noResults(){
+    var w=qWords(),what=[];
+    if(state.q.trim())what.push('“'+esc(state.q.trim())+'”');
+    var where=[];if(state.cat!=='All')where.push(esc(state.cat));if(state.car)where.push('for '+esc(state.car));else if(state.scale!=='All')where.push('at '+esc(state.scale)+' scale');
+    var head='<div class="empty nores"><b>No results'+(what.length?' for '+what[0]:'')+(where.length?' in '+where.join(' ')+'</b>':'</b>')+'.';
+    // widen step by step: other categories, then any car/scale, then any word of the search
+    var tiers=[
+      function(p){return carOK(p)&&(state.car||state.scale==='All'||(p.scale||[]).indexOf(state.scale)>=0)&&qHit(p,w,false);},
+      function(p){return (state.cat==='All'||p.category===state.cat)&&qHit(p,w,false);},
+      function(p){return qHit(p,w,false);},
+      function(p){return w.length&&qHit(p,w,true);}
+    ],alt=[];
+    // gather the closest matches first, then widen until there are enough to choose from
+    var seen={};for(var i=0;i<tiers.length&&alt.length<12;i++)P.filter(tiers[i]).forEach(function(p){if(!seen[p.id]){seen[p.id]=1;p._tier=i;alt.push(p);}});
+    if(!alt.length)return head+' We can source parts on request, so <a href="index.html#request" data-go-request>tell us what you need →</a></div>';
+    alt.sort(function(a,b){return a._tier-b._tier||(b.pop||0)-(a.pop||0);});
+    var groups={};alt.forEach(function(p){(groups[p.category]=groups[p.category]||[]).push(p);});
+    var order=Object.keys(groups).sort(function(a,b){return groups[a][0]._tier-groups[b][0]._tier||groups[b].length-groups[a].length;});
+    var out=head+' Here are close matches from other categories and cars.</div><h3 class="didmean">Is this what you meant?</h3>';
+    order.forEach(function(c){
+      var g=groups[c];
+      out+='<div class="altgrp"><div class="althead"><span>'+esc(c)+' <small>('+g.length+')</small></span><button type="button" class="altall" data-altcat="'+esc(c)+'">See all →</button></div><div class="grid altgrid">'+g.slice(0,4).map(card).join('')+'</div></div>';
+    });
+    return out;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-altcat]');if(!b)return;
+    state.cat=b.getAttribute('data-altcat');state.car='';state.custom=false;state.scale='All';refresh();
+    var c=$('countLine');if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-100);}
+  });
   function renderFilters(){
     customHint();
     if($('shopCats'))$('shopCats').innerHTML=['All'].concat(CATS).map(function(c){return catIcon(c,'data-cat',state.cat===c);}).join('');
@@ -341,7 +380,7 @@
       $('grid').innerHTML=html.replace(/^<div class="cardiv">/,'<div class="cardiv first">')+rc;
       return;
     }
-    $('grid').innerHTML=l.length?l.map(card).join('')+rc:'<div class="empty">'+(P.length?'No parts match these filters right now.':'New parts are being added.')+' We can source parts on request, so tell us what you need.</div>'+rc;
+    $('grid').innerHTML=l.length?l.map(card).join('')+rc:(P.length?noResults():'<div class="empty">New parts are being added. We can source parts on request, so tell us what you need.</div>')+rc;
   }
   // banner at the top of the shop for the chosen category: the owner's photo, or photos of the category's own parts
   function renderBanner(){
@@ -602,8 +641,12 @@
   document.querySelectorAll('.wa').forEach(function(a){a.addEventListener('click',function(e){if(a.getAttribute('aria-disabled')==='true')e.preventDefault();});});
 
   if(PAGE==='home'){
-    $('q').addEventListener('input',function(e){state.q=e.target.value;refresh();suggest();});
-    $('q').addEventListener('focus',suggest);
+    // a new search (first typing after tapping into the box, or starting from empty) looks across every category
+    var freshSearch=true;
+    $('q').addEventListener('input',function(e){
+      if((freshSearch||!state.q.trim())&&e.target.value.trim()&&state.cat!=='All')state.cat='All';
+      freshSearch=false;state.q=e.target.value;refresh();suggest();});
+    $('q').addEventListener('focus',function(){freshSearch=true;suggest();});
     $('q').addEventListener('blur',function(){setTimeout(hideSug,180);});
     $('q').addEventListener('keydown',function(e){
       var box=$('qSug'),items=box?[].slice.call(box.querySelectorAll('a')):[],i=items.indexOf(document.activeElement);
