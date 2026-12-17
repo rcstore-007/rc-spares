@@ -1,5 +1,55 @@
 [
  {
+  "id": "RC-0331",
+  "slug": "1-9-inch-metal-beadlock-wheels-2",
+  "added": "2026-12-17",
+  "pop": 5,
+  "images": [
+   "images/1-9-inch-metal-beadlock-wheels-2/1-55c66e.jpg"
+  ],
+  "name": "1.9 inch Metal beadlock wheels",
+  "brand": "",
+  "category": "Tyres & Wheels",
+  "price": 2898,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "",
+  "desc": "1.9 inch Metal beadlock wheels – a tyre and wheel part for 1/10 scale RC cars. Check the size, mounting and fit against your own car before ordering, or send us a photo on WhatsApp and we'll confirm it fits.",
+  "specs": {
+   "Size": "1.9 inch"
+  },
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Orange",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Sliver",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-17"
+ },
+ {
   "id": "RC-0330",
   "slug": "1-9-inch-metal-beadlock-wheels",
   "added": "2026-12-17",
