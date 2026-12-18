@@ -1,5 +1,58 @@
 [
  {
+  "id": "RC-0337",
+  "slug": "1-18-scale-crawler-shocks",
+  "added": "2026-12-18",
+  "pop": 5,
+  "images": [
+   "images/1-18-scale-crawler-shocks/1-e7a7d9.jpg",
+   "images/1-18-scale-crawler-shocks/2-110b12.jpg"
+  ],
+  "name": "1/18 Scale Crawler Shocks",
+  "brand": "Generic",
+  "category": "Shocks",
+  "price": 1199,
+  "scale": [
+   "1:18"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Green",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Blue",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Red",
+     "price": null,
+     "img": null
+    }
+   ]
+  },
+  "cars": [
+   "Traxxas TRX-4M",
+   "FMS FCX18 / FCX18 II (LC80, Bronco, F-100, K10)",
+   "MJX H18P"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-18"
+ },
+ {
   "id": "RC-0336",
   "slug": "magnetic-screw-tray",
   "added": "2026-12-18",
