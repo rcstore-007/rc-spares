@@ -1,5 +1,28 @@
 [
  {
+  "id": "RC-0335",
+  "slug": "mjx-1-10-h10g-full-skid-plate-set",
+  "added": "2026-12-18",
+  "pop": 5,
+  "images": [
+   "images/mjx-1-10-h10g-full-skid-plate-set/1-ccc221.jpg"
+  ],
+  "name": "MJX 1/10 H10G Full Skid plate set",
+  "brand": "Generic",
+  "category": "Gears & Drivetrain",
+  "price": 2299,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-18"
+ },
+ {
   "id": "RC-0334",
   "slug": "1-9-inch-beadlock-wheels-8",
   "added": "2026-12-17",
