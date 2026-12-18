@@ -106,6 +106,7 @@ textarea{resize:vertical;min-height:84px}
 .tag-check{display:inline-block;background:#fbf1e6;color:#8a5419;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;margin-left:6px}
 .tag-auto{display:inline-block;background:#eef3f2;color:#2e5b5f;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;margin-left:6px}
 
+  a.plink{color:inherit;text-decoration:none}a.plink b{text-decoration:underline;text-decoration-color:rgba(0,0,0,.25);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -728,7 +729,10 @@ textarea{resize:vertical;min-height:84px}
     $('listFit').options[1].text='To check ('+PRODUCTS.filter(function(p){return CP.waiting(p);}).length+')';
     $('list').innerHTML=rows.length?rows.map(function(p){
       var img=p.images&&p.images.length&&CFG.site_url?'<img src="'+esc(CFG.site_url+p.images[0])+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<div class="noimg">No photo</div>';
-      return '<div class="item">'+img+'<div><b>'+esc(p.name)+'</b>'+(CP.waiting(p)?'<span class="tag-check">Check cars</span>':(CP.guessed(p)?'<span class="tag-auto">Cars guessed</span>':''))+'<div class="meta">'+money(p.price)+' · '+esc(p.category)+' · '+esc((p.scale||[]).join(', '))+'</div></div>'+
+      // name and photo open the part's page on the website
+      var pg=p.slug&&CFG.site_url?CFG.site_url+'parts/'+encodeURIComponent(p.slug)+'.html':'';
+      if(pg)img='<a href="'+esc(pg)+'" target="_blank" rel="noopener" aria-label="Open the part page">'+img+'</a>';
+      return '<div class="item">'+img+'<div>'+(pg?'<a class="plink" href="'+esc(pg)+'" target="_blank" rel="noopener"><b>'+esc(p.name)+'</b></a>':'<b>'+esc(p.name)+'</b>')+(CP.waiting(p)?'<span class="tag-check">Check cars</span>':(CP.guessed(p)?'<span class="tag-auto">Cars guessed</span>':''))+'<div class="meta">'+money(p.price)+' · '+esc(p.category)+' · '+esc((p.scale||[]).join(', '))+'</div></div>'+
         '<div class="row"><button class="btn plain" data-edit="'+esc(p.id)+'">Edit</button><button class="btn danger" data-del="'+esc(p.id)+'">Remove</button></div></div>';
     }).join(''):'<div class="card hint">'+(PRODUCTS.length?'No parts match.':'No parts yet.')+'</div>';
   }
