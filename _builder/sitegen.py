@@ -745,13 +745,13 @@ def build_part(settings, p, products=None):
       {var_html}
       <p class="desc">{esc(short)}</p>
       <div class="pbtns">
+        <div class="deliv">Usually ships within <b>{esc(pub["delivery"])} days</b>.</div>
         <button class="add" id="pAdd">Add to cart</button>
         <div class="incart" id="pInCart" hidden></div>
         <a class="wa" id="pNow" href="#" aria-disabled="true">{wa_icon} Order this on WhatsApp</a>
         <p class="bulk">{esc(pub["bulkNote"])}</p>
         <p class="note" id="pHint"></p>
       </div>
-      <div class="deliv">Usually ships within <b>{esc(pub["delivery"])} days</b>. Shipping cost is confirmed on WhatsApp.</div>
       <h2>Details</h2>
       <table class="specs">{rows}</table>
       {fit_html}

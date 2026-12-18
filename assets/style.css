@@ -1525,3 +1525,8 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .grid.altgrid{padding-bottom:0}
 .pview{margin:12px 0 0}
 .pview button{font-size:17px!important;padding:4px 8px}
+
+/* "Usually ships within …" sits just above Add to cart and above the cart total */
+.pbtns .deliv{border:0!important;padding:0!important;margin:0 0 10px!important;font-size:15px;color:var(--muted)}
+.cartdeliv{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.cartdeliv b{color:var(--ink)}
