@@ -1,5 +1,67 @@
 [
  {
+  "id": "RC-0340",
+  "slug": "1-10-scale-crawler-shocks-3",
+  "added": "2026-12-18",
+  "pop": 5,
+  "images": [
+   "images/1-10-scale-crawler-shocks-3/1-a4eb98.jpg"
+  ],
+  "name": "1/10 Scale Crawler Shocks",
+  "brand": "Generic",
+  "category": "Shocks",
+  "price": 1599,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Size",
+   "options": [
+    {
+     "name": "70mm",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "80mm",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "90mm",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "100mm",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "110mm",
+     "price": 1699,
+     "img": null
+    },
+    {
+     "name": "120mm",
+     "price": 1699,
+     "img": null
+    }
+   ]
+  },
+  "cars": [
+   "Axial SCX10",
+   "Traxxas TRX-4",
+   "FMS FCX10"
+  ],
+  "fit": "ok",
+  "updated": "2026-12-18"
+ },
+ {
   "id": "RC-0339",
   "slug": "1-10-scale-crawler-shocks-2",
   "added": "2026-12-18",
