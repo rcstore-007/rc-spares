@@ -1562,3 +1562,10 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .spin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #grid .othercats{grid-column:1/-1}
+/* phone: slimmer search box */
+@media (max-width:760px){
+  .controls input#q{min-height:42px!important;height:42px;font-size:15px!important;padding-top:6px!important;padding-bottom:6px!important;padding-left:38px!important;background-position:12px center!important;background-size:16px!important}
+  .qcam{width:36px;height:36px;right:4px}
+  .qcam svg{width:19px;height:19px}
+  .filterbar .controls select{min-height:36px!important}
+}
