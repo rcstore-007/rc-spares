@@ -164,7 +164,7 @@
   function closeAll(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');if(dlg)dlg.classList.remove('open');scrim.classList.remove('open');}
 
   /* ---------- Home + shop ---------- */
-  var state={cat:'All',scale:'All',brand:'All',q:'',sort:'pop',car:'',size:''},wantReq=false;
+  var state={cat:'All',scale:'All',brand:'All',q:'',sort:'pop',car:'',size:'',vis:null},wantReq=false;
   // phones: swipe through all of a part's photos right on the card
   var TOUCH=window.matchMedia&&matchMedia('(hover:none)').matches;
   function swipeHTML(im){
@@ -260,6 +260,71 @@
     var n=words.filter(function(w){return h.indexOf(st(w))>=0;}).length;
     return loose?n>0:n===words.length;
   }
+  /* ---------- search with a photo: a small picture model runs in the browser and compares the photo with every part photo ---------- */
+  var VIS={busy:false,sess:null,idx:null};
+  function loadScript(src){return new Promise(function(ok,bad){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){bad(new Error('load'));};document.head.appendChild(s);});}
+  function visReady(){
+    if(VIS.sess&&VIS.idx)return Promise.resolve();
+    var base=ROOT+'visual/';
+    var idx=fetch(base+'index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('index');return r.json();}).then(function(d){
+      var n=d.dim,items=d.items,vec=new Float32Array(items.length*n);
+      items.forEach(function(it,k){var b=atob(it[2]),s=0,o=k*n,i,v;for(i=0;i<n;i++){v=b.charCodeAt(i);if(v>127)v-=256;vec[o+i]=v;s+=v*v;}s=Math.sqrt(s)||1;for(i=0;i<n;i++)vec[o+i]/=s;});
+      VIS.idx={n:n,ids:items.map(function(it){return it[0];}),vec:vec};});
+    var run=(window.ort?Promise.resolve():loadScript(base+'ort.wasm.min.js')).then(function(){
+      ort.env.wasm.wasmPaths=new URL(base,location.href).href;ort.env.wasm.numThreads=1;
+      return ort.InferenceSession.create(base+'model.onnx',{executionProviders:['wasm']});}).then(function(s){VIS.sess=s;});
+    return Promise.all([idx,run]);
+  }
+  function photoTensor(img){
+    var S=224,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,S,S);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+    var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,k=S/Math.max(w,h);
+    // shrink big phone photos in steps so the small version stays sharp, like the shop's own photos
+    var src=img,cw=w,ch=h;
+    while(Math.max(cw,ch)/2>=S){var t=document.createElement('canvas');cw=Math.round(cw/2);ch=Math.round(ch/2);t.width=cw;t.height=ch;var tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(src,0,0,cw,ch);src=t;}
+    x.drawImage(src,(S-w*k)/2,(S-h*k)/2,w*k,h*k);
+    var d=x.getImageData(0,0,S,S).data,a=new Float32Array(3*S*S),M=[0.485,0.456,0.406],D=[0.229,0.224,0.225],i,ch2;
+    for(i=0;i<S*S;i++)for(ch2=0;ch2<3;ch2++)a[ch2*S*S+i]=(d[i*4+ch2]/255-M[ch2])/D[ch2];
+    return {t:new ort.Tensor('float32',a,[1,3,S,S]),thumb:c.toDataURL('image/jpeg',.8)};
+  }
+  function visSearch(file){
+    if(!file||VIS.busy)return;VIS.busy=true;
+    var cam=$('qCam');if(cam)cam.classList.add('busy');
+    if(location.hash!=='#shop'&&PAGE==='home')location.hash='shop';
+    $('countLine').textContent='Looking at your photo… (the first search loads the picture tool, about 4 MB)';
+    $('grid').innerHTML='<div class="empty visload"><span class="spin" aria-hidden="true"></span>Finding parts that look like your photo…</div>';
+    var url=URL.createObjectURL(file),img=new Image();
+    var loaded=new Promise(function(ok,bad){img.onload=ok;img.onerror=function(){bad(new Error('image'));};});img.src=url;
+    Promise.all([visReady(),loaded]).then(function(){
+      var pt=photoTensor(img),feeds={};feeds[VIS.sess.inputNames[0]]=pt.t;
+      return VIS.sess.run(feeds).then(function(out){
+        var q=out[VIS.sess.outputNames[0]].data,n=VIS.idx.n,s=0,i;for(i=0;i<n;i++)s+=q[i]*q[i];s=Math.sqrt(s)||1;
+        var best={},V=VIS.idx.vec;
+        VIS.idx.ids.forEach(function(id,k){var d=0,o=k*n;for(i=0;i<n;i++)d+=V[o+i]*q[i];d/=s;if(!(id in best)||d>best[id])best[id]=d;});
+        var ranked=Object.keys(best).sort(function(a,b){return best[b]-best[a];});
+        var top=best[ranked[0]]||0;
+        state.vis=ranked.filter(function(id,k){return k<8||(best[id]>=top-0.25&&best[id]>0.2);}).slice(0,36);
+        state.visPic=pt.thumb;state.q='';var qi=$('q');if(qi)qi.value='';
+        refresh();var c=$('countLine');if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-90);}
+      });
+    }).catch(function(e){
+      try{console.warn('photo search',e);}catch(x){}
+      $('countLine').textContent='';
+      $('grid').innerHTML='<div class="empty nores"><b>Photo search could not start'+(e&&e.message==='image'?': that file isn\'t a photo we can read':'')+'.</b> Check your internet and try again, or send the photo to us on WhatsApp and we\'ll find the part.</div>';
+    }).then(function(){VIS.busy=false;if(cam)cam.classList.remove('busy');URL.revokeObjectURL(url);});
+  }
+  /* searching inside a category: matches from the other categories, grouped, below the category's own results */
+  function otherCats(){
+    if(state.cat==='All'||!state.q.trim())return '';
+    var o=P.filter(function(p){return p.category!==state.cat&&match(p,'cat');});
+    if(!o.length)return '';
+    var groups={};o.sort(function(a,b){return (b.pop||0)-(a.pop||0);}).forEach(function(p){(groups[p.category]=groups[p.category]||[]).push(p);});
+    var order=Object.keys(groups).sort(function(a,b){return groups[b].length-groups[a].length;});
+    var out='<div class="othercats"><h3 class="didmean">In other categories <small>('+o.length+')</small></h3>';
+    order.forEach(function(c){var g=groups[c];
+      out+='<div class="altgrp"><div class="althead"><span>'+esc(c)+' <small>('+g.length+')</small></span><button type="button" class="altall" data-altcat="'+esc(c)+'">See all →</button></div><div class="grid altgrid">'+g.slice(0,4).map(card).join('')+'</div></div>';});
+    return out+'</div>';
+  }
   function noResults(){
     var w=qWords(),what=[];
     if(state.q.trim())what.push('“'+esc(state.q.trim())+'”');
@@ -339,6 +404,7 @@
     var hits=P.map(function(p){
       var n=p.name.toLowerCase(),hay=(p.name+' '+p.brand+' '+(p.fits||'')+' '+p.category+' '+(p.models||[]).join(' ')).toLowerCase(),sc=0,ok=true;
       w.forEach(function(x){var k=stem(x);if(hay.indexOf(k)<0){ok=false;return;}sc+=n.indexOf(k)===0?5:(new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(n)?4:(n.indexOf(k)>=0?2:1));});
+      if(ok&&state.cat!=='All'&&p.category===state.cat)sc+=20;   // the chosen category's parts come first
       return ok?[sc+(p.pop||0)/1000,p]:null;}).filter(Boolean).sort(function(a,b){return b[0]-a[0];});
     var cats=CATS.filter(function(c){var l=c.toLowerCase();return w.every(function(x){return l.indexOf(stem(x))>=0;});});
     var mark=function(t){var s=esc(t),lt=t.toLowerCase();w.forEach(function(x){var k=lt.indexOf(x)>=0?x:stem(x);if(k.length<2)return;s=s.replace(new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<b>$1</b>');});return s;};
@@ -355,7 +421,7 @@
   }
   function renderGrid(){
     var f={pop:function(a,b){return(b.pop||0)-(a.pop||0);},lo:function(a,b){return priceRange(a)[0]-priceRange(b)[0];},hi:function(a,b){return priceRange(b)[1]-priceRange(a)[1];},az:function(a,b){return a.name.localeCompare(b.name);},new:function(a,b){return String(b.added||'').localeCompare(String(a.added||''));}}[state.sort];
-    var l=P.filter(function(p){return match(p);}).sort(f);
+    var l=state.vis?state.vis.map(byId).filter(function(p){return p&&match(p);}):P.filter(function(p){return match(p);}).sort(f);
     // searching: parts whose own name has the words come first, category-only matches last
     var qw=state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if(qw.length){
@@ -369,9 +435,11 @@
     if(state.car){l.forEach(function(p){if(madeFor(p))mine.push(p);else if(p.models&&p.models.length)other.push(p);else uni.push(p);});l=mine.concat(uni,other);}
     if(state.car){if(mine.length)bits.push(mine.length+' made for this car');if(uni.length)bits.push(uni.length+' universal '+carScale()+(uni.length===1?' part':' parts'));if(other.length)bits.push(other.length+' for other '+carScale()+' cars');}
     $('countLine').textContent=bits.length?bits.join(' · '):'All parts';
+    if(state.vis){$('countLine').innerHTML='<span class="visq"><img src="'+state.visPic+'" alt="Your photo">Parts that look like your photo'+(bits.length?' · '+esc(bits.join(' · ')):'')+'</span>';}
     if($('shopTitle'))$('shopTitle').textContent=state.car?state.car.replace(/\s*\(all versions\)$/,'')+(state.cat!=='All'?' · '+state.cat:''):(state.cat!=='All'?state.cat:'All parts');
-    $('clearF').hidden=!(state.cat!=='All'||state.scale!=='All'||state.brand!=='All'||state.q||state.car||state.size);
-    var rc='<div class="reqcard"><h3>Need a part that isn\'t here?</h3><p>We source parts on request for any brand and scale. Tell us what you need and we\'ll quote before you pay.</p><a href="'+ROOT+'index.html#request">Request a part</a></div>';
+    $('clearF').hidden=!(state.cat!=='All'||state.scale!=='All'||state.brand!=='All'||state.q||state.car||state.size||state.vis);
+    var oc=state.vis?'':otherCats();
+    var rc=oc+'<div class="reqcard"><h3>Need a part that isn\'t here?</h3><p>We source parts on request for any brand and scale. Tell us what you need and we\'ll quote before you pay.</p><a href="'+ROOT+'index.html#request">Request a part</a></div>';
     setTimeout(reveal,0);
     if(state.car&&l.length){
       var dv='<div class="cardiv"><b>Universal '+carScale()+' parts</b><span>These suit most '+carScale()+' models. Check the size and mounting, or send us a photo of your car on WhatsApp.</span></div>';
@@ -380,7 +448,8 @@
       $('grid').innerHTML=html.replace(/^<div class="cardiv">/,'<div class="cardiv first">')+rc;
       return;
     }
-    $('grid').innerHTML=l.length?l.map(card).join('')+rc:(P.length?noResults():'<div class="empty">New parts are being added. We can source parts on request, so tell us what you need.</div>')+rc;
+    if(state.vis&&!l.length){$('grid').innerHTML='<div class="empty nores"><b>No close matches for your photo'+(bits.length?' with these filters':'')+'.</b> Try a clearer photo of just the part, or send it to us on WhatsApp and we\'ll find it.</div>'+rc;return;}
+    $('grid').innerHTML=l.length?l.map(card).join('')+rc:(P.length?(oc?'<div class="empty nores"><b>No '+esc(state.cat)+' match “'+esc(state.q.trim())+'”.</b> See the matches from other categories below.</div>'+rc:noResults()):'<div class="empty">New parts are being added. We can source parts on request, so tell us what you need.</div>')+rc;
   }
   // banner at the top of the shop for the chosen category: the owner's photo, or photos of the category's own parts
   function renderBanner(){
@@ -644,9 +713,11 @@
     // a new search (first typing after tapping into the box, or starting from empty) looks across every category
     var freshSearch=true;
     $('q').addEventListener('input',function(e){
-      if((freshSearch||!state.q.trim())&&e.target.value.trim()&&state.cat!=='All')state.cat='All';
-      freshSearch=false;state.q=e.target.value;refresh();suggest();});
+      freshSearch=false;state.q=e.target.value;if(state.q.trim())state.vis=null;refresh();suggest();});
     $('q').addEventListener('focus',function(){freshSearch=true;suggest();});
+    if($('qCam')){$('qCam').addEventListener('click',function(){$('qFile').value='';$('qFile').click();});
+      $('qFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(f)visSearch(f);});
+      $('q').addEventListener('paste',function(e){var it=[].slice.call((e.clipboardData||{}).items||[]).filter(function(x){return x.type&&x.type.indexOf('image/')===0;})[0];if(it){e.preventDefault();visSearch(it.getAsFile());}});}
     $('q').addEventListener('blur',function(){setTimeout(hideSug,180);});
     $('q').addEventListener('keydown',function(e){
       var box=$('qSug'),items=box?[].slice.call(box.querySelectorAll('a')):[],i=items.indexOf(document.activeElement);

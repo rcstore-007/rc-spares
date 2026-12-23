@@ -7742,7 +7742,7 @@
   ],
   "name": "ESS ONE+ Sense Dual+ Dual Speaker Simulation Throttle Linkage Sound Effect",
   "brand": "Sense",
-  "category": "Lights",
+  "category": "Tools & Accessories",
   "price": 5999,
   "scale": [
    "1:12",
@@ -7753,7 +7753,7 @@
   "fits": "",
   "desc": "",
   "specs": {},
-  "updated": "2026-11-21"
+  "updated": "2026-12-23"
  },
  {
   "id": "RC-0205",
@@ -8311,7 +8311,7 @@
   ],
   "name": "SkyRC GC401 Car Gyroscope",
   "brand": "SkyRC",
-  "category": "Servos",
+  "category": "Radios & Receivers",
   "price": 2998,
   "scale": [
    "1:30",
@@ -8327,7 +8327,7 @@
   "fits": "",
   "desc": "",
   "specs": {},
-  "updated": "2026-11-21"
+  "updated": "2026-12-23"
  },
  {
   "id": "RC-0188",
@@ -8340,7 +8340,7 @@
   ],
   "name": "Gyro",
   "brand": "Generic",
-  "category": "Servos",
+  "category": "Radios & Receivers",
   "price": 1149,
   "scale": [
    "1:30",
@@ -8356,7 +8356,7 @@
   "fits": "",
   "desc": "",
   "specs": {},
-  "updated": "2026-11-21"
+  "updated": "2026-12-23"
  },
  {
   "id": "RC-0187",
@@ -8415,7 +8415,7 @@
   ],
   "name": "AGFRC GY04M V3.5 High Sensitivity Dual Gain Metal Housing Mini RC Gyro",
   "brand": "AGFRC",
-  "category": "Servos",
+  "category": "Radios & Receivers",
   "price": 3899,
   "scale": [
    "1:30",
@@ -8451,7 +8451,7 @@
     }
    ]
   },
-  "updated": "2026-11-21"
+  "updated": "2026-12-23"
  },
  {
   "id": "RC-0185",
@@ -8465,7 +8465,7 @@
   ],
   "name": "HotRC F11 Automatic Stability Control Gyroscope",
   "brand": "HotRC",
-  "category": "Servos",
+  "category": "Radios & Receivers",
   "price": 1499,
   "scale": [
    "1:30",
@@ -8481,7 +8481,7 @@
   "fits": "",
   "desc": "",
   "specs": {},
-  "updated": "2026-11-21"
+  "updated": "2026-12-23"
  },
  {
   "id": "RC-0184",
@@ -9802,7 +9802,7 @@
   ],
   "name": "PYFORE Anti-Wear Grease",
   "brand": "PYFORE",
-  "category": "Gears & Drivetrain",
+  "category": "Tools & Accessories",
   "price": 439,
   "scale": [
    "1:30",
@@ -9848,7 +9848,7 @@
     }
    ]
   },
-  "updated": "2026-11-19"
+  "updated": "2026-12-23"
  },
  {
   "id": "RC-0147",
@@ -13468,7 +13468,7 @@
   ],
   "name": "Engine Sound Simulator",
   "brand": "Generic",
-  "category": "Lights",
+  "category": "Tools & Accessories",
   "price": 2250,
   "scale": [
    "1:12",
@@ -13479,7 +13479,7 @@
   "specs": {
    "Function": "Sound Simulation"
   },
-  "updated": "2026-11-18"
+  "updated": "2026-12-23"
  },
  {
   "id": "RC-0032",

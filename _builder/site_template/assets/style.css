@@ -1530,3 +1530,35 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 .pbtns .deliv{border:0!important;padding:0!important;margin:0 0 10px!important;font-size:15px;color:var(--muted)}
 .cartdeliv{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .cartdeliv b{color:var(--ink)}
+
+/* "Goes well with" on part pages */
+.goeswith{margin-top:44px}
+.goeswith h2{margin:0 0 4px}
+.gw-sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.goeswith h3{font-size:16px;margin:18px 0 10px;font-weight:600}
+.gw-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gw-item{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;background:var(--paper,#faf9f6);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.gw-pic{display:block;width:84px;height:84px;background:#fff;border-radius:10px;overflow:hidden;position:relative}
+.gw-pic img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}
+.gw-pic .art{position:absolute;inset:0;display:grid;place-items:center}
+.gw-name{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gw-name b{font-size:16px}
+.gw-item .add,.gw-add{min-width:84px;padding:10px 14px;border-radius:10px;font-weight:600;text-align:center;text-decoration:none}
+.gw-add{border:1px solid var(--acc);color:var(--acc)}
+.gw-addw .stepper{grid-template-columns:34px auto 34px;min-width:130px}
+.gw-addw .stepper button{min-height:40px}
+@media (max-width:760px){.gw-list{grid-template-columns:1fr}.gw-item{grid-template-columns:72px 1fr auto}.gw-pic{width:72px;height:72px}}
+
+/* search with a photo */
+.qwrap{position:relative;min-width:0}
+.qwrap input#q{width:100%;padding-right:56px}
+.qcam{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.qcam:hover{background:rgba(0,0,0,.06)}
+.qcam.busy{opacity:.5;pointer-events:none}
+@media (max-width:900px){.controls .qwrap{grid-column:1/-1}}
+.visq{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.visq img{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:#fff}
+.visload{display:flex;align-items:center;gap:12px;justify-content:center}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#grid .othercats{grid-column:1/-1}

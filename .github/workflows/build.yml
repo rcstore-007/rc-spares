@@ -18,6 +18,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools for photo search
+        run: pip install onnxruntime numpy pillow || echo "Photo search tools not installed this time"
       - name: Build pages from products.json
         run: python3 _builder/build.py
       - name: Save photos downloaded for parts added from the phone

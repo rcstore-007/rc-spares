@@ -89,3 +89,8 @@ products = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else []
 fetch_pending_photos(products)
 sitegen.build_site(ROOT, settings, products, tools=False)
 print(f"Built {len(products)} part page(s).")
+try:
+    import vis
+    print(vis.update_index(ROOT, products))
+except Exception as e:   # photo search is extra: never stop the website build for it
+    print(f"image search: skipped ({e})")

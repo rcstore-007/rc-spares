@@ -611,6 +611,142 @@ def similar_parts(p, products, n=8):
     return out
 
 
+
+# ---------- "Goes well with": parts that complete this one (wheels <-> tyres, motor <-> ESC, battery <-> charger …) ----------
+_PART_TYPES = [   # first match wins; order matters (e.g. a "wheel & tyre set" is a set, not a wheel)
+    ("progcard", r"program(ming)? (card|box)"),
+    ("winchctl", r"winch (controller|control)"),
+    ("winch", r"\bwinch\b"),
+    ("lightctl", r"light (control|controller)|\baxu controller\b|sound and light controller"),
+    ("light", r"\b(lights?|led|spotlights?|headlights?|light ?bar|angel eye)\b"),
+    ("insert", r"^(?!.*\b(tyres?|tires?)\s+with\b).*\binserts?\b"),
+    ("wheelset", r"(wheels?|rims?|beadlock).*(tyres?|tires?)|(tyres?|tires?).*(wheels?|rims?)"),
+    ("wheel", r"\b(wheels?|rims?|beadlocks?)\b(?!.*(nut|socket|hex|weight))"),
+    ("tyre", r"\b(tyres?|tires?)\b(?!.*(glue|gluer|nut|socket|mount|cover|bag))"),
+    ("combo", r"(motor.*\besc\b|\besc\b.*motor|\bcombo\b|2[ -]in[ -]1|brushless (kit|system))"),
+    ("fan", r"cooling fan|\bfan\b"),
+    ("esc", r"\besc\b|speed controller"),
+    ("motor", r"\bmotor\b"),
+    ("charger", r"\bcharger\b"),
+    ("psu", r"power supply"),
+    ("battery", r"\b(lipo|battery|batteries|mah)\b"),
+    ("servohorn", r"servo horn|servo saver"),
+    ("servo", r"\bservo\b"),
+    ("shockoil", r"shock (absorber )?oil"),
+    ("shock", r"\bshocks?\b|shock absorbers?|dampers?"),
+    ("diffoil", r"diff(erential)? oil"),
+    ("diff", r"\bdiff(erential)?s?\b"),
+    ("receiver", r"\breceiver\b(?!.*transmitter)"),
+    ("radio", r"transmitter"),
+]
+_GOES_WITH = {
+    "wheel": [("tyre", "Tyres that fit"), ("insert", "Foam inserts")],
+    "tyre": [("wheel", "Wheels that fit"), ("insert", "Foam inserts")],
+    "wheelset": [("insert", "Foam inserts")],
+    "insert": [("tyre", "Tyres"), ("wheelset", "Wheel and tyre sets")],
+    "motor": [("esc", "Speed controllers (ESC)"), ("fan", "Cooling fans")],
+    "esc": [("motor", "Motors"), ("progcard", "Programming cards")],
+    "combo": [("fan", "Cooling fans"), ("progcard", "Programming cards"), ("battery", "Batteries")],
+    "fan": [("motor", "Motors"), ("combo", "Motor and ESC combos")],
+    "progcard": [("esc", "Speed controllers (ESC)"), ("combo", "Motor and ESC combos")],
+    "battery": [("charger", "Chargers"), ("psu", "Power supplies")],
+    "charger": [("battery", "Batteries"), ("psu", "Power supplies")],
+    "psu": [("charger", "Chargers")],
+    "servo": [("servohorn", "Servo horns")],
+    "servohorn": [("servo", "Servos")],
+    "shock": [("shockoil", "Shock oil")],
+    "shockoil": [("shock", "Shocks")],
+    "diff": [("diffoil", "Diff oil")],
+    "diffoil": [("diff", "Differentials")],
+    "radio": [("receiver", "Receivers")],
+    "receiver": [("radio", "Transmitters")],
+    "winch": [("winchctl", "Winch controllers")],
+    "winchctl": [("winch", "Winches")],
+    "light": [("lightctl", "Light controllers")],
+    "lightctl": [("light", "Lights")],
+}
+
+
+def part_type(p):
+    n = p.get("name", "").lower()
+    for t, rx in _PART_TYPES:
+        if re.search(rx, n):
+            return t
+    return None
+
+
+def _rim_size(n):
+    m = re.search(r'(\d\.\d{1,2})\s*(?:"|”|inch|in\b|-inch)', n, re.I)
+    return m.group(1).rstrip("0").rstrip(".") if m else None
+
+
+def goes_with(p, products, per_group=4):
+    t = part_type(p)
+    if t not in _GOES_WITH:
+        return []
+    sc = set(p.get("scale") or [])
+    every = sc >= set(SCALES)
+    mods = set(car_link(p)[0] or [])
+    size = _rim_size(p.get("name", ""))
+    groups = []
+    for want, title in _GOES_WITH[t]:
+        cands = []
+        for q in products:
+            if q["id"] == p["id"] or part_type(q) != want:
+                continue
+            qs = set(q.get("scale") or [])
+            if not (every or qs >= set(SCALES) or sc & qs):
+                continue
+            score = 0
+            if want in ("wheel", "tyre", "insert", "wheelset") and size:
+                qsize = _rim_size(q.get("name", ""))
+                if qsize and qsize != size:
+                    continue             # a 1.9" wheel never takes a 2.2" tyre
+                score += 6 if qsize == size else 0
+            if mods and mods & set(car_link(q)[0] or []):
+                score += 4
+            if q.get("brand") and q.get("brand") == p.get("brand"):
+                score += 1
+            if q.get("images"):
+                score += 1
+            score += (q.get("pop") or 0) / 100
+            cands.append((score, q))
+        if size and want in ("wheel", "tyre", "insert", "wheelset") and any(_rim_size(q.get("name", "")) == size for _, q in cands):
+            cands = [c for c in cands if _rim_size(c[1].get("name", "")) == size]   # same rim size only, when we have them
+        cands.sort(key=lambda x: -x[0])
+        seen, picked = set(), []
+        for _, q in cands:
+            k = q["name"].strip().lower()
+            if k not in seen:
+                seen.add(k)
+                picked.append(q)
+            if len(picked) == per_group:
+                break
+        if picked:
+            groups.append((title, picked))
+    return groups
+
+
+def _goes_with_html(p, products, root):
+    groups = goes_with(p, products) if products else []
+    if not groups:
+        return ""
+    out = ""
+    for title, items in groups:
+        rows = ""
+        for q in items:
+            pic = (f'<img src="{root}{esc(q["images"][0])}" alt="" loading="lazy">' if q.get("images")
+                   else f'<span class="art" style="{category_vars(q.get("category"))}">{category_art(q.get("category"))}</span>')
+            has_opts = bool((q.get("variants") or {}).get("options"))
+            btn = (f'<a class="gw-add" href="{root}parts/{esc(q["slug"])}.html">Choose</a>' if has_opts
+                   else f'<div class="addw gw-addw" data-addw="{esc(q["id"])}"><button class="add" data-add="{esc(q["id"])}">Add</button></div>')
+            rows += (f'<div class="gw-item"><a class="gw-pic" href="{root}parts/{esc(q["slug"])}.html">{pic}</a>'
+                     f'<a class="gw-name" href="{root}parts/{esc(q["slug"])}.html">{esc(q["name"])}<b>{_from_price(q)}</b></a>{btn}</div>')
+        out += f'<h3>{esc(title)}</h3><div class="gw-list">{rows}</div>'
+    return (f'<section class="goeswith wrap" aria-label="Goes well with"><h2>Goes well with</h2>'
+            f'<p class="gw-sub">Parts that complete this one and fit the same size and scale.</p>{out}</section>')
+
+
 def _similar_html(p, products, root):
     rel = similar_parts(p, products) if products else []
     if not rel:
@@ -760,6 +896,7 @@ def build_part(settings, p, products=None):
     </div>
   </div>
 </main>
+{_goes_with_html(p, products, root)}
 {_similar_html(p, products, root)}'''
     product_for_js = {k: p.get(k) for k in ("id", "slug", "name", "price", "category", "images", "brand", "scale")}
     product_for_js["variants"] = var
@@ -1092,6 +1229,11 @@ jobs:
       url: ${{{{ steps.deployment.outputs.page_url }}}}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools for photo search
+        run: pip install onnxruntime numpy pillow || echo "Photo search tools not installed this time"
       - name: Build pages from products.json
         run: python3 _builder/build.py
       - name: Save photos downloaded for parts added from the phone
@@ -1128,6 +1270,14 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
         if f.name.endswith(".inline.svg"):
             continue
         shutil.copy2(f, dst / f.name)
+
+    # Photo search: model and runtime (the GitHub build adds visual/index.json)
+    if (TEMPLATE / "visual").is_dir():
+        (site / "visual").mkdir(exist_ok=True)
+        for f in (TEMPLATE / "visual").iterdir():
+            t = site / "visual" / f.name
+            if not t.exists() or t.stat().st_size != f.stat().st_size:
+                shutil.copy2(f, t)
 
     (site / "index.html").write_text(themed(build_index(settings, products), settings), encoding="utf-8")
     (site / "policies.html").write_text(build_policies(settings), encoding="utf-8")
@@ -1195,10 +1345,11 @@ def write_tools(site, settings, branch):
     """Builder + workflow (so GitHub rebuilds the site when the phone adds a part) and the phone page."""
     b = site / "_builder"
     # Overwrite in place (no delete first): OneDrive sometimes locks files for a moment
-    shutil.copytree(TEMPLATE, b / "site_template", ignore=shutil.ignore_patterns("admin"), dirs_exist_ok=True)
+    shutil.copytree(TEMPLATE, b / "site_template", ignore=shutil.ignore_patterns("admin", "visual"), dirs_exist_ok=True)
     shutil.copy2(HERE / "sitegen.py", b / "sitegen.py")
     shutil.copy2(HERE / "names.py", b / "names.py")
     shutil.copy2(HERE / "build.py", b / "build.py")
+    shutil.copy2(HERE / "vis.py", b / "vis.py")
     (b / "settings.json").write_text(json.dumps(builder_settings(settings), ensure_ascii=False, indent=1), encoding="utf-8")
     wf = site / ".github" / "workflows"
     wf.mkdir(parents=True, exist_ok=True)
