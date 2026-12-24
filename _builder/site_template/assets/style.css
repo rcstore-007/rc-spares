@@ -1586,22 +1586,22 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 }
 
 /* =====================================================================
-   THEME: Black & Cobalt (from the Stitch design, Dec 2026).
+   THEME: Black & Graphite (from the Stitch Black & Cobalt design, accent changed to graphite, Dec 2026).
    To go back to the earlier light look, delete everything from here down.
    ===================================================================== */
 :root{
   color-scheme:dark;
   --bg:#0b0c0e; --bg2:#14161a; --paper:#14161a; --surface:#14161a; --surface-tint:#1d2026;
-  --sand:#1d2026; --sand2:#262a32; --tile:#1d2026; --tile2:#262a32; --tint:#172542;
+  --sand:#1d2026; --sand2:#262a32; --tile:#1d2026; --tile2:#262a32; --tint:#141619;
   --ink:#f3f4f6; --muted:#b4bbc4; --line:#262a32;
-  --acc:#2563eb; --acc2:#1d4ed8; --link:#60a5fa; --accent:#2563eb; --accent-soft:#172542;
-  --lime:#2563eb; --lime-ink:#60a5fa; --moss:#b4bbc4;
+  --acc:#2a2d33; --acc2:#33373e; --link:#c4c9d1; --accent:#2a2d33; --accent-soft:#141619;
+  --lime:#2a2d33; --lime-ink:#c4c9d1; --moss:#b4bbc4;
   --forest:#070809; --forest2:#111317; --on-dark:#f3f4f6; --on-dark-muted:#b4bbc4;
   --wa:#15803d; --green:#15803d;
 }
 html,body{background:var(--bg);color:var(--ink)}
-::selection{background:#2563eb!important;color:#fff!important}
-:focus-visible{outline-color:#60a5fa}
+::selection{background:#2a2d33!important;color:#fff!important}
+:focus-visible{outline-color:#c4c9d1}
 
 /* text links and small accents: lighter blue so they read well on black */
 #gclear,
@@ -1647,7 +1647,7 @@ a.add.full{color:var(--link)!important}
 .strip,.nav,.drawer,.df,.dbox,.vo,.sidemenu,.hstrip,.gsearch,.guide.open,.fchip,.ctile,.catban.set,.stepper,
 .step,.step+.step,.customhint,.simc,.qsug,.qs-ic,.gw-item,.reqcard a,.toast,.mbar.show,.carbar,.filterbar,
 .controls input,.controls select,.carbar select,.hcar select,.carfor input,.rq input,.gwarn{background-color:var(--surface)!important;color:var(--ink)}
-.controls input:focus,.controls select:focus,.controls input#q:focus,.carbar select:focus,.carfor input:focus{background-color:var(--surface-tint)!important;box-shadow:0 0 0 3px rgba(37,99,235,.35)!important;border-color:#2563eb!important}
+.controls input:focus,.controls select:focus,.controls input#q:focus,.carbar select:focus,.carfor input:focus{background-color:var(--surface-tint)!important;box-shadow:0 0 0 3px rgba(160,166,176,.35)!important;border-color:#2a2d33!important}
 .controls input::placeholder,.gsearch input::placeholder,.carfor input::placeholder{color:#8b929c}
 .nav{border-bottom:1px solid var(--line)}
 @media (max-width:900px),(hover:none){.nav{background:#14161a!important}}
@@ -1668,31 +1668,53 @@ footer,.stages,.ticker{background:#070809!important;color:var(--on-dark)}
 
 /* buttons: cobalt for adding to cart, green for WhatsApp */
 .btn.primary,.add,a.add,.cartbtn b,.chip[aria-pressed="true"],.bulk:before,.toast button,.pbtns .add,.add.full,a.add.full{
-  background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
-.btn.primary:hover,.add:hover,.add.full:hover,.pbtns .add:hover{background:#1d4ed8!important}
+  background:#2a2d33!important;color:#fff!important;border-color:#2a2d33!important}
+.btn.primary:hover,.add:hover,.add.full:hover,.pbtns .add:hover{background:#33373e!important}
 .add.full.in,.add.in{background:var(--surface-tint)!important;color:var(--ink)!important;border:1.5px solid #3a4150!important}
-a.add.full,.gw-add{background:transparent!important;color:var(--link)!important;border:1.5px solid rgba(96,165,250,.55)!important}
+a.add.full,.gw-add{background:transparent!important;color:var(--link)!important;border:1.5px solid rgba(196,201,209,.55)!important}
 .pbtns .wa,.wa,.btn.wa,a.wa{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
 .btn.plain{border-color:#3a4150!important;color:var(--ink)!important}
 .hero.photo .btn.primary{background:#fff!important;color:#0b0c0e!important;border-color:#fff!important}
 .stepper button{color:var(--ink)}
 
 /* the teal tints of the old theme, now cobalt */
-.carbar,.fchip,.carbar select{border-color:rgba(96,165,250,.3)!important}
-.guide.open{border-color:rgba(96,165,250,.45)!important}
-.fixall{border-bottom-color:rgba(96,165,250,.45)!important}
-.gsearch:focus-within{box-shadow:0 0 0 4px rgba(37,99,235,.3)!important}
-.ctile:hover{border-color:rgba(96,165,250,.45)!important}
+.carbar,.fchip,.carbar select{border-color:rgba(196,201,209,.3)!important}
+.guide.open{border-color:rgba(196,201,209,.45)!important}
+.fixall{border-bottom-color:rgba(196,201,209,.45)!important}
+.gsearch:focus-within{box-shadow:0 0 0 4px rgba(160,166,176,.3)!important}
+.ctile:hover{border-color:rgba(196,201,209,.45)!important}
 
 /* "fits your car" picture on part pages: light lines on dark */
 .holo{background:radial-gradient(120% 90% at 50% 100%,#1d2026 0%,#14161a 60%)!important}
 .holo-car g,.holo-car path,.holo-car rect,.holo-car circle,.holo-car .h-body *{stroke:#6b7280!important}
 .holo[data-hl="wheels"] .p-wheels *,.holo[data-hl="shock"] .p-shock *,.holo[data-hl="motor"] .p-motor *,.holo[data-hl="battery"] .p-battery *,
 .holo[data-hl="drive"] .p-drive *,.holo[data-hl="servo"] .p-servo *,.holo[data-hl="light"] .p-light *,.holo[data-hl="winch"] .p-winch *,
-.holo[data-hl="radio"] .p-radio *,.holo[data-hl="all"] .h-part *{stroke:#60a5fa!important;filter:drop-shadow(0 0 6px rgba(96,165,250,.6))!important}
+.holo[data-hl="radio"] .p-radio *,.holo[data-hl="all"] .h-part *{stroke:#c4c9d1!important;filter:drop-shadow(0 0 6px rgba(196,201,209,.6))!important}
 
 .step:after{color:rgba(255,255,255,.05)!important}
 .step:hover:after{color:rgba(255,255,255,.25)!important}
 .promise li{border-bottom-color:var(--line)!important}
 .cat[data-cat="All"] .ci{background-color:var(--surface)!important;color:var(--ink)}
 .filterbar{background-color:var(--bg)!important}
+/* photos: no colour blending on dark backgrounds (blending tinted them), and a white backing instead */
+img{mix-blend-mode:normal!important}
+.it .th,.vo.has-img img{background:#fff!important}
+.catban.set img{background:#fff;border-radius:12px;padding:6px}
+/* pure black page (Dec 24): page and footer #000, cards and panels a step lighter so they still show */
+:root{--bg:#000;--forest:#000;--surface:#121417;--bg2:#121417;--paper:#121417;--forest2:#0c0d0f;--line:#24272d}
+html,body{background:#000!important}
+footer,.stages,.ticker{background:#000!important}
+.stages .stg,.source,.reqcard{background:#0c0d0f!important}
+.filterbar{background-color:#000!important}
+@media (max-width:900px),(hover:none){.nav{background:#0c0d0f!important}}
+.nav{background:#0c0d0f!important}
+
+/* graphite buttons: a fine light edge so they stay visible on pure black */
+.btn.primary,.add,a.add,.pbtns .add,.add.full,.toast button,.chip[aria-pressed="true"]{border:1px solid #3d424a!important}
+.btn.primary:hover,.add:hover,.add.full:hover,.pbtns .add:hover{background:#3a3e46!important}
+.cat.on .ci{border-color:#9aa0a8!important}
+/* calmer WhatsApp green to sit with the graphite buttons */
+:root{--wa:#1d4d34;--green:#1d4d34}
+.pbtns .wa,.wa,.btn.wa,a.wa{background:#1d4d34!important;border:1px solid #2b6447!important;color:#e8f3ec!important}
+.pbtns .wa:hover,.wa:hover,.btn.wa:hover,a.wa:hover{background:#235a3e!important}
+.wa svg{color:#e8f3ec}

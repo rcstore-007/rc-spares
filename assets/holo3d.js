@@ -378,7 +378,7 @@
         if (k === 'transmitter' && !showTx) return;
         var on = lit[k] || keys[0] === 'all', segs = MODEL.parts[k];
         var dim = (k === 'body' || k === 'interior' || k === 'rack' || k === 'spare') ? 0.13 : 0.22, alpha = on ? (keys[0] === 'all' ? 0.55 : 0.98) : dim * (1 - 0.45 * st.z);
-        ctx.strokeStyle = on ? (keys[0] === 'all' ? 'rgba(236,244,250,' + alpha + ')' : 'rgba(96,165,250,' + alpha + ')') : 'rgba(170,186,200,' + alpha + ')';
+        ctx.strokeStyle = on ? (keys[0] === 'all' ? 'rgba(236,244,250,' + alpha + ')' : 'rgba(220,224,230,' + alpha + ')') : 'rgba(170,186,200,' + alpha + ')';
         ctx.lineWidth = on && keys[0] !== 'all' ? 1.35 : 0.7;
         ctx.beginPath();
         for (var i = 0; i < segs.length; i++) { var s = segs[i], p = project([s[0], s[1], s[2]], cam, W, H), q = project([s[3], s[4], s[5]], cam, W, H); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
