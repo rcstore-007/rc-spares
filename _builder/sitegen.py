@@ -128,9 +128,95 @@ def store_html(name):
     return " ".join(words[:-1]) + " <em>" + words[-1] + "</em>"
 
 
+_NOT_IN_LIST = {"desc", "specs", "source", "updated"}   # shown only on the part's own page, so left out of the shop list
+
+
+def min_css(css):
+    """Smaller style file: drops comments and extra spaces (text inside quotes is left exactly as it is)."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        c = css[i]
+        if c in "\"'":
+            j = i + 1
+            while j < n and css[j] != c:
+                j += 2 if css[j] == "\\" else 1
+            out.append(css[i:j + 1])
+            i = j + 1
+        elif css.startswith("/*", i):
+            j = css.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+        elif c.isspace():
+            j = i
+            while j < n and css[j].isspace():
+                j += 1
+            prev = out[-1][-1:] if out else ""
+            nxt = css[j:j + 1]
+            if prev and prev not in "{};," and nxt not in "{};,!":
+                out.append(" ")
+            i = j
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out).replace(";}", "}")
+
+
+def _used_words():
+    """Every word in the site's templates, scripts and this file: a style for a class not among them is never used."""
+    text = [Path(__file__).read_text(encoding="utf-8")]
+    for f in TEMPLATE.rglob("*"):
+        if f.is_file() and f.suffix in (".html", ".js", ".json", ".svg"):
+            try:
+                text.append(f.read_text(encoding="utf-8"))
+            except (UnicodeDecodeError, OSError):
+                pass
+    return set(re.findall(r"[A-Za-z0-9_-]+", "\n".join(text)))
+
+
+def prune_css(css):
+    """Drops style rules for classes that appear nowhere in the site (left over from older designs)."""
+    words = _used_words()
+
+    def dead(sel):
+        return any(c not in words for c in re.findall(r"\.(-?[A-Za-z_][A-Za-z0-9_-]*)", sel))
+
+    def walk(t):
+        out, i, start, depth = [], 0, 0, 0
+        while i < len(t):
+            c = t[i]
+            if c in "\"'":
+                j = t.find(c, i + 1)
+                i = (j + 1) if j >= 0 else len(t)
+                continue
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth == 0:
+                    rule = t[start:i + 1]
+                    head, body = rule[:rule.index("{")], rule[rule.index("{") + 1:-1]
+                    if head.startswith("@media") or head.startswith("@supports"):
+                        inner = walk(body)
+                        if inner:
+                            out.append(head + "{" + inner + "}")
+                    elif head.startswith("@"):
+                        out.append(rule)
+                    else:
+                        keep = [x for x in head.split(",") if not dead(x)]
+                        if keep:
+                            out.append(",".join(keep) + "{" + body + "}")
+                    start = i + 1
+            i += 1
+        return "".join(out)
+
+    try:
+        return walk(css)
+    except Exception:
+        return css
+
+
 def json_block(data):
     # Safe to place inside <script type="application/json">
-    return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 DEFAULT_BULK_NOTE = "Discount available on higher quantities."
@@ -200,9 +286,7 @@ def head(title, description, root, canonical="", image="", extra=""):
         parts.append(f'<meta property="og:image" content="{esc(image)}">')
     parts += [
         f'<link rel="icon" type="image/png" href="{root}assets/favicon.png">',
-        '<link rel="preconnect" href="https://fonts.googleapis.com">',
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">',
+        f'<link rel="preload" href="{root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>',
         f'<link rel="stylesheet" href="{root}assets/style.css?v={asset_v("style.css")}">',
         extra,
         '</head>',
@@ -315,7 +399,85 @@ def models_for(p, cars=None):
 CAR_SPECIFIC_CATS = ("Gears & Drivetrain", "Shocks", "Tyres & Wheels", "Axles & Chassis")
 
 
+THUMBS = set()   # photos that have a small copy in thumbs/ (filled by make_thumbs at the start of a build)
+
+
+def thumb_path(img):
+    return "thumbs/" + re.sub(r"\.[A-Za-z0-9]+$", "", img) + ".webp"
+
+
+def tsrc(root, img):
+    """Small copy of a photo for cards and thumbnails, or the photo itself if there's no small copy."""
+    return f"{root}{esc(thumb_path(img) if img in THUMBS else img)}"
+
+
+def make_thumbs(site, products, size=480, extra=()):
+    """Small WebP copies of every part photo (about 20-30 KB instead of 100 KB-2 MB).
+    Made once per photo; copies of photos that are no longer used are removed."""
+    THUMBS.clear()
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return 0
+    site = Path(site)
+    want = {}
+    for p in products:
+        for img in p.get("images") or []:
+            want[thumb_path(img)] = img
+    for img in extra:
+        if img:
+            want[thumb_path(img)] = img
+    made = 0
+    for tp, img in want.items():
+        src, dst = site / img, site / tp
+        if dst.exists():
+            THUMBS.add(img)
+            continue
+        if not src.exists():
+            continue
+        try:
+            im = ImageOps.exif_transpose(Image.open(src))
+            if im.mode in ("RGBA", "LA", "P"):
+                im = im.convert("RGBA")
+                bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+                bg.alpha_composite(im)
+                im = bg
+            im = im.convert("RGB")
+            im.thumbnail((size, size), Image.LANCZOS)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            im.save(dst, "WEBP", quality=80, method=4)
+            THUMBS.add(img)
+            made += 1
+        except Exception:
+            continue
+    tdir = site / "thumbs"
+    if tdir.is_dir():
+        for f in list(tdir.rglob("*.webp")):
+            if f.relative_to(site).as_posix() not in want:
+                f.unlink()
+        for d in sorted((x for x in tdir.rglob("*") if x.is_dir()), key=lambda x: -len(x.parts)):
+            try:
+                d.rmdir()
+            except OSError:
+                pass
+    return made
+
+
+_MEMO = {}   # per-build cache for the part matching below (cleared at the start of every build)
+
+
+def _memo(kind, key, fn):
+    k = (kind, key)
+    if k not in _MEMO:
+        _MEMO[k] = fn()
+    return _MEMO[k]
+
+
 def car_link(p):
+    return _memo("car", (p.get("id"), p.get("fit"), tuple(p.get("cars") or ()), p.get("name"), p.get("category")), lambda: _car_link(p))
+
+
+def _car_link(p):
     """(cars, status) for a part. status: ok = checked, check = waiting for the owner, auto = guessed for a new part.
     The owner's own choice (saved on the part) wins, then the checked catalogue links, then a guess."""
     known = {c["name"] for c in ACTIVE_CARS or default_cars()}
@@ -443,7 +605,7 @@ def build_index(settings, products):
         fill(partial("footer"), settings, ""),
         fill(partial("cart"), settings, ""),
         f'<script id="store-settings" type="application/json">{json_block(pub)}</script>',
-        f'<script id="products" type="application/json">{json_block([dict(p, variants=clean_variants(p.get("variants"), len(p.get("images") or [])), models=car_link(p)[0], kind=part_kind(p), sizes=sizes_for(p)) for p in products])}</script>',
+        f'<script id="products" type="application/json">{json_block([dict({k: v for k, v in p.items() if k not in _NOT_IN_LIST}, variants=clean_variants(p.get("variants"), len(p.get("images") or [])), models=car_link(p)[0], kind=part_kind(p), sizes=sizes_for(p)) for p in products])}</script>',
         f'<script id="car-models" type="application/json">{json_block(car_picker_models(products))}</script>',
         f'<script src="assets/store.js?v={asset_v("store.js")}"></script>',
         '</body>',
@@ -543,6 +705,10 @@ HOLO_ZONES = {"wheels", "tyres", "rims", "hubs", "weights", "bearings", "axles",
 
 
 def fit_for(p):
+    return _memo("fit", (p.get("fit"), p.get("fit_label"), p.get("name"), p.get("category")), lambda: _fit_for(p))
+
+
+def _fit_for(p):
     """Which part of the rig this product belongs to, from its name (falls back to its category)."""
     # p["fit"] also holds the car-link status ("ok"/"check"), so only use it here when it names a part of the rig
     if p.get("fit") in HOLO_ZONES:
@@ -590,11 +756,11 @@ def similar_parts(p, products, n=8):
             s += 3
         if zone and zone != "all" and (fit_for(q) or [""])[0] == zone:
             s += 3
-        if sc & set(q.get("scale") or []):
+        if sc & _memo("sc", tuple(q.get("scale") or ()), lambda: set(q.get("scale") or [])):
             s += 1.5
         if p.get("brand") and q.get("brand") == p.get("brand"):
             s += 1
-        s += 0.4 * len(words & set(re.findall(r"[a-z0-9]+", q["name"].lower())))
+        s += 0.4 * len(words & _memo("words", q["name"], lambda: set(re.findall(r"[a-z0-9]+", q["name"].lower()))))
         if q.get("images"):
             s += 0.5
         if s >= 4:
@@ -668,6 +834,10 @@ _GOES_WITH = {
 
 
 def part_type(p):
+    return _memo("type", p.get("name", ""), lambda: _part_type(p))
+
+
+def _part_type(p):
     n = p.get("name", "").lower()
     for t, rx in _PART_TYPES:
         if re.search(rx, n):
@@ -676,6 +846,10 @@ def part_type(p):
 
 
 def _rim_size(n):
+    return _memo("rim", n, lambda: _rim_size_(n))
+
+
+def _rim_size_(n):
     m = re.search(r'(\d\.\d{1,2})\s*(?:"|”|inch|in\b|-inch)', n, re.I)
     return m.group(1).rstrip("0").rstrip(".") if m else None
 
@@ -735,7 +909,7 @@ def _goes_with_html(p, products, root):
     for title, items in groups:
         rows = ""
         for q in items:
-            pic = (f'<img src="{root}{esc(q["images"][0])}" alt="" loading="lazy">' if q.get("images")
+            pic = (f'<img src="{tsrc(root, q["images"][0])}" alt="" loading="lazy" decoding="async">' if q.get("images")
                    else f'<span class="art" style="{category_vars(q.get("category"))}">{category_art(q.get("category"))}</span>')
             has_opts = bool((q.get("variants") or {}).get("options"))
             btn = (f'<a class="gw-add" href="{root}parts/{esc(q["slug"])}.html">Choose</a>' if has_opts
@@ -753,7 +927,7 @@ def _similar_html(p, products, root):
         return ""
     cards = "".join(
         f'<a class="simc" href="{root}parts/{esc(q["slug"])}.html">'
-        + (f'<span class="simpic"><img src="{root}{esc(q["images"][0])}" alt="" loading="lazy"></span>' if q.get("images")
+        + (f'<span class="simpic"><img src="{tsrc(root, q["images"][0])}" alt="" loading="lazy" decoding="async"></span>' if q.get("images")
            else f'<span class="simpic art" style="{category_vars(q.get("category"))}">{category_art(q.get("category"))}</span>')
         + f'<span class="simb">{esc(q.get("brand", ""))}</span><span class="simn">{esc(q["name"])}</span>'
         + f'<span class="simp">{_from_price(q)}</span></a>' for q in rel)
@@ -821,7 +995,7 @@ def build_part(settings, p, products=None):
         thumbs = ""
         if len(imgs) > 1:
             thumbs = '<div class="thumbs">' + "".join(
-                f'<button data-thumb="{root}{esc(i)}" aria-pressed="{"true" if i == start_img else "false"}" aria-label="Photo {n + 1}"><img src="{root}{esc(i)}" alt=""></button>'
+                f'<button data-thumb="{root}{esc(i)}" aria-pressed="{"true" if i == start_img else "false"}" aria-label="Photo {n + 1}"><img src="{tsrc(root, i)}" alt="" decoding="async"></button>'
                 for n, i in enumerate(imgs)) + "</div>"
         gallery = main + thumbs
     else:
@@ -833,7 +1007,7 @@ def build_part(settings, p, products=None):
     if var:
         tiles = ""
         for n, o in enumerate(var["options"]):
-            pic = f'<img src="{root}{esc(imgs[o["img"]])}" alt="">' if o.get("img") is not None else ""
+            pic = f'<img src="{tsrc(root, imgs[o["img"]])}" alt="" decoding="async">' if o.get("img") is not None else ""
             tiles += (f'<button type="button" class="vo{" has-img" if pic else ""}" data-vi="{n}" aria-pressed="{"true" if n == 0 else "false"}">'
                       f'{pic}<span class="vn">{esc(o["name"])}</span><span class="vp">₹{option_price(p, o):,}</span></button>')
         var_html = (f'<div class="vars"><div class="vl">{esc(var["label"])}: <b id="pVarName">{esc(first["name"])}</b></div>'
@@ -1251,6 +1425,8 @@ jobs:
 
 
 def build_site(site_dir, settings, products, tools=True, branch="main"):
+    _MEMO.clear()
+    make_thumbs(site_dir, products, extra=list((settings.get("category_images") or {}).values()))
     """Write every generated file into site_dir.
     tools=True also writes the builder, the GitHub workflow and the phone page (used by the PC app)."""
     global ACTIVE_CARS, CAR_LINKS
@@ -1267,9 +1443,14 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
     dst = site / "assets"
     dst.mkdir(exist_ok=True)
     for f in (TEMPLATE / "assets").iterdir():
-        if f.name.endswith(".inline.svg"):
+        if f.name.endswith(".inline.svg") or f.name == "logo-mark.png":   # logo-mark.png is for the PC app only
             continue
-        shutil.copy2(f, dst / f.name)
+        if f.is_dir():
+            shutil.copytree(f, dst / f.name, dirs_exist_ok=True)
+        elif f.suffix == ".css":
+            (dst / f.name).write_text(prune_css(min_css(f.read_text(encoding="utf-8"))), encoding="utf-8")
+        else:
+            shutil.copy2(f, dst / f.name)
 
     # Photo search: model and runtime (the GitHub build adds visual/index.json)
     if (TEMPLATE / "visual").is_dir():

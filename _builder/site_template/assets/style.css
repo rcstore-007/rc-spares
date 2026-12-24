@@ -1,3 +1,8 @@
+/* Fonts kept on this site (no trip to Google Fonts). ₹ is in the -ext files, which load only when needed. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/fraunces.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/fraunces-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Layout idea: a friendly neighbourhood hobby shop, like an old parts catalogue. Beige paper base with a full set of colours: workshop green, mustard, brick red and denim blue, each category with its own colour. Two views: #home and #shop. */
 :root{
   --bg:#f1e9d8;
@@ -710,7 +715,7 @@ a.add:hover{border-color:var(--ink);opacity:1}
 @media (max-width:820px){.stwrap{grid-template-columns:1fr}.stpic{min-height:220px;max-height:280px}}
 
 /* "Can't find your part?" over a dark trail photo */
-.source{background:#15140f url("source-bg.jpg") center 60%/cover no-repeat;position:relative;overflow:hidden}
+.source{background:#15140f url("source-bg.jpg") center 60%/cover no-repeat;background-image:image-set(url("source-bg.webp") type("image/webp"),url("source-bg.jpg") type("image/jpeg"));position:relative;overflow:hidden}
 .source:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,10,.92) 0%,rgba(14,13,10,.78) 55%,rgba(14,13,10,.6) 100%)}
 .source>*{position:relative}
 .rq{background:rgba(30,29,26,.75);backdrop-filter:blur(8px)}
@@ -1568,4 +1573,14 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
   .qcam{width:36px;height:36px;right:4px}
   .qcam svg{width:19px;height:19px}
   .filterbar .controls select{min-height:36px!important}
+}
+
+#grid .gsent{grid-column:1/-1;height:1px}
+
+/* smoother on phones: no blur layers while scrolling, cards appear without fading in */
+.stpic picture,.aboutpic picture{display:contents}
+.pic .scale{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.94)}
+@media (max-width:900px),(hover:none){
+  .nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgb(244,244,241)!important}
+  html.js .card.rv,html.js .cat.rv{opacity:1!important;transform:none!important;transition:none!important}
 }

@@ -47,7 +47,10 @@
     };
     return '<svg viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(g[cat]||g['Gears & Drivetrain'])+'</svg>';
   }
-  function picHTML(p){ return (p.images&&p.images.length)?'<img src="'+ROOT+esc(p.images[0])+'" alt="'+esc(p.name)+'" loading="lazy">':art(p.category); }
+  // cards show small copies (thumbs/…webp, made by the build); if one isn't there yet the full photo loads instead
+  function th(src){return ROOT+'thumbs/'+esc(String(src).replace(/\.[a-z0-9]+$/i,''))+'.webp';}
+  function timg(src,attrs){return '<img src="'+th(src)+'" data-full="'+ROOT+esc(src)+'" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" '+attrs+'>';}
+  function picHTML(p){ return (p.images&&p.images.length)?timg(p.images[0],'alt="'+esc(p.name)+'" loading="lazy" decoding="async"'):art(p.category); }
   function partURL(p){ return ROOT+'parts/'+p.slug+'.html'; }
   function scaleLabel(p){var s=p.scale||[];return s.length>2?'All scales':s.join(', ');}
   var GOALS={'Motors & ESCs':'More speed','Tyres & Wheels':'More grip','Shocks':'Smoother landings','Batteries & Chargers':'Longer runs',
@@ -169,11 +172,14 @@
   var TOUCH=window.matchMedia&&matchMedia('(hover:none)').matches;
   function swipeHTML(im){
     if(!TOUCH)return '';
-    return '<span class="swipe">'+im.map(function(src,i){return '<img src="'+ROOT+esc(src)+'" alt="" loading="eager" draggable="false">';}).join('')+'</span>'+
+    // photos after the second load only once the customer starts swiping
+    return '<span class="swipe">'+im.map(function(src,i){return i<2?timg(src,'alt="" loading="lazy" decoding="async" draggable="false"'):
+      '<img data-src="'+th(src)+'" data-full="'+ROOT+esc(src)+'" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" alt="" decoding="async" draggable="false">';}).join('')+'</span>'+
       '<span class="sdots">'+im.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span>';
   }
   document.addEventListener('scroll',function(e){
     var sw=e.target;if(!sw.classList||!sw.classList.contains('swipe'))return;
+    if(!sw.dataset.all){sw.dataset.all=1;[].forEach.call(sw.querySelectorAll('img[data-src]'),function(m){m.src=m.dataset.src;m.removeAttribute('data-src');});}
     var i=Math.round(sw.scrollLeft/sw.clientWidth),d=sw.parentNode.querySelectorAll('.sdots i');
     for(var k=0;k<d.length;k++)d[k].className=k===i?'on':'';
   },true);
@@ -189,13 +195,13 @@
     var btn=o?'<a class="add full" href="'+partURL(p)+'">Choose '+esc((p.variants.label||'option').toLowerCase())+'</a>':
       '<div class="addw" data-addw="'+p.id+'">'+addInner(p.id)+'</div>';
     return '<article class="card"><a class="pic'+(im.length?' photo':'')+(im.length>1?' two':'')+'" style="'+cv(p.category)+'" href="'+partURL(p)+'" aria-label="'+esc(p.name)+'">'+picHTML(p)+
-      (im.length>1?'<img class="alt" src="'+ROOT+esc(im[1])+'" alt="" loading="lazy">'+swipeHTML(im):'')+'<span class="scale">'+esc(scaleLabel(p))+'</span></a>'+
+      (im.length>1?(TOUCH?'':timg(im[1],'class="alt" alt="" loading="lazy" decoding="async"'))+swipeHTML(im):'')+'<span class="scale">'+esc(scaleLabel(p))+'</span></a>'+
       '<div class="cbody"><div class="cbrand">'+esc(p.brand)+(p.kind?'<span class="ckind">'+(p.brand?' · ':'')+esc(p.kind)+'</span>':'')+'</div><a class="cname" href="'+partURL(p)+'">'+esc(p.name)+'</a>'+
       '<div class="cfits">'+(p.fits?'Fits: '+esc(p.fits):'')+'</div>'+
       '<div class="cfoot">'+price+'</div>'+btn+'</div></article>';
   }
   function catIcon(c,attr,on){
-    return '<button type="button" class="cat'+(on?' on':'')+'" '+attr+'="'+esc(c)+'"><span class="ci">'+(c==='All'?'<b>All</b>':(CIMG[c]?'<img src="'+ROOT+esc(CIMG[c])+'" alt="" loading="lazy">':art(c)))+'</span><span class="cn">'+(c==='All'?'All parts':esc(c))+'</span>'+(GOALS[c]?'<em class="goal">'+GOALS[c]+'</em>':'')+'</button>';
+    return '<button type="button" class="cat'+(on?' on':'')+'" '+attr+'="'+esc(c)+'"><span class="ci">'+(c==='All'?'<b>All</b>':(CIMG[c]?timg(CIMG[c],'alt="" loading="lazy" decoding="async"'):art(c)))+'</span><span class="cn">'+(c==='All'?'All parts':esc(c))+'</span>'+(GOALS[c]?'<em class="goal">'+GOALS[c]+'</em>':'')+'</button>';
   }
   function renderHome(){
     if($('partCount'))$('partCount').textContent=P.length+(P.length===1?' part':' parts');
@@ -419,6 +425,24 @@
     box.querySelectorAll('[data-qcat]').forEach(function(a){a.addEventListener('mousedown',function(e){e.preventDefault();});a.addEventListener('click',function(e){e.preventDefault();state.cat=a.getAttribute('data-qcat');state.q='';q.value='';box.hidden=true;refresh();});});
     var all=box.querySelector('[data-qall]');if(all){all.addEventListener('mousedown',function(e){e.preventDefault();});all.addEventListener('click',function(e){e.preventDefault();box.hidden=true;q.blur();var g=$('countLine');if(g)g.scrollIntoView({block:'start'});window.scrollBy(0,-90);});}
   }
+  /* cards go in 24 at a time; more are added just before you scroll to them, so long lists stay smooth */
+  var gridIO=null,gridTok=0;
+  function fillGrid(list,tail,fix){
+    var g=$('grid'),tok=++gridTok,i=0;
+    if(gridIO)gridIO.disconnect();
+    function more(first){
+      if(tok!==gridTok)return;
+      var chunk=list.slice(i,i+(first?24:36));i+=chunk.length;
+      var old=g.querySelector('.gsent');if(old)old.remove();
+      var html=chunk.map(card).join('');if(first&&fix)html=fix(html);
+      if(first)g.innerHTML=html;else g.insertAdjacentHTML('beforeend',html);
+      if(i<list.length){g.insertAdjacentHTML('beforeend','<div class="gsent" aria-hidden="true"></div>');if(gridIO)gridIO.observe(g.querySelector('.gsent'));else more(false);}
+      else g.insertAdjacentHTML('beforeend',tail);
+      setTimeout(reveal,0);
+    }
+    if('IntersectionObserver' in window)gridIO=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))more(false);},{rootMargin:'1200px 0px'});
+    more(true);
+  }
   function renderGrid(){
     var f={pop:function(a,b){return(b.pop||0)-(a.pop||0);},lo:function(a,b){return priceRange(a)[0]-priceRange(b)[0];},hi:function(a,b){return priceRange(b)[1]-priceRange(a)[1];},az:function(a,b){return a.name.localeCompare(b.name);},new:function(a,b){return String(b.added||'').localeCompare(String(a.added||''));}}[state.sort];
     var l=state.vis?state.vis.map(byId).filter(function(p){return p&&match(p);}):P.filter(function(p){return match(p);}).sort(f);
@@ -444,12 +468,13 @@
     if(state.car&&l.length){
       var dv='<div class="cardiv"><b>Universal '+carScale()+' parts</b><span>These suit most '+carScale()+' models. Check the size and mounting, or send us a photo of your car on WhatsApp.</span></div>';
       var dv2='<div class="cardiv"><b>Other '+carScale()+' parts</b><span>Made for other '+carScale()+' cars. Check they fit yours before ordering, or ask us on WhatsApp.</span></div>';
-      var html=mine.concat(uni,other).map(card).join('');   // one grid: this car's parts first, then universal, then other cars of the scale
-      $('grid').innerHTML=html.replace(/^<div class="cardiv">/,'<div class="cardiv first">')+rc;
+      // one grid: this car's parts first, then universal, then other cars of the scale
+      fillGrid(mine.concat(uni,other),rc,function(h){return h.replace(/^<div class="cardiv">/,'<div class="cardiv first">');});
       return;
     }
     if(state.vis&&!l.length){$('grid').innerHTML='<div class="empty nores"><b>No close matches for your photo'+(bits.length?' with these filters':'')+'.</b> Try a clearer photo of just the part, or send it to us on WhatsApp and we\'ll find it.</div>'+rc;return;}
-    $('grid').innerHTML=l.length?l.map(card).join('')+rc:(P.length?(oc?'<div class="empty nores"><b>No '+esc(state.cat)+' match “'+esc(state.q.trim())+'”.</b> See the matches from other categories below.</div>'+rc:noResults()):'<div class="empty">New parts are being added. We can source parts on request, so tell us what you need.</div>')+rc;
+    if(l.length){fillGrid(l,rc);return;}
+    $('grid').innerHTML=(P.length?(oc?'<div class="empty nores"><b>No '+esc(state.cat)+' match “'+esc(state.q.trim())+'”.</b> See the matches from other categories below.</div>'+rc:noResults()):'<div class="empty">New parts are being added. We can source parts on request, so tell us what you need.</div>')+rc;
   }
   // banner at the top of the shop for the chosen category: the owner's photo, or photos of the category's own parts
   function renderBanner(){
