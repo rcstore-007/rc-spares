@@ -799,41 +799,6 @@
   }
  },
  {
-  "id": "RC-0372",
-  "slug": "hobbydetails-0-7-tyres-with-foam-inserts-for-scx30-4-pcs",
-  "added": "2026-12-19",
-  "pop": 5,
-  "images": [
-   "images/hobbydetails-0-7-tyres-with-foam-inserts-for-scx30-4-pcs/1-a3bc2f.jpg",
-   "images/hobbydetails-0-7-tyres-with-foam-inserts-for-scx30-4-pcs/2-682270.jpg",
-   "images/hobbydetails-0-7-tyres-with-foam-inserts-for-scx30-4-pcs/3-d49475.jpg",
-   "images/hobbydetails-0-7-tyres-with-foam-inserts-for-scx30-4-pcs/4-fbb134.jpg",
-   "images/hobbydetails-0-7-tyres-with-foam-inserts-for-scx30-4-pcs/5-3e7ad9.jpg"
-  ],
-  "name": "HobbyDetails 0.7\" Tyres with Foam Inserts for SCX30 (4 pcs)",
-  "brand": "HobbyDetails",
-  "category": "Tyres & Wheels",
-  "scale": [
-   "1:30"
-  ],
-  "price": 940,
-  "fits": "Axial SCX30",
-  "cars": [
-   "Axial SCX30"
-  ],
-  "fit": "ok",
-  "kind": "Upgrade",
-  "desc": "A set of four 0.7\" crawler tyres with foam inserts already inside, sized 14×35mm. Soft rubber and a chunky tread give your SCX30 more grip on rocks and dirt.",
-  "specs": {
-   "Size": "14 × 35 mm",
-   "Rim": "0.7\"",
-   "Pieces": "4",
-   "Inserts": "Foam, included"
-  },
-  "updated": "2026-12-19",
-  "source": "hobby-details-0-7-wheel-tire-with-foam-for-scx30-cars-upgrade-parts-4pcs-set"
- },
- {
   "id": "RC-0371",
   "slug": "hobbydetails-yellow-kc-roof-light-set-for-scx30-k10",
   "added": "2026-12-19",
