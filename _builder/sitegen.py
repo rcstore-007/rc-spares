@@ -54,7 +54,7 @@ def asset_v(name):
 CATEGORIES = ["Motors & ESCs", "Tyres & Wheels", "Shocks", "Batteries & Chargers",
               "Gears & Drivetrain", "Servos", "Lights", "Winch",
               "Radios & Receivers", "Tools & Accessories"]
-SCALES = ["1:30", "1:24", "1:18", "1:16", "1:14", "1:12", "1:10", "1:8", "1:7"]
+SCALES = ["1:30", "1:24", "1:18", "1:16", "1:14", "1:12", "1:10", "1:8", "1:7", "1:5"]
 
 
 from names import tidy_name, tidy_brand  # noqa: E402  (tidies capitals in part names for the site)
@@ -589,7 +589,7 @@ def build_index(settings, products):
     base = site_url(settings)
     title = f"{pub['name']} – RC Car Parts & Upgrades in India"
     desc = (f"RC car parts and upgrades in India: motors, ESCs, tyres, shocks, batteries, servos, lights "
-            f"and winches for 1:30 to 1:7 scale. Order on WhatsApp, usually ships within {pub['delivery']} days.")
+            f"and winches for 1:30 to 1:5 scale. Order on WhatsApp, usually ships within {pub['delivery']} days.")
     ld = {"@context": "https://schema.org", "@type": "Store", "name": pub["name"],
           "description": desc, "currenciesAccepted": "INR", "areaServed": "IN"}
     if base:

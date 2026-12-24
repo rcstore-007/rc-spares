@@ -1584,3 +1584,115 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
   .nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgb(244,244,241)!important}
   html.js .card.rv,html.js .cat.rv{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* =====================================================================
+   THEME: Black & Cobalt (from the Stitch design, Dec 2026).
+   To go back to the earlier light look, delete everything from here down.
+   ===================================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#0b0c0e; --bg2:#14161a; --paper:#14161a; --surface:#14161a; --surface-tint:#1d2026;
+  --sand:#1d2026; --sand2:#262a32; --tile:#1d2026; --tile2:#262a32; --tint:#172542;
+  --ink:#f3f4f6; --muted:#b4bbc4; --line:#262a32;
+  --acc:#2563eb; --acc2:#1d4ed8; --link:#60a5fa; --accent:#2563eb; --accent-soft:#172542;
+  --lime:#2563eb; --lime-ink:#60a5fa; --moss:#b4bbc4;
+  --forest:#070809; --forest2:#111317; --on-dark:#f3f4f6; --on-dark-muted:#b4bbc4;
+  --wa:#15803d; --green:#15803d;
+}
+html,body{background:var(--bg);color:var(--ink)}
+::selection{background:#2563eb!important;color:#fff!important}
+:focus-visible{outline-color:#60a5fa}
+
+/* text links and small accents: lighter blue so they read well on black */
+#gclear,
+#tiles .cat:hover .cn,
+.add.full.in,
+.add.full.in span,
+.altall,
+.carbar,
+.carmore,
+.ckind,
+.customhint a,
+.fchip:hover,
+.fixall,
+.fixc:hover .fa,
+.gask a,
+.gback,
+.gbody ol li::marker,
+.gcause b,
+.gchip:hover,
+.gfullbody ol li::marker,
+.gi,
+.gmore,
+.gpage .eyebrow,
+.grel a:hover,
+.gw-add,
+.holo-head b,
+.links a.guidelink.on,
+.meta .kind,
+.pask,
+.pfl,
+.pview button,
+.qs details[open] summary:after,
+.qs-all,
+.qs-ic,
+.qs-none a,
+.stages .kick,
+.step .n,.step:nth-child(n) .n,
+.stepper>span>span,
+a.add.full{color:var(--link)!important}
+.add.full.in,.add.full.in span{color:var(--ink)!important}
+
+/* panels, boxes and menus: dark surfaces */
+.strip,.nav,.drawer,.df,.dbox,.vo,.sidemenu,.hstrip,.gsearch,.guide.open,.fchip,.ctile,.catban.set,.stepper,
+.step,.step+.step,.customhint,.simc,.qsug,.qs-ic,.gw-item,.reqcard a,.toast,.mbar.show,.carbar,.filterbar,
+.controls input,.controls select,.carbar select,.hcar select,.carfor input,.rq input,.gwarn{background-color:var(--surface)!important;color:var(--ink)}
+.controls input:focus,.controls select:focus,.controls input#q:focus,.carbar select:focus,.carfor input:focus{background-color:var(--surface-tint)!important;box-shadow:0 0 0 3px rgba(37,99,235,.35)!important;border-color:#2563eb!important}
+.controls input::placeholder,.gsearch input::placeholder,.carfor input::placeholder{color:#8b929c}
+.nav{border-bottom:1px solid var(--line)}
+@media (max-width:900px),(hover:none){.nav{background:#14161a!important}}
+.qsug a:hover,.qsug a:focus,.fixc:hover,#tiles .cat:hover .ci{background-color:var(--surface-tint)!important}
+.qsug,.toast,.dbox,.sidemenu,.card:hover,.filterbar.stuck{box-shadow:0 14px 34px rgba(0,0,0,.55)!important}
+.card:hover{border-color:#3a4150!important}
+.gwarn{border-left-color:#d97757!important}
+.pol p{color:var(--muted)}
+footer,.stages,.ticker{background:#070809!important;color:var(--on-dark)}
+.stages .stg{background:#111317!important}
+.source,.reqcard{background:#111317!important}
+
+/* product photos stay on white, like the shop photos themselves */
+.card .pic,.card .pic.photo,.pic.photo,.dpic.photo,.pic.two .swipe,.gmain,.thumbs button,.it .th img,.tile .ic.photo,
+.gpart img,.gpart .noimg,.simpic,.gw-pic,.qsug img,.visq img,.ci{background-color:#fff!important}
+.card{background:var(--surface)!important;border-color:var(--line)!important}
+.pic .scale,.card .pic .scale{background:rgba(255,255,255,.94)!important;color:#0b0c0e!important}
+
+/* buttons: cobalt for adding to cart, green for WhatsApp */
+.btn.primary,.add,a.add,.cartbtn b,.chip[aria-pressed="true"],.bulk:before,.toast button,.pbtns .add,.add.full,a.add.full{
+  background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+.btn.primary:hover,.add:hover,.add.full:hover,.pbtns .add:hover{background:#1d4ed8!important}
+.add.full.in,.add.in{background:var(--surface-tint)!important;color:var(--ink)!important;border:1.5px solid #3a4150!important}
+a.add.full,.gw-add{background:transparent!important;color:var(--link)!important;border:1.5px solid rgba(96,165,250,.55)!important}
+.pbtns .wa,.wa,.btn.wa,a.wa{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
+.btn.plain{border-color:#3a4150!important;color:var(--ink)!important}
+.hero.photo .btn.primary{background:#fff!important;color:#0b0c0e!important;border-color:#fff!important}
+.stepper button{color:var(--ink)}
+
+/* the teal tints of the old theme, now cobalt */
+.carbar,.fchip,.carbar select{border-color:rgba(96,165,250,.3)!important}
+.guide.open{border-color:rgba(96,165,250,.45)!important}
+.fixall{border-bottom-color:rgba(96,165,250,.45)!important}
+.gsearch:focus-within{box-shadow:0 0 0 4px rgba(37,99,235,.3)!important}
+.ctile:hover{border-color:rgba(96,165,250,.45)!important}
+
+/* "fits your car" picture on part pages: light lines on dark */
+.holo{background:radial-gradient(120% 90% at 50% 100%,#1d2026 0%,#14161a 60%)!important}
+.holo-car g,.holo-car path,.holo-car rect,.holo-car circle,.holo-car .h-body *{stroke:#6b7280!important}
+.holo[data-hl="wheels"] .p-wheels *,.holo[data-hl="shock"] .p-shock *,.holo[data-hl="motor"] .p-motor *,.holo[data-hl="battery"] .p-battery *,
+.holo[data-hl="drive"] .p-drive *,.holo[data-hl="servo"] .p-servo *,.holo[data-hl="light"] .p-light *,.holo[data-hl="winch"] .p-winch *,
+.holo[data-hl="radio"] .p-radio *,.holo[data-hl="all"] .h-part *{stroke:#60a5fa!important;filter:drop-shadow(0 0 6px rgba(96,165,250,.6))!important}
+
+.step:after{color:rgba(255,255,255,.05)!important}
+.step:hover:after{color:rgba(255,255,255,.25)!important}
+.promise li{border-bottom-color:var(--line)!important}
+.cat[data-cat="All"] .ci{background-color:var(--surface)!important;color:var(--ink)}
+.filterbar{background-color:var(--bg)!important}
