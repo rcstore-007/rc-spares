@@ -396,7 +396,8 @@
   }
   /* ---------- search suggestions under the box, like Google ---------- */
   function hideSug(){var b=$('qSug');if(b&&!b.contains(document.activeElement))b.hidden=true;}
-  function suggest(){
+  function suggest(){hideSug();return;   // suggestions dropdown switched off: results update in the grid as you type
+
     var q=$('q');if(!q)return;
     var raw=q.value.trim().toLowerCase(),box=$('qSug');
     if(!box){box=document.createElement('div');box.id='qSug';box.className='qsug';box.setAttribute('role','listbox');q.parentNode.appendChild(box);
