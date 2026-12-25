@@ -1586,22 +1586,22 @@ body.has-catban #shopTitle{position:absolute;width:1px;height:1px;overflow:hidde
 }
 
 /* =====================================================================
-   THEME: Black & Violet (Stitch Black & Cobalt design with a violet accent; pure black page, Dec 2026).
+   THEME: Graphite & Soft Violet (Stitch Black & Cobalt design, softened: graphite page, soft violet accent, Dec 2026).
    To go back to the earlier light look, delete everything from here down.
    ===================================================================== */
 :root{
   color-scheme:dark;
   --bg:#0b0c0e; --bg2:#14161a; --paper:#14161a; --surface:#14161a; --surface-tint:#1d2026;
-  --sand:#1d2026; --sand2:#262a32; --tile:#1d2026; --tile2:#262a32; --tint:#1c1430;
+  --sand:#1d2026; --sand2:#262a32; --tile:#1d2026; --tile2:#262a32; --tint:#221d38;
   --ink:#f3f4f6; --muted:#b4bbc4; --line:#262a32;
-  --acc:#7c3aed; --acc2:#6d28d9; --link:#a78bfa; --accent:#7c3aed; --accent-soft:#1c1430;
-  --lime:#7c3aed; --lime-ink:#a78bfa; --moss:#b4bbc4;
+  --acc:#6d5bd0; --acc2:#5f4fc0; --link:#b3a8ec; --accent:#6d5bd0; --accent-soft:#221d38;
+  --lime:#6d5bd0; --lime-ink:#b3a8ec; --moss:#b4bbc4;
   --forest:#070809; --forest2:#111317; --on-dark:#f3f4f6; --on-dark-muted:#b4bbc4;
   --wa:#15803d; --green:#15803d;
 }
 html,body{background:var(--bg);color:var(--ink)}
-::selection{background:#7c3aed!important;color:#fff!important}
-:focus-visible{outline-color:#a78bfa}
+::selection{background:#6d5bd0!important;color:#fff!important}
+:focus-visible{outline-color:#b3a8ec}
 
 /* text links and small accents: lighter blue so they read well on black */
 #gclear,
@@ -1647,7 +1647,7 @@ a.add.full{color:var(--link)!important}
 .strip,.nav,.drawer,.df,.dbox,.vo,.sidemenu,.hstrip,.gsearch,.guide.open,.fchip,.ctile,.catban.set,.stepper,
 .step,.step+.step,.customhint,.simc,.qsug,.qs-ic,.gw-item,.reqcard a,.toast,.mbar.show,.carbar,.filterbar,
 .controls input,.controls select,.carbar select,.hcar select,.carfor input,.rq input,.gwarn{background-color:var(--surface)!important;color:var(--ink)}
-.controls input:focus,.controls select:focus,.controls input#q:focus,.carbar select:focus,.carfor input:focus{background-color:var(--surface-tint)!important;box-shadow:0 0 0 3px rgba(124,58,237,.35)!important;border-color:#7c3aed!important}
+.controls input:focus,.controls select:focus,.controls input#q:focus,.carbar select:focus,.carfor input:focus{background-color:var(--surface-tint)!important;box-shadow:0 0 0 3px rgba(109,91,208,.35)!important;border-color:#6d5bd0!important}
 .controls input::placeholder,.gsearch input::placeholder,.carfor input::placeholder{color:#8b929c}
 .nav{border-bottom:1px solid var(--line)}
 @media (max-width:900px),(hover:none){.nav{background:#14161a!important}}
@@ -1668,28 +1668,28 @@ footer,.stages,.ticker{background:#070809!important;color:var(--on-dark)}
 
 /* buttons: cobalt for adding to cart, green for WhatsApp */
 .btn.primary,.add,a.add,.cartbtn b,.chip[aria-pressed="true"],.bulk:before,.toast button,.pbtns .add,.add.full,a.add.full{
-  background:#7c3aed!important;color:#fff!important;border-color:#7c3aed!important}
-.btn.primary:hover,.add:hover,.add.full:hover,.pbtns .add:hover{background:#6d28d9!important}
+  background:#6d5bd0!important;color:#fff!important;border-color:#6d5bd0!important}
+.btn.primary:hover,.add:hover,.add.full:hover,.pbtns .add:hover{background:#5f4fc0!important}
 .add.full.in,.add.in{background:var(--surface-tint)!important;color:var(--ink)!important;border:1.5px solid #3a4150!important}
-a.add.full,.gw-add{background:transparent!important;color:var(--link)!important;border:1.5px solid rgba(167,139,250,.55)!important}
+a.add.full,.gw-add{background:transparent!important;color:var(--link)!important;border:1.5px solid rgba(179,168,236,.55)!important}
 .pbtns .wa,.wa,.btn.wa,a.wa{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
 .btn.plain{border-color:#3a4150!important;color:var(--ink)!important}
 .hero.photo .btn.primary{background:#fff!important;color:#0b0c0e!important;border-color:#fff!important}
 .stepper button{color:var(--ink)}
 
 /* the teal tints of the old theme, now cobalt */
-.carbar,.fchip,.carbar select{border-color:rgba(167,139,250,.3)!important}
-.guide.open{border-color:rgba(167,139,250,.45)!important}
-.fixall{border-bottom-color:rgba(167,139,250,.45)!important}
-.gsearch:focus-within{box-shadow:0 0 0 4px rgba(124,58,237,.3)!important}
-.ctile:hover{border-color:rgba(167,139,250,.45)!important}
+.carbar,.fchip,.carbar select{border-color:rgba(179,168,236,.3)!important}
+.guide.open{border-color:rgba(179,168,236,.45)!important}
+.fixall{border-bottom-color:rgba(179,168,236,.45)!important}
+.gsearch:focus-within{box-shadow:0 0 0 4px rgba(109,91,208,.3)!important}
+.ctile:hover{border-color:rgba(179,168,236,.45)!important}
 
 /* "fits your car" picture on part pages: light lines on dark */
 .holo{background:radial-gradient(120% 90% at 50% 100%,#1d2026 0%,#14161a 60%)!important}
 .holo-car g,.holo-car path,.holo-car rect,.holo-car circle,.holo-car .h-body *{stroke:#6b7280!important}
 .holo[data-hl="wheels"] .p-wheels *,.holo[data-hl="shock"] .p-shock *,.holo[data-hl="motor"] .p-motor *,.holo[data-hl="battery"] .p-battery *,
 .holo[data-hl="drive"] .p-drive *,.holo[data-hl="servo"] .p-servo *,.holo[data-hl="light"] .p-light *,.holo[data-hl="winch"] .p-winch *,
-.holo[data-hl="radio"] .p-radio *,.holo[data-hl="all"] .h-part *{stroke:#a78bfa!important;filter:drop-shadow(0 0 6px rgba(167,139,250,.6))!important}
+.holo[data-hl="radio"] .p-radio *,.holo[data-hl="all"] .h-part *{stroke:#b3a8ec!important;filter:drop-shadow(0 0 6px rgba(179,168,236,.6))!important}
 
 .step:after{color:rgba(255,255,255,.05)!important}
 .step:hover:after{color:rgba(255,255,255,.25)!important}
@@ -1700,14 +1700,14 @@ a.add.full,.gw-add{background:transparent!important;color:var(--link)!important;
 img{mix-blend-mode:normal!important}
 .it .th,.vo.has-img img{background:#fff!important}
 .catban.set img{background:#fff;border-radius:12px;padding:6px}
-/* pure black page (Dec 24): page and footer #000, cards and panels a step lighter so they still show */
-:root{--bg:#000;--forest:#000;--surface:#121417;--bg2:#121417;--paper:#121417;--forest2:#0c0d0f;--line:#24272d}
-html,body{background:#000!important}
-footer,.stages,.ticker{background:#000!important}
-.stages .stg,.source,.reqcard{background:#0c0d0f!important}
-.filterbar{background-color:#000!important}
-@media (max-width:900px),(hover:none){.nav{background:#0c0d0f!important}}
-.nav{background:#0c0d0f!important}
+/* graphite page (Dec 25, was pure black): page and footer #18191d, cards and panels a step lighter so they still show */
+:root{--bg:#18191d;--forest:#18191d;--surface:#222429;--bg2:#222429;--paper:#222429;--forest2:#1d1e22;--line:#2e3137}
+html,body{background:#18191d!important}
+footer,.stages,.ticker{background:#18191d!important}
+.stages .stg,.source,.reqcard{background:#1d1e22!important}
+.filterbar{background-color:#18191d!important}
+@media (max-width:900px),(hover:none){.nav{background:#1d1e22!important}}
+.nav{background:#1d1e22!important}
 
 /* calmer WhatsApp green to sit with the graphite buttons */
 :root{--wa:#1d4d34;--green:#1d4d34}
@@ -1734,7 +1734,10 @@ footer,.stages,.ticker{background:#000!important}
 .gw-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 /* scale label on part cards: cobalt pill so it stands out on the photo */
-.pic .scale,.card .pic .scale{background:#7c3aed!important;color:#fff!important;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pic .scale,.card .pic .scale{background:#6d5bd0!important;color:#fff!important;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 /* photos fill the whole photo area of the card */
 .card .pic img,.card .pic img.alt{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important}
 .card .pic .swipe img,.pic.two .swipe img{position:static!important;flex:0 0 100%;width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important}
+
+/* graphite: lighter hover/focus surfaces so they show on the grey page */
+:root{--surface-tint:#2a2d33;--sand:#2a2d33;--tile:#2a2d33;--sand2:#33363d;--tile2:#33363d}
