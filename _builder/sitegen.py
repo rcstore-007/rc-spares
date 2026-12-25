@@ -792,12 +792,12 @@ _PART_TYPES = [   # first match wins; order matters (e.g. a "wheel & tyre set" i
     ("combo", r"(motor.*\besc\b|\besc\b.*motor|\bcombo\b|2[ -]in[ -]1|brushless (kit|system))"),
     ("fan", r"cooling fan|\bfan\b"),
     ("esc", r"\besc\b|speed controller"),
+    ("servohorn", r"servo horn|servo saver"),
+    ("servo", r"\bservo\b"),
     ("motor", r"\bmotor\b"),
     ("charger", r"\bcharger\b"),
     ("psu", r"power supply"),
     ("battery", r"\b(lipo|battery|batteries|mah)\b"),
-    ("servohorn", r"servo horn|servo saver"),
-    ("servo", r"\bservo\b"),
     ("shockoil", r"shock (absorber )?oil"),
     ("shock", r"\bshocks?\b|shock absorbers?|dampers?"),
     ("diffoil", r"diff(erential)? oil"),
@@ -915,7 +915,7 @@ def _goes_with_html(p, products, root):
             btn = (f'<a class="gw-add" href="{root}parts/{esc(q["slug"])}.html">Choose</a>' if has_opts
                    else f'<div class="addw gw-addw" data-addw="{esc(q["id"])}"><button class="add" data-add="{esc(q["id"])}">Add</button></div>')
             rows += (f'<div class="gw-item"><a class="gw-pic" href="{root}parts/{esc(q["slug"])}.html">{pic}</a>'
-                     f'<a class="gw-name" href="{root}parts/{esc(q["slug"])}.html">{esc(q["name"])}<b>{_from_price(q)}</b></a>{btn}</div>')
+                     f'<a class="gw-name" href="{root}parts/{esc(q["slug"])}.html"><span class="gw-t">{esc(q["name"])}</span><b>{_from_price(q)}</b></a>{btn}</div>')
         out += f'<h3>{esc(title)}</h3><div class="gw-list">{rows}</div>'
     return (f'<section class="goeswith wrap" aria-label="Goes well with"><h2>Goes well with</h2>'
             f'<p class="gw-sub">Parts that complete this one and fit the same size and scale.</p>{out}</section>')

@@ -479,7 +479,7 @@
   // banner at the top of the shop for the chosen category: the owner's photo, or photos of the category's own parts
   function renderBanner(){
     var el=$('catBan');if(!el)return;
-    var c=state.cat,on=c&&c!=='All';
+    var c=state.cat,on=false;   // banners switched off: the category name shows as the shop title instead
     el.hidden=!on;document.body.classList.toggle('has-catban',!!on);
     if(!on){el.innerHTML='';el.className='catban';return;}
     var t='<h2>'+esc(c)+'</h2>';
