@@ -1930,3 +1930,7 @@ html.cplock,html.cplock body{overflow:hidden}
 .controls .cpick:hover{border-color:#3a3e46!important}
 .cpsheet.cpshort .cplist{padding-top:4px}
 @media (min-width:700px){.cpsheet.cpshort{max-width:420px}}
+.cphead h2{flex:1;min-width:0}
+.cpclr{flex:none;min-height:40px;font:inherit;font-size:14px;font-weight:600;color:#b3a8ec;background:#221d38;border:1px solid #3b3366;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.cpclr:hover{background:#2a2447;color:#d3ccf6}
+.cpclr[hidden]{display:none}

@@ -272,13 +272,14 @@
   function cpSyncAll(){[].forEach.call(document.querySelectorAll('select.cpnative'),cpSync);}
   function cpBuild(){
     cpSheet=document.createElement('div');cpSheet.className='cpwrap';cpSheet.hidden=true;
-    cpSheet.innerHTML='<div class="cpback" data-cpclose></div><div class="cpsheet" role="dialog" aria-modal="true" aria-labelledby="cpTitle"><div class="cpgrab" aria-hidden="true"></div><div class="cphead"><h2 id="cpTitle">Choose your car</h2><button type="button" class="cpx" data-cpclose aria-label="Close">'+
+    cpSheet.innerHTML='<div class="cpback" data-cpclose></div><div class="cpsheet" role="dialog" aria-modal="true" aria-labelledby="cpTitle"><div class="cpgrab" aria-hidden="true"></div><div class="cphead"><h2 id="cpTitle">Choose your car</h2><button type="button" class="cpclr" data-cpclear hidden>Remove filter</button><button type="button" class="cpx" data-cpclose aria-label="Close">'+
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
       '<label class="cpsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Search cars</span><input id="cpQ" type="search" placeholder="Type your car, e.g. SCX24" autocomplete="off" enterkeyhint="search"></label>'+
       '<div class="cplist" id="cpList" role="listbox" aria-label="Cars"></div></div>';
     document.body.appendChild(cpSheet);
     cpSheet.addEventListener('click',function(e){
       if(e.target.closest('[data-cpclose]')){cpClose();return;}
+      if(e.target.closest('[data-cpclear]')){cpPick(cpSel.options[0]?cpSel.options[0].value:'');return;}
       var r=e.target.closest('[data-cpv]');if(r)cpPick(r.getAttribute('data-cpv'));
     });
     $('cpQ').addEventListener('input',cpRender);
@@ -323,6 +324,8 @@
     var c=sel._cp,lb=document.querySelector('label[for="'+sel._cpBtn.id+'"]');
     $('cpTitle').textContent=c.title||(lb?lb.textContent.trim():'Choose');
     cpSheet.querySelector('.cpsearch').hidden=!c.search;
+    var clr=cpSheet.querySelector('.cpclr'),def=sel.options[0]?sel.options[0].value:'';
+    clr.hidden=sel.value===def;clr.textContent=c.clear||'Remove filter';
     $('cpQ').placeholder=c.ph||'Search';
     cpSheet.querySelector('.cpsheet').classList.toggle('cpshort',!c.search);
     cpRender();
@@ -503,10 +506,10 @@
     var b=['All'];P.forEach(function(p){if(p.brand&&b.indexOf(p.brand)<0)b.push(p.brand);});
     b=[b[0]].concat(b.slice(1).sort());
     if($('carSel'))carOptions($('carSel'),'Select your car');
-    if($('carSel'))cpEnhance($('carSel'),{car:1,search:1,title:'Choose your car',ph:'Type your car, e.g. SCX24'});
+    if($('carSel'))cpEnhance($('carSel'),{car:1,search:1,clear:'Remove car',title:'Choose your car',ph:'Type your car, e.g. SCX24'});
     cpEnhance($('catSel'),{title:'Category',short:function(v,t){return v==='All'?'Category':t;}});
     cpEnhance($('scaleSel'),{title:'Scale',short:function(v,t){return v==='All'?'Scale':t.replace(/ scale$/,'');}});
-    if($('sortSel'))cpEnhance($('sortSel'),{title:'Sort by',short:function(v,t){return {pop:'Sort',lo:'Price ↑',hi:'Price ↓',az:'A–Z'}[v]||t;}});
+    if($('sortSel'))cpEnhance($('sortSel'),{title:'Sort by',clear:'Reset',short:function(v,t){return {pop:'Sort',lo:'Price ↑',hi:'Price ↓',az:'A–Z'}[v]||t;}});
     if($('brandSel'))cpEnhance($('brandSel'),{title:'Brand',search:1,ph:'Search brands'});
     if($('sizeSel'))cpEnhance($('sizeSel'),{title:'Size'});
     cpSyncAll();
@@ -924,7 +927,7 @@
     if($('carTiles'))$('carTiles').addEventListener('click',function(e){var b=e.target.closest('[data-car]');if(!b)return;var n=b.getAttribute('data-car');setCar(state.car===n?'':n);showTiles(false);refresh();});
     if($('carClear'))$('carClear').addEventListener('click',function(){setCar('');refresh();});
     if($('carSel'))$('carSel').addEventListener('change',function(e){if(e.target.value==='__custom'){pickCustom();refresh();var sc=$('scaleSelBtn')||$('scaleSel');if(sc)sc.focus();}else{state.custom=false;setCar(e.target.value);refresh();}});
-    if($('hCarSel')){carOptions($('hCarSel'),'Choose your car');cpEnhance($('hCarSel'),{car:1,search:1,title:'Choose your car',ph:'Type your car, e.g. SCX24'});$('hCarSel').addEventListener('change',function(e){if(!e.target.value)return;if(e.target.value==='__custom'){pickCustom();}else{state.custom=false;setCar(e.target.value);}state.cat='All';goShop();e.target.value='';});}
+    if($('hCarSel')){carOptions($('hCarSel'),'Choose your car');cpEnhance($('hCarSel'),{car:1,search:1,clear:'Remove car',title:'Choose your car',ph:'Type your car, e.g. SCX24'});$('hCarSel').addEventListener('change',function(e){if(!e.target.value)return;if(e.target.value==='__custom'){pickCustom();}else{state.custom=false;setCar(e.target.value);}state.cat='All';goShop();e.target.value='';});}
     $('sortSel').addEventListener('change',function(e){state.sort=e.target.value;renderGrid();});
     $('clearF').addEventListener('click',function(){state={cat:'All',scale:'All',brand:'All',q:'',sort:state.sort,car:'',size:''};$('q').value='';refresh();});
     ['rqPart','rqCar'].forEach(function(id){$(id).addEventListener('input',renderReq);});
