@@ -1791,3 +1791,94 @@ footer,.stages,.ticker{background:#18191d!important}
 .drawer .note,#waHint{font-size:14px!important}
 .drawer .it .s,.drawer .rm,.drawer .carfor span,.drawer .note,#waHint{font-size:15px!important}
 .drawer .it button:not(.rm){width:36px!important;height:36px!important;font-size:18px!important}
+
+/* =====================================================================
+   THEME: C + Ours (Dec 26). Slightly darker charcoal, bold condensed
+   uppercase headings (Barlow Condensed), full-photo hero with a finder bar
+   on its bottom edge, square category tiles, boxed cards with small corners.
+   To go back to plain graphite & violet, delete everything from here down.
+   ===================================================================== */
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/barlow-cond-700.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/barlow-cond-800.woff2") format("woff2")}
+:root{--cond:"Barlow Condensed","Arial Narrow",Inter,system-ui,sans-serif;
+  --bg:#141518;--forest:#141518;--surface:#1d1f23;--bg2:#1d1f23;--paper:#1d1f23;--forest2:#18191c;--line:#2a2c31;
+  --surface-tint:#25282d;--sand:#25282d;--tile:#25282d;--sand2:#2e3137;--tile2:#2e3137;--r:8px}
+html,body{background:#141518!important}
+footer,.stages,.ticker,.filterbar{background:#141518!important}
+.nav,.stages .stg,.source,.reqcard{background:#18191c!important}
+@media (max-width:900px),(hover:none){.nav{background:#18191c!important}}
+.card,.step,.fixc,.gw-item,.simc{background:#1d1f23!important;border:1px solid #2a2c31!important;border-radius:8px!important}
+.psticky{background:rgba(29,31,35,.97)}
+
+/* headings: tall condensed capitals */
+h1,h2,.head h2,.faq-side h2,.about-in h2,.source h2,.shop-top h1,.polwrap h1,.pinfo h1,.gwrap h1{
+  font-family:var(--cond)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.005em!important;line-height:.98!important}
+.head h2,.faq-side h2,.about-in h2{font-size:clamp(34px,4vw,48px)!important}
+.source h2{font-size:clamp(30px,3.4vw,42px)!important}
+.shop-top h1{font-size:clamp(44px,5.4vw,72px)!important}
+.pinfo h1{font-size:clamp(30px,3.2vw,44px)!important}
+.stages .stg h3,.step h3{font-family:var(--cond)!important;font-weight:700!important;text-transform:uppercase;font-size:26px!important;line-height:1.05!important;letter-spacing:.005em}
+.price,.pinfo .price,.card .price{font-family:var(--cond)!important;font-weight:700!important;letter-spacing:.01em}
+.stages .stg .sn{font-size:12px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--link)!important}
+
+/* home hero: full photo, darker wash, big capitals */
+.hero.photo:after{background:linear-gradient(90deg,rgba(14,15,18,.82) 0%,rgba(14,15,18,.55) 48%,rgba(14,15,18,.2) 78%),linear-gradient(0deg,rgba(14,15,18,.9) 0%,rgba(14,15,18,0) 40%)!important}
+.hero.photo .wrap{padding-bottom:120px}
+.hero.photo .htxt{max-width:820px}
+.hero.photo .eyebrow{color:#c9c1f5!important;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.hero.photo .eyebrow:before{display:none!important}
+.hero.photo h1{font-size:clamp(52px,7.4vw,104px)!important;line-height:.9!important;color:#fff!important}
+.hero.photo .btn{border-radius:6px!important}
+.hero.photo .btn.primary{background:#6d5bd0!important;color:#fff!important;border-color:#6d5bd0!important}
+.hero.photo .btn.primary:hover{background:#5f4fc0!important}
+.hero.photo .btn.plain{background:transparent!important;border:1.5px solid rgba(255,255,255,.85)!important;color:#fff!important}
+
+/* the finder bar sits on the bottom edge of the photo */
+.hstrip{background:transparent!important;border:0!important;position:relative;z-index:2;margin-top:-64px}
+.hstrip .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px;align-items:end;background:#1d1f23;border:1px solid #2a2c31;border-radius:8px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.hstrip span,.hcar label{font-size:12px!important;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)!important}
+.hstrip b{font-size:15px}
+.hcar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:0!important;max-width:none!important}
+.hcar select{min-width:0!important;background:#141518!important;color:var(--ink)!important;border:1px solid #3a3e46!important;border-radius:6px!important;font-size:16px!important;padding:12px!important}
+@media (max-width:820px){.hstrip{margin-top:-40px}.hstrip .wrap{grid-template-columns:1fr 1fr;gap:14px;margin:0 16px;padding:16px}.hcar{grid-column:1/-1}}
+@media (max-width:700px){.hstrip{margin-top:0}.hstrip .wrap{margin:0 12px}.hstrip div:not(.hcar){flex-direction:column!important;justify-content:flex-start!important;gap:2px!important}}
+
+/* home categories: square photo tiles with an arrow */
+#tiles.catrow{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;overflow:visible!important}
+#tiles .cat{width:auto!important;min-width:0;display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px;background:#1d1f23;border:1px solid #2a2c31;border-radius:8px;padding:12px;text-align:left}
+#tiles .cat:hover{border-color:rgba(179,168,236,.5)}
+#tiles .cat .ci{width:100%!important;height:auto!important;aspect-ratio:1/1;border-radius:6px!important;background:#fff!important}
+#tiles .cat .ci img{width:100%;height:100%;object-fit:cover}
+#tiles .cat .cn{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--cond);font-weight:700;font-size:21px!important;text-transform:uppercase;line-height:1.05;color:var(--ink)!important}
+#tiles .cat .cn:after{content:"→";font-family:Inter,sans-serif;font-size:18px;color:var(--link)}
+#tiles .cat .goal{display:none}
+@media (max-width:900px){#tiles.catrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){#tiles.catrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tiles .cat .cn{font-size:18px!important}}
+
+/* shop category row: small square tiles */
+@media (min-width:901px){.shopcats .cat .ci{border-radius:6px!important}}
+.shopcats .cat .ci{border-radius:6px!important}
+.shopcats .cat .cn{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+
+/* problems, stages, ordering steps, request box, FAQ */
+.fixgrid{gap:12px!important}
+.fixc{padding:18px!important}
+.fixc:hover{border-color:rgba(179,168,236,.5)!important}
+.stages .stg{border:1px solid #2a2c31!important;border-radius:8px!important}
+.stpic,.stpic img,.aboutpic,.aboutpic img{border-radius:8px!important}
+.step{padding:22px!important}
+.step .n,.step:nth-child(n) .n{display:block!important;width:auto!important;height:auto!important;background:none!important;border-radius:0!important;font-family:var(--cond)!important;font-weight:800!important;font-size:44px!important;line-height:1!important;color:var(--link)!important;margin:0 0 10px!important}
+.source{border:1px solid #2a2c31!important;border-radius:8px!important}
+.rq input{border-radius:6px!important;background:#141518!important}
+.qs details{border-color:#2a2c31!important}
+
+/* buttons and cards: smaller corners */
+.btn,.add,a.add,.add.full,a.add.full,.pbtns .add,.pbtns .wa,.wa,a.wa,.gw-add,.chip{border-radius:6px!important}
+.card .pic{border-radius:0!important}
+.pic .scale,.card .pic .scale,.simpic .scale,.gw-pic .scale,.gmain .scale{border-radius:4px!important}
+.gmain,.thumbs button{border-radius:8px!important}
+/* C + Ours: part page price large; phone hero headline a size that fits */
+#pPrice,.pp .price{font-size:clamp(36px,3.4vw,46px)!important;line-height:1!important}
+#pPrice small,.pp .price small{font-family:Inter,sans-serif;font-size:15px;font-weight:500;text-transform:none}
+.card .price{font-size:24px!important}
+@media (max-width:700px){.hero.photo h1{font-size:42px!important}.head h2,.faq-side h2,.about-in h2{font-size:34px!important}}
