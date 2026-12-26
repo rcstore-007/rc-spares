@@ -403,12 +403,42 @@ THUMBS = set()   # photos that have a small copy in thumbs/ (filled by make_thum
 
 
 def thumb_path(img):
-    return "thumbs/" + re.sub(r"\.[A-Za-z0-9]+$", "", img) + ".webp"
+    return "thumbs/" + re.sub(r"\.[A-Za-z0-9]+$", "", img) + ".c.webp"   # .c = centred copy
 
 
 def tsrc(root, img):
     """Small copy of a photo for cards and thumbnails, or the photo itself if there's no small copy."""
     return f"{root}{esc(thumb_path(img) if img in THUMBS else img)}"
+
+
+def _centre_on_white(im):
+    """Part photo on a white background: trim the empty white edges, then put the part in the middle
+    of a white square with an even margin. Photos without a white background are only padded to a square."""
+    from PIL import Image, ImageChops
+    w, h = im.size
+    px = im.load()
+    corners = [px[0, 0], px[w - 1, 0], px[0, h - 1], px[w - 1, h - 1]]
+    if all(min(c) >= 232 for c in corners):
+        grey = im.convert("L").point(lambda v: 255 if v < 232 else 0)
+        box = grey.getbbox()
+        if box and (box[2] - box[0]) > w * 0.08 and (box[3] - box[1]) > h * 0.08:
+            im = im.crop(box)
+            side = int(max(im.size) * 1.12)          # about 6% white margin on each side
+        else:
+            side = max(w, h)
+    else:
+        side = max(w, h)
+        # not a white background: fill the square with the photo's own edge colour so there are no white bars
+        if w != h:
+            strip = [im.crop((0, 0, w, 2)), im.crop((0, h - 2, w, h))] if w > h else [im.crop((0, 0, 2, h)), im.crop((w - 2, 0, w, h))]
+            cols = [x.resize((1, 1), Image.BOX).getpixel((0, 0)) for x in strip]
+            fill = tuple(sum(c[i] for c in cols) // len(cols) for i in range(3))
+            sq = Image.new("RGB", (side, side), fill)
+            sq.paste(im, ((side - w) // 2, (side - h) // 2))
+            return sq
+    sq = Image.new("RGB", (side, side), (255, 255, 255))
+    sq.paste(im, ((side - im.size[0]) // 2, (side - im.size[1]) // 2))
+    return sq
 
 
 def make_thumbs(site, products, size=480, extra=()):
@@ -443,6 +473,7 @@ def make_thumbs(site, products, size=480, extra=()):
                 bg.alpha_composite(im)
                 im = bg
             im = im.convert("RGB")
+            im = _centre_on_white(im)
             im.thumbnail((size, size), Image.LANCZOS)
             dst.parent.mkdir(parents=True, exist_ok=True)
             im.save(dst, "WEBP", quality=80, method=4)

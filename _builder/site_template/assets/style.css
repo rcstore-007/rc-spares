@@ -1741,3 +1741,17 @@ footer,.stages,.ticker{background:#18191d!important}
 
 /* graphite: lighter hover/focus surfaces so they show on the grey page */
 :root{--surface-tint:#2a2d33;--sand:#2a2d33;--tile:#2a2d33;--sand2:#33363d;--tile2:#33363d}
+/* "Need a part that isn't here?" takes its own full-width row, so it never stretches the part card beside it */
+#grid .reqcard{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 18px;padding:18px 20px}
+#grid .reqcard h3{margin:0;font-size:18px}
+#grid .reqcard p{grid-column:1;margin:0}
+#grid .reqcard a{grid-column:2;grid-row:1/span 2;align-self:center;margin:0;white-space:nowrap}
+@media (max-width:520px){#grid .reqcard{grid-template-columns:1fr}#grid .reqcard a{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+/* card photo frame is square, like almost all part photos (338 of 362), so the whole photo shows, centred */
+.card .pic{aspect-ratio:1/1!important}
+.card .pic img,.card .pic .swipe img{object-position:center center!important}
+
+/* every part photo on cards and small previews: whole photo visible, centred, on white */
+.card .pic,.simpic,.gw-pic,.it .th,.qsug .qs-ic{background:#fff!important}
+.card .pic img,.card .pic img.alt,.card .pic .swipe img,.pic.two .swipe img,.simpic img,.gw-pic img,.it .th img,.vo.has-img img{
+  object-fit:contain!important;object-position:center center!important;padding:0!important}

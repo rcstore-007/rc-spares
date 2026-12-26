@@ -48,7 +48,7 @@
     return '<svg viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(g[cat]||g['Gears & Drivetrain'])+'</svg>';
   }
   // cards show small copies (thumbs/…webp, made by the build); if one isn't there yet the full photo loads instead
-  function th(src){return ROOT+'thumbs/'+esc(String(src).replace(/\.[a-z0-9]+$/i,''))+'.webp';}
+  function th(src){return ROOT+'thumbs/'+esc(String(src).replace(/\.[a-z0-9]+$/i,''))+'.c.webp';}
   function timg(src,attrs){return '<img src="'+th(src)+'" data-full="'+ROOT+esc(src)+'" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" '+attrs+'>';}
   function picHTML(p){ return (p.images&&p.images.length)?timg(p.images[0],'alt="'+esc(p.name)+'" loading="lazy" decoding="async"'):art(p.category); }
   function partURL(p){ return ROOT+'parts/'+p.slug+'.html'; }
@@ -444,9 +444,20 @@
     if('IntersectionObserver' in window)gridIO=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))more(false);},{rootMargin:'1200px 0px'});
     more(true);
   }
+  function starsFirst(l){
+    var st=l.filter(function(p){return p.star;});if(!st.length)return l;
+    var pr=function(p){return priceRange(p)[0]||0;};
+    st.sort(function(a,b){return pr(a)-pr(b)||((b.pop||0)-(a.pop||0));});
+    var m=Math.floor((st.length-1)/2),mid=st[m];
+    var lower=st.slice(0,m).reverse(),higher=st.slice(m+1);   // nearest to the median price first, on each side
+    var ordered=[mid].concat(lower,higher);
+    return ordered.concat(l.filter(function(p){return !p.star;}));
+  }
   function renderGrid(){
     var f={pop:function(a,b){return(b.pop||0)-(a.pop||0);},lo:function(a,b){return priceRange(a)[0]-priceRange(b)[0];},hi:function(a,b){return priceRange(b)[1]-priceRange(a)[1];},az:function(a,b){return a.name.localeCompare(b.name);},new:function(a,b){return String(b.added||'').localeCompare(String(a.added||''));}}[state.sort];
     var l=state.vis?state.vis.map(byId).filter(function(p){return p&&match(p);}):P.filter(function(p){return match(p);}).sort(f);
+    // favourites (★ in the admin) come first in their category: the median-priced one, then the cheaper ones, then the dearer ones
+    if(!state.vis&&state.cat!=='All'&&state.sort==='pop'&&!state.q.trim())l=starsFirst(l);
     // searching: parts whose own name has the words come first, category-only matches last
     var qw=state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if(qw.length){
