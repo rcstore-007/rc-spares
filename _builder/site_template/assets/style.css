@@ -1763,3 +1763,31 @@ footer,.stages,.ticker{background:#18191d!important}
   .shopcats .cat .ci{width:clamp(56px,6.2vw,84px);height:clamp(56px,6.2vw,84px)}
   .shopcats .cat span,.shopcats .cat b,.shopcats .cat .cn{font-size:clamp(12px,1vw,14px)}
 }
+
+/* scale label on Similar parts, Goes well with and the main part photo */
+.simpic,.gw-pic,.gmain{position:relative}
+.simpic .scale,.gw-pic .scale,.gmain .scale{position:absolute;top:8px;right:8px;z-index:2;background:#6d5bd0;color:#fff;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none}
+.gmain .scale{top:12px;right:12px;font-size:13px;padding:6px 10px}
+/* part pages: name bar that stays under the top bar once the title scrolls away */
+.psticky{position:fixed;left:0;right:0;top:64px;z-index:40;background:rgba(34,36,41,.97);border-bottom:1px solid var(--line);transform:translateY(-120%);opacity:0;transition:transform .2s ease,opacity .2s ease;pointer-events:none}
+.psticky.on{transform:none;opacity:1;pointer-events:auto}
+.psticky .wrap{display:flex;align-items:center;gap:16px;height:48px}
+.psticky .psn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px;color:var(--ink)}
+.psticky .psp{font-size:15px;white-space:nowrap;color:var(--ink)}
+@media (max-width:760px){.psticky{top:58px}.psticky .wrap{height:44px}.psticky .psn{font-size:14px}}
+
+/* cart: easier-to-read small text */
+.drawer .it .t{font-size:16px!important;line-height:1.3}
+.drawer .it .s{font-size:14px!important;color:var(--muted)}
+.drawer .it .lt{font-size:17px!important}
+.drawer .rm{font-size:14px!important;padding:6px 0;color:var(--muted)!important}
+.drawer .rm:hover{color:var(--ink)!important}
+.drawer .stepper button,.drawer .it .q button{min-width:36px;min-height:36px;font-size:17px}
+.drawer .carfor{font-size:16px!important}
+.drawer .carfor span{font-size:14px!important}
+.drawer .carfor input{font-size:16px!important;min-height:48px}
+.drawer .cartdeliv{font-size:16px!important}
+.drawer .tot span{font-size:17px!important}
+.drawer .note,#waHint{font-size:14px!important}
+.drawer .it .s,.drawer .rm,.drawer .carfor span,.drawer .note,#waHint{font-size:15px!important}
+.drawer .it button:not(.rm){width:36px!important;height:36px!important;font-size:18px!important}

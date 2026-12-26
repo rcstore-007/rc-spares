@@ -673,6 +673,22 @@ HOLO_MAP = {"Tyres & Wheels": ("wheels", "Wheels and tyres"), "Shocks": ("shock"
 
 
 FIT_RULES = [  # (words in the product name, zone, label) — first match wins, so specific words come first
+    (("ubec", "bec"), "electronics", "Power supply for the servo (BEC)"),
+    (("program box", "programming card", "program card", "programming box"), "esc", "Plugs into the speed controller"),
+    (("voltage regulator", "regulator"), "electronics", "Power regulator for the lights"),
+    (("sound and light",), "electronics", "Sound and light controller"),
+    (("light control", "light controller", "control module"), "electronics", "Light controller"),
+    (("whip",), "antenna", "Whip light, on the antenna mount"),
+    (("gyroscope", "gyro"), "receiver", "Gyro, next to the receiver"),
+    (("dust cover",), "chassis", "Chassis dust cover"),
+    (("steering link", "tie rod", "drag link"), "steering", "Steering links"),
+    (("tyre glue", "tire glue", "gluer"), "tyres", "Glues the tyres to the wheels"),
+    (("socket", "wheel nut"), "hubs", "Wheel nuts"),
+    (("shock absorber pliers", "shock pliers", "ball head"), "shocks", "Shock and ball-end tool"),
+    (("adjustment rod", "rod nut"), "links", "Suspension and steering links"),
+    (("charger", "power supply"), "battery", "Charges the battery"),
+    (("rock light", "rocklight", "underglow"), "rocklights", "Rock lights"),
+    (("headlight bar",), "headlights", "Headlights"),
     (("servo horn", "servo arm", "servo saver", "horn"), "servohorn", "Servo horn"),
     (("spare tire", "spare tyre", "spare wheel", "tire mount", "tyre mount", "tire carrier", "tyre carrier"), "spare", "Spare tyre mount"),
     (("bearing",), "bearings", "Bearings"),
@@ -683,7 +699,8 @@ FIT_RULES = [  # (words in the product name, zone, label) — first match wins, 
     (("tyre", "tire"), "tyres", "Tyres"),
     (("wheel hub", "beadlock hub"), "rims", "Rims"),
     (("wheel hex", "hex", "hub", "wheel nut"), "hubs", "Wheel hex and nut"),
-    (("wheel",), "wheels", "Wheels and tyres"),
+    (("basher wheel", "monster truck wheel"), "wheels", "Wheels and tyres"),
+    (("wheel",), "rims", "Wheels (rims)"),
     (("diff", "locker", "differential", "spool", "pumpkin"), "diff", "Differential"),
     (("knuckle", "c-hub", "c hub", "steering cup", "portal", "caster block"), "knuckles", "Steering knuckles"),
     (("axle",), "axles", "Axles"),
@@ -702,10 +719,10 @@ FIT_RULES = [  # (words in the product name, zone, label) — first match wins, 
     (("fan", "heatsink", "heat sink", "cooling", "radiator"), "fan", "Motor cooling fan"),
     (("esc", "speed controller"), "esc", "Speed controller"),
     (("motor",), "motor", "Motor"),
-    (("battery", "lipo", "li-po", "charger", "balance lead"), "battery", "Battery"),
-    (("transmitter", "radio", "remote"), "radio", "Transmitter and receiver"),
+    (("battery", "lipo", "li-po", "balance lead"), "battery", "Battery"),
+    (("transmitter", "radio"), "radio", "Transmitter and receiver"),
     (("antenna", "aerial"), "antenna", "Antenna"),
-    (("receiver", "gyro"), "receiver", "Receiver"),
+    (("receiver",), "receiver", "Receiver"),
     (("sound", "speaker"), "sound", "Sound unit"),
     (("skid",), "skid", "Skid plate"),
     (("body post", "body mount", "magnetic mount", "post"), "posts", "Body posts"),
@@ -745,14 +762,24 @@ def _fit_for(p):
     if p.get("fit") in HOLO_ZONES:
         return p["fit"], p.get("fit_label") or p["fit"].title()
     name = " " + re.sub(r"[^a-z0-9]+", " ", (p.get("name") or "").lower()) + " "
+    name = name.replace(" rc remote control ", " rc ").replace(" remote control ", " ")   # "remote control car" is not a radio
     cat = p.get("category")
     has = lambda w: (" " + w + " ") in name or (" " + w + "s ") in name or (len(w) > 4 and w in name)
-    if has("motor") and (has("esc") or has("combo")):
+    if (has("motor") and (has("esc") or has("combo")) and (has("combo") or has("kit") or re.search(r"\d\s*kv\b", name) or " 2 in 1 " in name
+            or re.search(r"\b(motor (and|&)? ?esc|esc (and|&)? ?motor)\b", name))) or has("brushless kit") or has("control system"):
         return "motoresc", "Motor and speed controller"
-    allowed = {"Servos": ("servo", "steering", "servohorn"), "Batteries & Chargers": ("battery",), "Lights": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights", "sound", "electronics"), "Winch": ("winch",),
-               "Radios & Receivers": ("radio", "receiver", "antenna"), "Motors & ESCs": ("motor", "esc", "motoresc", "electronics", "fan", "pinion", "sound"),
+    # a set with both wheels (or rims/beadlocks) and tyres lights up both, whatever words sit between them
+    if re.search(r"\b(wheels?|rims?|beadlocks?)\b", name) and re.search(r"\b(tyres?|tires?)\b", name) \
+            and not re.search(r"\b(inserts?|foam|hex|nuts?|weights?|mount|carrier|cover|bag|glue|gluer)\b", name):
+        return "wheels", "Wheels and tyres"
+    allowed = {"Servos": ("servo", "steering", "servohorn", "electronics"), "Batteries & Chargers": ("battery",), "Lights": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights", "sound", "electronics", "antenna"), "Winch": ("winch",),
+               "Radios & Receivers": ("radio", "receiver", "antenna"),
+               "Gears & Drivetrain": None, "Motors & ESCs": ("motor", "esc", "motoresc", "electronics", "fan", "pinion", "sound"),
                "Shocks": ("shocks", "towers"),
-               "Tools & Accessories": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights", "body", "interior", "rack", "spare", "posts", "winch", "bumper", "electronics", "sound", "chassis", "receiver", "antenna", "weights", "bearings", "fan")}.get(cat)
+               "Tools & Accessories": ("lights", "lightbar", "headlights", "taillights", "spotlights", "rocklights", "body", "interior", "rack", "spare", "posts", "winch", "bumper", "electronics", "sound", "chassis", "receiver", "antenna", "weights", "bearings", "fan", "tyres", "hubs", "shocks", "links"),
+               "Batteries & Chargers": ("battery",)}.get(cat)
+    if cat == "Lights" and " headlight bar " not in name and sum(1 for w in ("light bar", "angel eye", "bumper", "headlight", "roof light") if w in name) >= 2:
+        return "lights", "Light bars, headlights and bumper lights"
     for words, zone, label in FIT_RULES:
         if any(has(w) for w in words):
             if allowed and zone not in allowed:
@@ -945,11 +972,18 @@ def _goes_with_html(p, products, root):
             has_opts = bool((q.get("variants") or {}).get("options"))
             btn = (f'<a class="gw-add" href="{root}parts/{esc(q["slug"])}.html">Choose</a>' if has_opts
                    else f'<div class="addw gw-addw" data-addw="{esc(q["id"])}"><button class="add" data-add="{esc(q["id"])}">Add</button></div>')
-            rows += (f'<div class="gw-item"><a class="gw-pic" href="{root}parts/{esc(q["slug"])}.html">{pic}</a>'
+            rows += (f'<div class="gw-item"><a class="gw-pic" href="{root}parts/{esc(q["slug"])}.html">{pic}{scale_tag(q)}</a>'
                      f'<a class="gw-name" href="{root}parts/{esc(q["slug"])}.html"><span class="gw-t">{esc(q["name"])}</span><b>{_from_price(q)}</b></a>{btn}</div>')
         out += f'<h3>{esc(title)}</h3><div class="gw-list">{rows}</div>'
     return (f'<section class="goeswith wrap" aria-label="Goes well with"><h2>Goes well with</h2>'
             f'<p class="gw-sub">Parts that complete this one and fit the same size and scale.</p>{out}</section>')
+
+
+def scale_tag(q):
+    """The scale label on a part card, same rule as the shop cards: more than 2 scales shows "All scales"."""
+    sc = site_scales(q.get("scale"))
+    t = "All scales" if len(sc) > 2 else ", ".join(sc)
+    return f'<span class="scale">{esc(t)}</span>' if t else ""
 
 
 def _similar_html(p, products, root):
@@ -958,8 +992,8 @@ def _similar_html(p, products, root):
         return ""
     cards = "".join(
         f'<a class="simc" href="{root}parts/{esc(q["slug"])}.html">'
-        + (f'<span class="simpic"><img src="{tsrc(root, q["images"][0])}" alt="" loading="lazy" decoding="async"></span>' if q.get("images")
-           else f'<span class="simpic art" style="{category_vars(q.get("category"))}">{category_art(q.get("category"))}</span>')
+        + (f'<span class="simpic"><img src="{tsrc(root, q["images"][0])}" alt="" loading="lazy" decoding="async">{scale_tag(q)}</span>' if q.get("images")
+           else f'<span class="simpic art" style="{category_vars(q.get("category"))}">{category_art(q.get("category"))}{scale_tag(q)}</span>')
         + f'<span class="simb">{esc(q.get("brand", ""))}</span><span class="simn">{esc(q["name"])}</span>'
         + f'<span class="simp">{_from_price(q)}</span></a>' for q in rel)
     return (f'<section class="similar wrap" aria-label="Similar parts"><h2>Similar parts</h2>'
@@ -1022,7 +1056,7 @@ def build_part(settings, p, products=None):
 
     # Gallery
     if imgs:
-        main = f'<div class="gmain"><img id="gMain" src="{root}{esc(start_img)}" alt="{esc(p["name"])}"></div>'
+        main = f'<div class="gmain"><img id="gMain" src="{root}{esc(start_img)}" alt="{esc(p["name"])}">{scale_tag(p)}</div>'
         thumbs = ""
         if len(imgs) > 1:
             thumbs = '<div class="thumbs">' + "".join(
@@ -1075,7 +1109,8 @@ def build_part(settings, p, products=None):
             "Universal part. Check the size and mounting before ordering.")
         fit_html = f'<div class="pfit"><div class="pfl">Fits</div><p class="fwhat">{what}</p>{ask}</div>'
     wa_icon = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>')
-    main_html = f'''<main class="wrap">
+    main_html = f'''<div class="psticky" id="pSticky" aria-hidden="true"><div class="wrap"><span class="psn">{esc(p["name"])}</span><b class="psp" id="psPrice">{price}</b></div></div>
+<main class="wrap">
   <div class="crumbs"><a href="../index.html#home">Home</a> › <a href="../index.html#shop">Shop</a> › {esc(p.get("category", ""))}</div>
   <div class="ptop"><span class="cbrand">{esc(p.get("brand", ""))}</span><h1>{esc(p["name"])}</h1></div>
   <div class="part">

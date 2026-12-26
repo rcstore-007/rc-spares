@@ -140,7 +140,7 @@
   }
   function renderCart(){
     var L=lines(),t=0,c=0;L.forEach(function(l){t+=l.c.price*l.c.q;c+=l.c.q;});
-    $('count').textContent=c;$('nItems').textContent=c;$('total').textContent=money(t);
+    $('count').textContent=c;$('nItems').textContent=c;if($('nItemsW'))$('nItemsW').textContent=c===1?'item':'items';$('total').textContent=money(t);
     $('mbar').classList.toggle('show',c>0);
     $('mbarL').textContent=c+(c===1?' item · ':' items · ')+money(t);
     $('items').innerHTML=L.length?L.map(function(l){
@@ -319,6 +319,17 @@
       $('grid').innerHTML='<div class="empty nores"><b>Photo search could not start'+(e&&e.message==='image'?': that file isn\'t a photo we can read':'')+'.</b> Check your internet and try again, or send the photo to us on WhatsApp and we\'ll find the part.</div>';
     }).then(function(){VIS.busy=false;if(cam)cam.classList.remove('busy');URL.revokeObjectURL(url);});
   }
+  /* part pages: the part's name stays at the top of the screen once its title has scrolled away */
+  (function(){
+    var bar=document.getElementById('pSticky'),top=document.querySelector('.ptop');
+    if(!bar||!top||!('IntersectionObserver' in window))return;
+    var nav=document.querySelector('.nav');var place=function(){if(nav)bar.style.top=nav.getBoundingClientRect().height+'px';};place();window.addEventListener('resize',place);
+    new IntersectionObserver(function(es){
+      var gone=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;
+      if(gone){var pp=document.getElementById('pPrice'),ps=document.getElementById('psPrice');if(pp&&ps)ps.innerHTML=pp.innerHTML;}
+      bar.classList.toggle('on',gone);
+    },{rootMargin:'-64px 0px 0px 0px'}).observe(top);
+  })();
   /* searching inside a category: matches from the other categories, grouped, below the category's own results */
   function otherCats(){
     if(state.cat==='All'||!state.q.trim())return '';
