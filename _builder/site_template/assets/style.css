@@ -1755,3 +1755,11 @@ footer,.stages,.ticker{background:#18191d!important}
 .card .pic,.simpic,.gw-pic,.it .th,.qsug .qs-ic{background:#fff!important}
 .card .pic img,.card .pic img.alt,.card .pic .swipe img,.pic.two .swipe img,.simpic img,.gw-pic img,.it .th img,.vo.has-img img{
   object-fit:contain!important;object-position:center center!important;padding:0!important}
+/* computers: wider page on big screens, and all 11 category circles fit in one row (no cut-off at the right) */
+@media (min-width:1400px){.wrap{max-width:1320px}}
+@media (min-width:901px){
+  .shopcats.catrow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;overflow:visible;scroll-snap-type:none}
+  .shopcats .cat{width:auto;min-width:0}
+  .shopcats .cat .ci{width:clamp(56px,6.2vw,84px);height:clamp(56px,6.2vw,84px)}
+  .shopcats .cat span,.shopcats .cat b,.shopcats .cat .cn{font-size:clamp(12px,1vw,14px)}
+}

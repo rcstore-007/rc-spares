@@ -444,6 +444,20 @@
     if('IntersectionObserver' in window)gridIO=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))more(false);},{rootMargin:'1200px 0px'});
     more(true);
   }
+  // [what counts as the main part of each category, words that make it an extra instead]
+  var CORE={
+    'Servos':[/\bservos?\b/,/horn|saver|mount|bracket|\bu?bec\b|tester|arm\b|extension|cable|wire|plate|holder/],
+    'Motors & ESCs':[/\bmotors?\b|\besc\b|speed controller|combo|brushless (control )?system|brushless kit/,/fan|heat ?sink|mount|holder|bracket|program|card|pinion|cable|wire|capacitor/],
+    'Tyres & Wheels':[/tyres?|tires?|wheels?|beadlock|rims?/,/\bnuts?\b|hex|\bweights?\b|socket|wrench|glue|gluer|cover|bag|mount|holder|insert(?!s? and)/],
+    'Shocks':[/shocks?|dampers?|absorbers?/,/shock (absorber )?oil|springs? only|bracket|gasket|tool|pliers|stand|towers?|mount|cap\b|seal/],
+    'Batteries & Chargers':[/lipo|batter(y|ies)|mah\b|charger/,/bag|strap|cable|plug|connector|checker|alarm|tester|power supply/],
+    'Gears & Drivetrain':[/gear|diff|axle|drive ?shaft|cvd|dogbone|transmission|pinion|spur|portal/,/oil|grease|bumper|skid|plate|tool|bearing set only/],
+    'Lights':[/lights?|led|lamp|light ?bar|spotlight|headlight/,/regulator|cable|wire|harness|switch|sound and light controller/],
+    'Winch':[/\bwinch(es)?\b/,/controller|\bline\b|rope|hook|cable|mount|shackle/],
+    'Radios & Receivers':[/transmitter|radio|receiver|remote/,/gyro|antenna|tube|case|bag|cable|battery|stand/],
+    'Tools & Accessories':[/tool|hex|wrench|allen|screwdriver|socket|pliers|puller|remover|tray|gauge|analy[sz]er|gluer|\bglue\b|grease|gear oil|lubricant|repair stand|maintenance stand|jack repair stand|bits?\b|handle/,/luggage|bag|net\b|strap|fuel can|wooden box|antenna|tow hook|hook|scale jack|bottle jack|simulation jack|accessor(y|ies) kit|sound/]
+  };
+  function isCoreFor(p){var cr=CORE[p.category];if(!cr)return true;var n=p.name.toLowerCase();return cr[0].test(n)&&!(cr[1]&&cr[1].test(n));}
   function starsFirst(l){
     var st=l.filter(function(p){return p.star;});if(!st.length)return l;
     var pr=function(p){return priceRange(p)[0]||0;};
@@ -456,6 +470,11 @@
   function renderGrid(){
     var f={pop:function(a,b){return(b.pop||0)-(a.pop||0);},lo:function(a,b){return priceRange(a)[0]-priceRange(b)[0];},hi:function(a,b){return priceRange(b)[1]-priceRange(a)[1];},az:function(a,b){return a.name.localeCompare(b.name);},new:function(a,b){return String(b.added||'').localeCompare(String(a.added||''));}}[state.sort];
     var l=state.vis?state.vis.map(byId).filter(function(p){return p&&match(p);}):P.filter(function(p){return match(p);}).sort(f);
+    // in a category, the main parts come first (servos in Servos, tyres and wheels in Tyres & Wheels…), extras like horns, mounts and fans after
+    // (also on "All parts": each part is judged by the rules of its own category)
+    if(!state.vis&&state.sort==='pop'&&!state.q.trim()){
+      l=l.filter(isCoreFor).concat(l.filter(function(p){return !isCoreFor(p);}));
+    }
     // favourites (★ in the admin) come first in their category: the median-priced one, then the cheaper ones, then the dearer ones
     if(!state.vis&&state.cat!=='All'&&state.sort==='pop'&&!state.q.trim())l=starsFirst(l);
     // searching: parts whose own name has the words come first, category-only matches last
@@ -486,7 +505,7 @@
     }
     if(state.vis&&!l.length){$('grid').innerHTML='<div class="empty nores"><b>No close matches for your photo'+(bits.length?' with these filters':'')+'.</b> Try a clearer photo of just the part, or send it to us on WhatsApp and we\'ll find it.</div>'+rc;return;}
     if(l.length){fillGrid(l,rc);return;}
-    $('grid').innerHTML=(P.length?(oc?'<div class="empty nores"><b>No '+esc(state.cat)+' match “'+esc(state.q.trim())+'”.</b> See the matches from other categories below.</div>'+rc:noResults()):'<div class="empty">New parts are being added. We can source parts on request, so tell us what you need.</div>')+rc;
+    $('grid').innerHTML=(P.length?(oc?'<div class="empty nores"><b>No results in '+esc(state.cat)+'.</b> Showing “'+esc(state.q.trim())+'” from other categories.</div>'+rc:noResults()):'<div class="empty">New parts are being added. We can source parts on request, so tell us what you need.</div>')+rc;
   }
   // banner at the top of the shop for the chosen category: the owner's photo, or photos of the category's own parts
   function renderBanner(){
