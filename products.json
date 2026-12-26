@@ -7294,7 +7294,8 @@
   "category": "Tyres & Wheels",
   "price": 1929,
   "scale": [
-   "1:12"
+   "1:12",
+   "1:10"
   ],
   "fits": "",
   "kind": "",
@@ -9184,7 +9185,8 @@
   "category": "Motors & ESCs",
   "price": 2099,
   "scale": [
-   "1:18"
+   "1:18",
+   "1:16"
   ],
   "fits": "",
   "desc": "",
@@ -9493,7 +9495,8 @@
   "category": "Motors & ESCs",
   "price": 3999,
   "scale": [
-   "1:10"
+   "1:10",
+   "1:8"
   ],
   "fits": "1/10 scale crawlers, TRX4, SCX10,FCX10",
   "desc": "",
@@ -10455,7 +10458,8 @@
   "scale": [
    "1:10",
    "1:8",
-   "1:7"
+   "1:7",
+   "1:5"
   ],
   "fits": "",
   "desc": "",
@@ -10630,6 +10634,7 @@
   "category": "Tools & Accessories",
   "price": 599,
   "scale": [
+   "1:12",
    "1:10",
    "1:8",
    "1:7"

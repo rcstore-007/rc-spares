@@ -60,12 +60,25 @@ SCALES = ["1:30", "1:24", "1:18", "1:16", "1:14", "1:12", "1:10", "1:8", "1:7", 
 from names import tidy_name, tidy_brand  # noqa: E402  (tidies capitals in part names for the site)
 
 
+def name_scales(p):
+    """The part's scales plus any scale its own name mentions ("... for 1/8 1/10 crawlers"), so the two never disagree."""
+    sc = list(p.get("scale") or [])
+    if not sc:
+        return sc
+    for k in re.findall(r"\b1\s*[/:]\s*(\d{1,2})\b", p.get("name") or ""):
+        v = f"1:{k}"
+        if v in SCALES and v not in sc:
+            sc.append(v)
+    return sc
+
+
 def site_scales(sc):
     """Scales a part is shown under. No scale, or 5+ scales, means it fits every scale.
     A part tagged for both bigger (1:12 or larger) and smaller (1:18 or smaller) cars also fits
     the 1:14 and 1:16 sizes in between, which were added after most parts were tagged."""
     sc = [x for x in (sc or []) if x in SCALES]
-    if len(sc) == 0 or len(sc) >= 5:
+    # universal = no scale at all, or every scale the shop had before 1:14, 1:16 and 1:5 were added
+    if len(sc) == 0 or set(sc) >= {"1:30", "1:24", "1:18", "1:12", "1:10", "1:8", "1:7"}:
         return list(SCALES)
     d = [int(x.split(":")[1]) for x in sc]
     if min(d) <= 12 and max(d) >= 18:
@@ -979,10 +992,21 @@ def _goes_with_html(p, products, root):
             f'<p class="gw-sub">Parts that complete this one and fit the same size and scale.</p>{out}</section>')
 
 
+def scale_text(scale):
+    """Short scale label: "All scales" only when a part really fits every scale; 3 scales listed; 4+ shown as a range."""
+    sc = [x for x in SCALES if x in set(site_scales(scale))]
+    if not sc:
+        return ""
+    if set(sc) >= set(SCALES):
+        return "All scales"
+    if len(sc) <= 3:
+        return ", ".join(sc)
+    return f"{sc[0]} to {sc[-1]}"
+
+
 def scale_tag(q):
     """The scale label on a part card, same rule as the shop cards: more than 2 scales shows "All scales"."""
-    sc = site_scales(q.get("scale"))
-    t = "All scales" if len(sc) > 2 else ", ".join(sc)
+    t = scale_text(q.get("scale"))
     return f'<span class="scale">{esc(t)}</span>' if t else ""
 
 
@@ -1233,9 +1257,10 @@ def load_guides():
 
 def _from_price(p):
     opts = (p.get("variants") or {}).get("options") or []
-    prices = [o["price"] for o in opts if o.get("price")] or [int(p.get("price") or 0)]
+    base = int(p.get("price") or 0)
+    prices = [int(o["price"]) if o.get("price") else base for o in opts] or [base]   # an option with no price costs the base price
     lo = min(prices)
-    return ("from " if len(set(prices)) > 1 else "") + "₹" + f"{lo:,}"
+    return ('<small>From </small>' if len(set(prices)) > 1 else "") + "₹" + f"{lo:,}"
 
 
 def guide_parts(g, products, limit=6):
@@ -1499,7 +1524,7 @@ def build_site(site_dir, settings, products, tools=True, branch="main"):
     ACTIVE_CARS = cars_list(settings)
     CAR_LINKS = load_car_links()
     # scales that are no longer offered (e.g. 1:5, 1:15) are dropped from every part
-    products = [dict(p, scale=site_scales(p.get("scale")), name=tidy_name(p.get("name")), brand=tidy_brand(p.get("brand") or ""))
+    products = [dict(p, scale=site_scales(name_scales(p)), name=tidy_name(p.get("name")), brand=tidy_brand(p.get("brand") or ""))
                 for p in products]
     site = Path(site_dir)
     (site / "parts").mkdir(parents=True, exist_ok=True)

@@ -52,7 +52,9 @@
   function timg(src,attrs){return '<img src="'+th(src)+'" data-full="'+ROOT+esc(src)+'" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" '+attrs+'>';}
   function picHTML(p){ return (p.images&&p.images.length)?timg(p.images[0],'alt="'+esc(p.name)+'" loading="lazy" decoding="async"'):art(p.category); }
   function partURL(p){ return ROOT+'parts/'+p.slug+'.html'; }
-  function scaleLabel(p){var s=p.scale||[];return s.length>2?'All scales':s.join(', ');}
+  // "All scales" only when a part really fits every scale; up to 3 scales listed; more shown as a range
+  function scaleLabel(p){var s=SCALES.slice().sort(function(a,b){return +b.split(':')[1]-+a.split(':')[1];}).filter(function(x){return (p.scale||[]).indexOf(x)>=0;});if(!s.length)return '';
+    if(s.length===SCALES.length)return 'All scales';return s.length<=3?s.join(', '):s[0]+' to '+s[s.length-1];}
   var GOALS={'Motors & ESCs':'More speed','Tyres & Wheels':'More grip','Shocks':'Smoother landings','Batteries & Chargers':'Longer runs',
     'Gears & Drivetrain':'Tougher drivetrain','Servos':'Sharper steering','Lights':'Light up the trail','Winch':'Get unstuck',
     'Radios & Receivers':'Better control','Tools & Accessories':'Keep it running'};
