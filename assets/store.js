@@ -908,6 +908,14 @@
     $('q').addEventListener('input',function(e){
       freshSearch=false;state.q=e.target.value;if(state.q.trim())state.vis=null;refresh();suggest();});
     $('q').addEventListener('focus',function(){freshSearch=true;suggest();});
+    // big search in the hero: searches every part and opens the shop
+    if($('hSearch')){
+      $('hSearch').addEventListener('submit',function(e){e.preventDefault();
+        var v=$('hq').value.trim();state.q=v;state.vis=null;state.cat='All';$('q').value=v;freshSearch=false;goShop();});
+      if($('hCam'))$('hCam').addEventListener('click',function(){$('qFile').value='';$('qFile').click();});
+    }
+    if($('helpWa')&&waNum()){var hw=$('helpWa');hw.removeAttribute('data-go-request');
+      hw.href='https://wa.me/'+waNum()+'?text='+encodeURIComponent('Hi, I need help with my setup. My car is: ');hw.target='_blank';hw.rel='noopener';}
     if($('qCam')){$('qCam').addEventListener('click',function(){$('qFile').value='';$('qFile').click();});
       $('qFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(f)visSearch(f);});
       $('q').addEventListener('paste',function(e){var it=[].slice.call((e.clipboardData||{}).items||[]).filter(function(x){return x.type&&x.type.indexOf('image/')===0;})[0];if(it){e.preventDefault();visSearch(it.getAsFile());}});}

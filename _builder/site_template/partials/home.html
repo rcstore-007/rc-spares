@@ -7,6 +7,13 @@
         <div class="eyebrow">RC parts &amp; upgrades · India</div>
         <h1>Fix it, upgrade it, keep it running.</h1>
         <p>Motors, shocks, tyres and the small bits that break, for crawlers and bashers from 1:30 to 1:5.</p>
+        <form class="hsearch" id="hSearch" role="search" action="index.html#shop">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <label for="hq" class="sr">Search parts</label>
+          <input id="hq" type="search" placeholder="Search parts or cars" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="hcam" id="hCam" aria-label="Search with a photo" title="Search with a photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+          <button type="submit" class="hgo">Search</button>
+        </form>
         <div class="ctas">
           <a class="btn primary" href="index.html#shop">Browse parts</a>
           <a class="btn plain" href="guides.html">Fix something</a>
@@ -30,45 +37,7 @@
     </div>
   </section>
 
-  <section class="block fix" id="fix">
-    <div class="wrap">
-      <div class="head"><h2>Common problems, and how to handle them</h2><p class="sub">Every RC car throws a tantrum now and then. These are the problems drivers run into most, each with the likely culprit, what to check first, and the parts that put it right.</p></div>
-      <div class="fixgrid">{{FIX_GRID}}</div>
-      <a class="fixall" href="guides.html">All common problems, upgrades and care →</a>
-    </div>
-  </section>
-
-  <section class="block stages" id="stages">
-    <div class="wrap">
-      <div class="head"><h2>Where to start upgrading</h2><p class="sub">For beginners: upgrade in this order and you'll spend less and break less. Reliability first, power last.</p></div>
-      <div class="stwrap">
-        <div class="stpic"><picture><source srcset="assets/stages.webp" type="image/webp"><img src="assets/stages.jpg" alt="An RC crawler climbing over rocks on a forest trail" loading="lazy" decoding="async"></picture></div>
-        <div class="stlist">
-        <div class="stg">
-          <div class="sn">First</div>
-          <h3>The foundation</h3>
-          <p>A balance charger and a spare pack, proper hex drivers, tyres matched to your terrain, and a metal-gear servo with enough torque for them. Small spends that improve every run.</p>
-          <div class="sl"><a href="index.html#shop" data-go-cat="Batteries & Chargers">Batteries &amp; chargers</a> · <a href="index.html#shop" data-go-cat="Tyres & Wheels">Tyres</a> · <a href="index.html#shop" data-go-cat="Servos">Servos</a> · <a href="index.html#shop" data-go-cat="Tools & Accessories">Tools</a></div>
-        </div>
-        <div class="stg">
-          <div class="sn">Next</div>
-          <h3>Reliability</h3>
-          <p>Sealed bearings, metal driveshafts and hardened gears, then upgrade whatever breaks first. Keep plastic suspension arms and bumpers: they flex on impact and protect the costlier parts behind them.</p>
-          <div class="sl"><a href="index.html#shop" data-go-cat="Gears & Drivetrain">Gears &amp; drivetrain</a> · <a href="index.html#shop" data-go-cat="Shocks">Shocks</a></div>
-        </div>
-        <div class="stg">
-          <div class="sn">Then</div>
-          <h3>Power</h3>
-          <p>A matched brushless motor and ESC. Run it on 2S first, step up only once the drivetrain holds, and drop a tooth or two on the pinion whenever you add cells.</p>
-          <div class="sl"><a href="index.html#shop" data-go-cat="Motors & ESCs">Motors &amp; ESCs</a> · <a href="index.html#shop" data-go-cat="Batteries & Chargers">Batteries</a></div>
-        </div>
-        <a class="fixall ondark" href="guides.html#g-first-upgrades">Upgrade order, metal vs plastic and going brushless, in detail →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
+  <section class="block howto">
     <div class="wrap">
       <div class="head"><h2>How ordering works</h2></div>
       <div class="steps">
@@ -79,17 +48,25 @@
     </div>
   </section>
 
+  <section class="block helpb">
+    <div class="wrap">
+      <div class="helpcard">
+        <div>
+          <div class="hk">Advice from {{STORE}}</div>
+          <h2>Need help with your next setup?</h2>
+          <p>Talk to us about model choice, spare parts and upgrade compatibility.</p>
+        </div>
+        <a class="hbtn" id="helpWa" href="index.html#request" data-go-request>Get help on WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="block" style="padding-top:0">
     <div class="wrap">
       <div class="source">
         <div>
           <h2>Can't find your part? We'll source it for you.</h2>
           <p>We don't list everything we can get. Tell us what you need and we'll find it, from any brand and any scale.</p>
-          <ul>
-            <li>Send the part name, or a photo of the broken part</li>
-            <li>Tell us your car's model and scale</li>
-            <li>We reply with the price and delivery time before you pay</li>
-          </ul>
         </div>
         <form class="rq" id="rqForm">
           <label for="rqPart">Part you need<input id="rqPart" placeholder="e.g. Rear hub carrier, steering knuckle"></label>
@@ -98,6 +75,32 @@
           <p class="note" id="rqHint"></p>
         </form>
       </div>
+    </div>
+  </section>
+
+  <section class="block stages" id="stages">
+    <div class="wrap">
+      <div class="head"><h2>Where to start upgrading</h2><p class="sub">Upgrade in this order and you'll spend less and break less. Reliability first, power last.</p></div>
+      <div class="stwrap">
+        <div class="stpic"><picture><source srcset="assets/stages.webp" type="image/webp"><img src="assets/stages.jpg" alt="An RC crawler climbing over rocks on a forest trail" loading="lazy" decoding="async"></picture></div>
+        <div class="stlist">
+          <ol class="uplist">
+            <li><span class="un">01</span><div><b>The foundation.</b> A <a href="index.html#shop" data-go-cat="Batteries & Chargers">balance charger and a spare pack</a>, proper <a href="index.html#shop" data-go-cat="Tools & Accessories">hex drivers</a>, <a href="index.html#shop" data-go-cat="Tyres & Wheels">tyres matched to your terrain</a> and a <a href="index.html#shop" data-go-cat="Servos">metal-gear servo</a>. <a class="um" href="guides/first-upgrades.html">Your first upgrades →</a></div></li>
+            <li><span class="un">02</span><div><b>Reliability.</b> <a href="index.html#shop" data-go-cat="Gears & Drivetrain">Sealed bearings, metal driveshafts and hardened gears</a>, then <a href="index.html#shop" data-go-cat="Shocks">shocks</a>. Keep plastic arms and bumpers. <a class="um" href="guides/metal-vs-plastic.html">Metal or plastic? →</a></div></li>
+            <li><span class="un">03</span><div><b>Power.</b> A <a href="index.html#shop" data-go-cat="Motors & ESCs">matched brushless motor and ESC</a>. Run it on 2S first, and drop a tooth on the pinion when you add cells. <a class="um" href="guides/going-brushless.html">Going brushless →</a></div></li>
+            <li><span class="un">04</span><div><b>Crawling better.</b> Weight low, softer tyres, the right gearing. <a class="um" href="guides/better-crawling.html">Better crawling →</a> <a class="um" href="guides/which-gear-fits.html">Which gear fits? →</a></div></li>
+          </ol>
+          <a class="fixall ondark" href="guides.html#g-first-upgrades">All upgrade notes in detail →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block fix" id="fix">
+    <div class="wrap">
+      <div class="head"><h2>Common problems, and how to handle them</h2><p class="sub">The four problems drivers run into most, each with the likely culprit, what to check first, and the parts that put it right.</p></div>
+      <div class="fixgrid fix4">{{FIX_GRID4}}</div>
+      <a class="fixall" href="guides.html">See all {{FIX_COUNT}} common problems →</a>
     </div>
   </section>
 
@@ -112,7 +115,6 @@
         <details><summary>How do I place an order?</summary><p>Add parts to your cart and tap "Send order on WhatsApp". Your order reaches us as a message and we reply to confirm it.</p></details>
         <details><summary>How do I pay?</summary><p>Once we confirm your order and the shipping cost on WhatsApp, we share the payment details. We dispatch after payment is received.</p></details>
         <details><summary>How much is shipping?</summary><p>It depends on your location and the size of the order. We tell you the exact amount on WhatsApp before you pay.</p></details>
-        <details><summary>How do I know which scale my car is?</summary><p>The scale (for example 1:10 or 1:8) is printed on the box and in the manual. You can also send us your car's name or a photo on WhatsApp.</p></details>
         <details><summary>How do I know a part fits my car?</summary><p>Each part lists the models and scale it fits. If you're unsure, add your car's name in the order note and we will check before confirming.</p></details>
         <details><summary>What if a part is wrong or damaged?</summary><p>Message us on WhatsApp within 48 hours of delivery with photos of the part and packaging, and we'll arrange a replacement or return.</p></details>
         <details><summary>Can you get a part that isn't listed?</summary><p>Yes, we source parts on request. Send us the part name, your car's model and scale, or a photo of the old part. We reply with the price and delivery time before you pay anything.</p></details>
@@ -125,13 +127,13 @@
       <div class="about-in">
         <div><h2>About {{STORE}}</h2><div class="aboutpic"><picture><source srcset="assets/about.webp" type="image/webp"><img src="assets/about.jpg" alt="An RC crawler driving through a muddy puddle on a forest trail" loading="lazy" decoding="async"></picture></div></div>
         <div>
-          <p>{{STORE}} started the way most RC projects do: with a broken part and nowhere to buy a replacement. As a hobbyist myself, I know how hard it is in India to find the right gear, shock or ESC for a specific car, and how many weekends get lost waiting on parts that never show up.</p>
-          <p>This shop is my way of making that easier. Every order is handled carefully, from the moment you message us to the day your parts arrive, so you can spend less time waiting and more time running.</p>
+          <p>{{STORE}} started with a broken part and nowhere in India to buy a replacement. Now we stock and source the gears, shocks and electronics that are hard to find here, and every order is handled personally, so you spend less time waiting and more time running.</p>
           <p class="sign">— The {{STORE}} workshop</p>
         </div>
       </div>
     </div>
   </section>
+
 </div>
 
 <!-- ============ SHOP ============ -->
