@@ -1104,19 +1104,34 @@ def build_part(settings, p, products=None):
         rows = f'<tr><td>{esc(var["label"])}</td><td>{esc(", ".join(o["name"] for o in var["options"]))}</td></tr>'
     else:
         rows = ""
-    if p.get("fits"):
+    mods = car_link(p)[0]
+    # The Fits box below already shows the fits text when no car chips are shown, so the
+    # table only repeats it when the box shows chips instead.
+    _vl = re.sub(r"[^a-z]", "", str((var or {}).get("label", "")).lower())
+    if p.get("fits") and mods and _vl not in ("fit", "fits"):
         rows += f'<tr><td>Fits</td><td>{esc(p["fits"])}</td></tr>'
     rows += f'<tr><td>Scale</td><td>{"All scales" if every else esc(", ".join(p.get("scale") or []))}</td></tr>'
+    # Skip spec rows that repeat a row this table (or the Fits box) already shows.
+    def _norm(k):
+        k = re.sub(r"[^a-z]", "", str(k).lower())
+        return k[:-1] if k.endswith("s") and len(k) > 3 else k
+    shown = {"scale", "fit", "partcode", "shipping", "code"}
+    if var:
+        shown.add(_norm(var.get("label", "")))
     for k, v in (p.get("specs") or {}).items():
+        if _norm(k) in shown or not str(v).strip():
+            continue
+        shown.add(_norm(k))
         rows += f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>"
     have_keys = {k.lower() for k in (p.get("specs") or {})}
+    have_vals = {re.sub(r"\s+", " ", str(v).strip().lower()) for v in (p.get("specs") or {}).values()}
     for k, v in sizes_for(p).items():
-        if k.lower() not in have_keys:
-            rows += f"<tr><td>{esc(k)}</td><td>{esc(', '.join(v))}</td></tr>"
+        val = ', '.join(v)
+        if k.lower() not in have_keys and val.strip().lower() not in have_vals:
+            rows += f"<tr><td>{esc(k)}</td><td>{esc(val)}</td></tr>"
     rows += f'<tr><td>Part code</td><td>{esc(p["id"])}</td></tr>'
     rows += f'<tr><td>Shipping</td><td>Usually ships within {esc(pub["delivery"])} days</td></tr>'
 
-    mods = car_link(p)[0]
     wa_num = re.sub(r"\D", "", settings.get("whatsapp") or "")
     ask = ""
     if wa_num:
