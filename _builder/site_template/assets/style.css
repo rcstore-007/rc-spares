@@ -2064,3 +2064,20 @@ footer:before{background-image:url("art/shock.svg");width:min(700px,90vw);aspect
 .hstrip .cpick span.cpt{font-size:12px!important;letter-spacing:.02em!important;text-transform:none!important;color:#fff!important}
 .hstrip .cpick{background:#141518;border-color:#3a3e46}
 .helpb{padding-bottom:14px!important}
+
+/* ---- Side-scrolling rows: Goes well with (part pages) and Common problems (home) ---- */
+.hsw{position:relative}
+.gw-list,.fixgrid.fix4{display:flex!important;grid-template-columns:none!important;gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-padding-left:2px;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:#3a3e46 transparent}
+.gw-list::-webkit-scrollbar,.fixgrid.fix4::-webkit-scrollbar{height:6px}
+.gw-list::-webkit-scrollbar-thumb,.fixgrid.fix4::-webkit-scrollbar-thumb{background:#3a3e46;border-radius:99px}
+.gw-list>.gw-item{flex:0 0 230px;min-width:0;scroll-snap-align:start}
+.fixgrid.fix4>.fixc{flex:0 0 300px;min-width:0;scroll-snap-align:start}
+.fixc.fixmore{background:#221d38!important;border-color:#3b3366!important}
+.fixc.fixmore b{color:#d3ccf6}
+@media (max-width:700px){.gw-list>.gw-item{flex-basis:44vw}.fixgrid.fix4>.fixc{flex-basis:78vw}}
+.hsb{position:absolute;top:calc(50% - 26px);z-index:3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #3a3e46;background:rgba(29,31,35,.94);color:#eceef2;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.hsb:hover{border-color:#b3a8ec;color:#fff}
+.hsb.prev{left:-14px}.hsb.next{right:-14px}
+.hsb[hidden],.hsw.fits .hsb{display:none}
+@media (hover:none),(max-width:700px){.hsb{display:none}}
+@media (max-width:700px){.gw-list>.gw-item{flex-basis:40vw!important}.fixgrid.fix4>.fixc{flex-basis:74vw!important}}

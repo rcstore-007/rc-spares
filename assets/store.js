@@ -239,6 +239,22 @@
     cpSync(sel);
   }
 
+
+  // ---- Side-scrolling rows ("Goes well with" groups, home page problems): swipe on phones, arrows on computers
+  function hscroll(){
+    [].forEach.call(document.querySelectorAll('.gw-list,.fixgrid.fix4'),function(row){
+      if(row._hs)return;row._hs=1;
+      var w=document.createElement('div');w.className='hsw';row.parentNode.insertBefore(w,row);w.appendChild(row);
+      var mk=function(dir){var b=document.createElement('button');b.type='button';b.className='hsb '+(dir<0?'prev':'next');
+        b.setAttribute('aria-label',dir<0?'Scroll back':'Scroll forward');
+        b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="'+(dir<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
+        b.addEventListener('click',function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;row.scrollBy({left:dir*Math.max(240,row.clientWidth*.8),behavior:rm?'auto':'smooth'});});
+        w.appendChild(b);return b;};
+      var pv=mk(-1),nx=mk(1);
+      var upd=function(){var max=row.scrollWidth-row.clientWidth-2;pv.hidden=row.scrollLeft<=2;nx.hidden=row.scrollLeft>=max;w.classList.toggle('fits',max<=0);};
+      row.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+    });
+  }
   // ---- Car picker: our own sheet in place of the phone's dropdown.
   // The real <select> stays in the page as the source of truth (and as the fallback);
   // choosing a car in the sheet sets the select and fires its normal 'change' event.
@@ -959,4 +975,5 @@
     initPart();initCarFor();renderCart();reveal();tintAll();
     if(location.hash==='#cart')openCart();
   }
+  hscroll();
 })();

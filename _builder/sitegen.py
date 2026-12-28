@@ -1110,7 +1110,7 @@ def build_part(settings, p, products=None):
     # The Fits box below already shows the fits text when no car chips are shown, so the
     # table only repeats it when the box shows chips instead.
     _vl = re.sub(r"[^a-z]", "", str((var or {}).get("label", "")).lower())
-    if p.get("fits") and mods and _vl not in ("fit", "fits"):
+    if p.get("fits") and _vl not in ("fit", "fits"):
         rows += f'<tr><td>Fits</td><td>{esc(p["fits"])}</td></tr>'
     rows += f'<tr><td>Scale</td><td>{"All scales" if every else esc(", ".join(p.get("scale") or []))}</td></tr>'
     # Skip spec rows that repeat a row this table (or the Fits box) already shows.
@@ -1148,7 +1148,7 @@ def build_part(settings, p, products=None):
             "Universal part that suits RC cars of every scale. Check the size and mounting before ordering." if every else
             f"Universal part for {esc(sc)} scale models. Check the size and mounting before ordering." if sc else
             "Universal part. Check the size and mounting before ordering.")
-        fit_html = f'<div class="pfit"><div class="pfl">Fits</div><p class="fwhat">{what}</p>{ask}</div>'
+        fit_html = ""  # the Fits box is gone; the fits text now sits in the details table
     wa_icon = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>')
     main_html = f'''<div class="psticky" id="pSticky" aria-hidden="true"><div class="wrap"><span class="psn">{esc(p["name"])}</span><b class="psp" id="psPrice">{price}</b></div></div>
 <main class="wrap">
