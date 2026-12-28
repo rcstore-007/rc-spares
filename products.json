@@ -15,6 +15,7 @@
   "category": "RTR Cars",
   "price": 5999,
   "scale": [
+   "1:43",
    "1:30"
   ],
   "fits": "",
@@ -2837,6 +2838,7 @@
   "category": "Tools & Accessories",
   "price": 1099,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4129,6 +4131,7 @@
   "category": "Tools & Accessories",
   "price": 8399,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4162,6 +4165,7 @@
   "category": "Tools & Accessories",
   "price": 6399,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4388,6 +4392,7 @@
   "category": "Motors & ESCs",
   "price": 1029,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4450,6 +4455,7 @@
   "category": "Tools & Accessories",
   "price": 1498,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4672,6 +4678,7 @@
   "category": "Radios & Receivers",
   "price": 13599,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4775,6 +4782,7 @@
   "category": "Radios & Receivers",
   "price": 24999,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4808,6 +4816,7 @@
   "category": "Radios & Receivers",
   "price": 7899,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -4843,6 +4852,7 @@
   "category": "Radios & Receivers",
   "price": 7499,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -5176,6 +5186,7 @@
   "category": "Tools & Accessories",
   "price": 1799,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -5248,6 +5259,7 @@
   "category": "Motors & ESCs",
   "price": 1999,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -7589,6 +7601,7 @@
   "category": "Servos",
   "price": 1099,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -7686,6 +7699,7 @@
   "category": "Tools & Accessories",
   "price": 1549,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -8434,6 +8448,7 @@
   "category": "Radios & Receivers",
   "price": 2998,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -8464,6 +8479,7 @@
   "category": "Radios & Receivers",
   "price": 1149,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -8540,6 +8556,7 @@
   "category": "Radios & Receivers",
   "price": 3899,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -8591,6 +8608,7 @@
   "category": "Radios & Receivers",
   "price": 1499,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -8625,6 +8643,7 @@
   "category": "Radios & Receivers",
   "price": 6999,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -8676,6 +8695,7 @@
   "category": "Radios & Receivers",
   "price": 4299,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -9114,6 +9134,7 @@
   "category": "Motors & ESCs",
   "price": 2699,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -9193,6 +9214,7 @@
   "category": "Motors & ESCs",
   "price": 1299,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -9746,6 +9768,7 @@
   "category": "Tools & Accessories",
   "price": 449,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -9883,6 +9906,7 @@
   "category": "Lights",
   "price": 789,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -9937,6 +9961,7 @@
   "category": "Tools & Accessories",
   "price": 439,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10000,6 +10025,7 @@
   "category": "Shocks",
   "price": 799,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10058,6 +10084,7 @@
   "category": "Shocks",
   "price": 799,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10117,6 +10144,7 @@
   "category": "Tools & Accessories",
   "price": 1098,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10711,6 +10739,7 @@
   "category": "Tools & Accessories",
   "price": 299,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10741,6 +10770,7 @@
   "category": "Tools & Accessories",
   "price": 799,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10822,6 +10852,7 @@
   "category": "Tools & Accessories",
   "price": 1249,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10872,6 +10903,7 @@
   "category": "Tools & Accessories",
   "price": 999,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10950,6 +10982,7 @@
   "category": "Tools & Accessories",
   "price": 499,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -10984,6 +11017,7 @@
   "category": "Tools & Accessories",
   "price": 299,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -11045,6 +11079,7 @@
   "category": "Shocks",
   "price": 649,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -11136,6 +11171,7 @@
   "category": "Tools & Accessories",
   "price": 389,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -11311,6 +11347,7 @@
   "category": "Tools & Accessories",
   "price": 719,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -11369,6 +11406,7 @@
   "category": "Tools & Accessories",
   "price": 299,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -11790,6 +11828,7 @@
   "category": "Tools & Accessories",
   "price": 798,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -11864,6 +11903,7 @@
   "category": "Tools & Accessories",
   "price": 789,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -11939,6 +11979,7 @@
   "category": "Tools & Accessories",
   "price": 1799,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -12263,6 +12304,7 @@
   "category": "Tools & Accessories",
   "price": 800,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -12703,6 +12745,7 @@
   "category": "Batteries & Chargers",
   "price": 3500,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -12736,6 +12779,7 @@
   "category": "Tools & Accessories",
   "price": 5350,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -12948,6 +12992,7 @@
   "category": "Lights",
   "price": 399,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -13256,6 +13301,7 @@
   "category": "Batteries & Chargers",
   "price": 9850,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -13378,6 +13424,7 @@
   "category": "Batteries & Chargers",
   "price": 17000,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -13597,6 +13644,7 @@
   "category": "Radios & Receivers",
   "price": 1700,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -13678,6 +13726,7 @@
   "category": "Radios & Receivers",
   "price": 17500,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -13853,6 +13902,7 @@
   "category": "Tools & Accessories",
   "price": 390,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -13932,6 +13982,7 @@
   "category": "Gears & Drivetrain",
   "price": 850,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -13961,6 +14012,7 @@
   "category": "Winch",
   "price": 400,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
@@ -14062,6 +14114,7 @@
   "category": "Tools & Accessories",
   "price": 1999,
   "scale": [
+   "1:43",
    "1:30",
    "1:24",
    "1:18",
