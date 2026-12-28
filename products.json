@@ -1,5 +1,57 @@
 [
  {
+  "id": "RC-0389",
+  "slug": "brrrrt",
+  "added": "2026-12-28",
+  "pop": 5,
+  "images": [
+   "images/brrrrt/1-2ddd19.jpg",
+   "images/brrrrt/2-24c7ce.jpg",
+   "images/brrrrt/3-1fce17.jpg",
+   "images/brrrrt/4-f90323.jpg"
+  ],
+  "name": "Brrrrt",
+  "brand": "Brrrt",
+  "category": "Tools & Accessories",
+  "price": 5999,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "",
+  "star": true,
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Colour",
+   "options": [
+    {
+     "name": "Red",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "Black",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "White",
+     "price": null,
+     "img": null
+    },
+    {
+     "name": "Yellow",
+     "price": null,
+     "img": 3
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-28"
+ },
+ {
   "id": "RC-0388",
   "slug": "axial-1-30-scx30",
   "added": "2026-12-28",
