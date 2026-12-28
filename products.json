@@ -1,5 +1,29 @@
 [
  {
+  "id": "RC-0390",
+  "slug": "1-9-inch-brass-wheel-rings-96g-each",
+  "added": "2026-12-28",
+  "pop": 5,
+  "images": [
+   "images/1-9-inch-brass-wheel-rings-96g-each/1-7e5413.jpg"
+  ],
+  "name": "1.9 inch Brass Wheel Rings [96g each]",
+  "brand": "Generic",
+  "category": "Tyres & Wheels",
+  "price": 2799,
+  "scale": [
+   "1:10"
+  ],
+  "fits": "",
+  "kind": "Upgrade",
+  "star": true,
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-28"
+ },
+ {
   "id": "RC-0389",
   "slug": "brrrrt",
   "added": "2026-12-28",
