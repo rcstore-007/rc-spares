@@ -1,5 +1,28 @@
 [
  {
+  "id": "RC-0391",
+  "slug": "mn82-receiver",
+  "added": "2026-12-28",
+  "pop": 5,
+  "images": [
+   "images/mn82-receiver/1-483df0.jpg"
+  ],
+  "name": "MN82 Receiver",
+  "brand": "MNRC",
+  "category": "Radios & Receivers",
+  "price": 799,
+  "scale": [
+   "1:12"
+  ],
+  "fits": "",
+  "kind": "Replacement",
+  "desc": "",
+  "specs": {},
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-28"
+ },
+ {
   "id": "RC-0390",
   "slug": "1-9-inch-brass-wheel-rings-96g-each",
   "added": "2026-12-28",
