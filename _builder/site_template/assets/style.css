@@ -2127,3 +2127,15 @@ footer .season{display:inline-block;margin-top:4px;font-style:italic;color:#a4a8
 .hero.photo{background:#141518!important}
 .hero.photo .hbg img{object-position:100% 50%!important}
 @media (max-width:700px){.hero.photo .hbg img{object-position:60% 50%!important}}
+
+/* ---- Phone hero: a clean light product shot in a card, text below on the dark page ---- */
+@media (max-width:700px){
+  .hero.photo{display:block!important;min-height:0!important;background:#141518!important}
+  .hero.photo:after,.hero.photo .hbg:after{display:none!important;content:none!important}
+  .hero.photo .hbg{position:relative!important;inset:auto!important;height:auto!important;transform:none!important;margin:12px 12px 0;border-radius:14px;overflow:hidden;background:#f1f2f4;z-index:1}
+  .hero.photo .hbg picture{display:block}
+  .hero.photo .hbg img{display:block;width:100%!important;height:auto!important;aspect-ratio:5/4;object-fit:contain!important;object-position:50% 50%!important}
+  .hero.photo .wrap{padding-top:22px!important;padding-bottom:26px!important}
+  .hero.photo .drift{display:none}
+  .hero.photo h1{font-size:40px!important}
+}
