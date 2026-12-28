@@ -13,12 +13,13 @@
   var CATDESC={'Motors & ESCs':'Brushed and brushless motors, speed controllers and combos.','Tyres & Wheels':'Crawler tyres, beadlock wheels, inserts, hexes and wheel weights.',
     'Shocks':'Oil-filled shocks, springs and shock oil.','Batteries & Chargers':'LiPo packs, balance chargers and leads.','Gears & Drivetrain':'Pinions, spur gears, driveshafts, diffs and axles.',
     'Servos':'Metal-gear steering servos, horns and savers.','Lights':'Light bars, headlights, spotlights and controllers.','Winch':'Scale winches, lines, hooks and controllers.',
-    'Radios & Receivers':'Transmitters, receivers and antennas.','Tools & Accessories':'Hex drivers, stands, scale accessories and care products.'};
+    'Radios & Receivers':'Transmitters, receivers and antennas.','Tools & Accessories':'Hex drivers, stands, scale accessories and care products.',
+    'RTR Cars':'Complete ready-to-run cars: crawlers, trail trucks and bashers.'};
 
-  var CATS=['Motors & ESCs','Tyres & Wheels','Shocks','Batteries & Chargers','Gears & Drivetrain','Servos','Lights','Winch','Radios & Receivers','Tools & Accessories'];
+  var CATS=['RTR Cars','Motors & ESCs','Tyres & Wheels','Shocks','Batteries & Chargers','Gears & Drivetrain','Servos','Lights','Winch','Radios & Receivers','Tools & Accessories'];
   var CARS=data('car-models',[]);
   var SCALES=['1:30','1:24','1:18','1:16','1:14','1:12','1:10','1:8','1:7','1:5'];
-  var CC={'Motors & ESCs':['#f2d8cf','#b8442f'],'Tyres & Wheels':['#d6e2ec','#3d6a8c'],'Shocks':['#d5e4da','#2e5e4e'],'Batteries & Chargers':['#f6e6bf','#9a6a08'],'Gears & Drivetrain':['#e6dbec','#6b4a7a'],'Servos':['#d2e8ea','#1f6f78'],'Lights':['#f8dcc8','#c4561b'],'Winch':['#e9e0c6','#6b5a2e'],'Axles & Chassis':['#dfe3e8','#4a5563'],'Radios & Receivers':['#f3dde6','#a23b62'],'Tools & Accessories':['#e4e8d5','#55692c'],'RC Cars':['#dce7ee','#24485e']};
+  var CC={'Motors & ESCs':['#f2d8cf','#b8442f'],'Tyres & Wheels':['#d6e2ec','#3d6a8c'],'Shocks':['#d5e4da','#2e5e4e'],'Batteries & Chargers':['#f6e6bf','#9a6a08'],'Gears & Drivetrain':['#e6dbec','#6b4a7a'],'Servos':['#d2e8ea','#1f6f78'],'Lights':['#f8dcc8','#c4561b'],'Winch':['#e9e0c6','#6b5a2e'],'Axles & Chassis':['#dfe3e8','#4a5563'],'Radios & Receivers':['#f3dde6','#a23b62'],'Tools & Accessories':['#e4e8d5','#55692c'],'RC Cars':['#dce7ee','#24485e'],'RTR Cars':['#dce7ee','#24485e']};
   var SC=['#b8442f','#c4561b','#9a6a08','#2e5e4e','#1f6f78','#3d6a8c','#6b4a7a','#2a2420'];
   P.forEach(function(p){
     if(CATS.indexOf(p.category)<0)CATS.push(p.category);
@@ -43,7 +44,8 @@
       'Axles & Chassis':'<line x1="30" y1="75" x2="170" y2="75"/><circle cx="100" cy="75" r="20"/><rect x="16" y="45" width="16" height="60" rx="5"/><rect x="168" y="45" width="16" height="60" rx="5"/><line x1="100" y1="95" x2="100" y2="130"/>',
       'Radios & Receivers':'<path d="M72 125 L86 62 H128 L140 125 Z"/><circle cx="64" cy="72" r="22"/><line x1="124" y1="62" x2="150" y2="18"/><circle cx="108" cy="84" r="6"/>',
       'Tools & Accessories':'<rect x="28" y="60" width="72" height="30" rx="10"/><line x1="100" y1="75" x2="172" y2="75"/><path d="M42 60 v30 M57 60 v30 M72 60 v30"/>',
-      'RC Cars':'<path d="M35 95 h130 l-8 -22 -30 -6 -12 -20 h-40 l-14 20 -20 6 z"/><circle cx="65" cy="102" r="15"/><circle cx="138" cy="102" r="15"/>'
+      'RC Cars':'<path d="M35 95 h130 l-8 -22 -30 -6 -12 -20 h-40 l-14 20 -20 6 z"/><circle cx="65" cy="102" r="15"/><circle cx="138" cy="102" r="15"/>',
+      'RTR Cars':'<path d="M35 95 h130 l-8 -22 -30 -6 -12 -20 h-40 l-14 20 -20 6 z"/><circle cx="65" cy="102" r="15"/><circle cx="138" cy="102" r="15"/>'
     };
     return '<svg viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(g[cat]||g['Gears & Drivetrain'])+'</svg>';
   }
@@ -57,7 +59,7 @@
     if(s.length===SCALES.length)return 'All scales';return s.length<=3?s.join(', '):s[0]+' to '+s[s.length-1];}
   var GOALS={'Motors & ESCs':'More speed','Tyres & Wheels':'More grip','Shocks':'Smoother landings','Batteries & Chargers':'Longer runs',
     'Gears & Drivetrain':'Tougher drivetrain','Servos':'Sharper steering','Lights':'Light up the trail','Winch':'Get unstuck',
-    'Radios & Receivers':'Better control','Tools & Accessories':'Keep it running'};
+    'Radios & Receivers':'Better control','Tools & Accessories':'Keep it running','RTR Cars':'Ready to run'};
   function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null;}
   /* Variations (colour, size, CC…): each option may have its own price and photo */
   function opts(p){return p&&p.variants&&p.variants.options&&p.variants.options.length?p.variants.options:null;}
@@ -150,7 +152,7 @@
       return '<div class="it"><div class="th" style="'+cv(l.c.category)+'">'+th+'</div><div><div class="t">'+esc(l.c.name)+'</div>'+(l.c.opt?'<div class="s vo-s">'+esc(l.c.opt)+'</div>':'')+'<div class="s">'+money(l.c.price)+' each</div>'+
         '<div class="qty"><button data-dec="'+esc(l.key)+'" aria-label="One less">−</button><span>'+l.c.q+'</span><button data-inc="'+esc(l.key)+'" aria-label="One more">+</button></div></div>'+
         '<div class="r"><span class="lt">'+money(l.c.price*l.c.q)+'</span><button class="rm" data-rm="'+esc(l.key)+'">Remove</button></div></div>';
-    }).join(''):'<div class="empty" style="margin-top:14px">Your cart is empty.<br><a class="more" href="'+ROOT+'index.html#shop" data-close>Browse parts →</a></div>';
+    }).join(''):'<div class="empty" style="margin-top:14px">Your cart is empty, like a branch waiting for spring.<br><a class="more" href="'+ROOT+'index.html#shop" data-close>Browse parts →</a></div>';
     setWa($('waBtn'),$('waHint'),msg(),'Opens WhatsApp with your order typed in. Just press send.','Add at least one part to send an order.',!L.length);
     syncAdds();
   }

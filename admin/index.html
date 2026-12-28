@@ -214,7 +214,7 @@ textarea{resize:vertical;min-height:84px}
 
 <script>
 (function(){
-  var CATS=['Motors & ESCs','Tyres & Wheels','Shocks','Batteries & Chargers','Gears & Drivetrain','Servos','Lights','Winch','Radios & Receivers','Tools & Accessories'];
+  var CATS=['RTR Cars','Motors & ESCs','Tyres & Wheels','Shocks','Batteries & Chargers','Gears & Drivetrain','Servos','Lights','Winch','Radios & Receivers','Tools & Accessories'];
   var SCALES=['1:5','1:7','1:8','1:10','1:12','1:14','1:16','1:18','1:24','1:30'];
   var $=function(id){return document.getElementById(id);};
   var CFG=null, PRODUCTS=[], PENDING=null, F=null, WF='all';
@@ -353,6 +353,7 @@ textarea{resize:vertical;min-height:84px}
       ['Gears & Drivetrain',/\b(gears?|pinion|spur|axles?|diff|differential|driveshafts?|transmission|gearbox|cvd|knuckles?|links?|portal)\b/],
       ['Lights',/\b(lights?|led|lamp|lightbar)\b/],['Winch',/\bwinch\b/],['Radios & Receivers',/\b(transmitter|receiver|radio|remote|antenna)\b/]];
     var cat='Tools & Accessories';for(var i=0;i<CW.length;i++)if(CW[i][1].test(low)){cat=CW[i][0];break;}
+    if(/\b(rtr|artr|ready[- ]to[- ]run)\b/.test(low)&&!/\b(tyres?|tires?|wheels?|motor|esc|servo|shocks?|batter(y|ies)|charger|gears?|lights?|winch|receiver|transmitter|body|shell|parts?|spares?|replacement|upgrade)\b/.test(low))cat='RTR Cars';
     var sc=[],fits=[],m,rx=/\b1\s*[\/:]\s*(\d{1,2})\b/g;
     while((m=rx.exec(n))){var x='1:'+m[1];if(SCALES.indexOf(x)>=0&&sc.indexOf(x)<0)sc.push(x);}
     [[/\bscx24\b/,'Axial SCX24','1:24'],[/\bscx10\b/,'Axial SCX10','1:10'],[/\bscx30\b/,'Axial SCX30','1:30'],[/\btrx-?4m\b/,'Traxxas TRX-4M','1:18'],
@@ -363,7 +364,7 @@ textarea{resize:vertical;min-height:84px}
     if((m=/\b(\d{3,5})\s*mah\b/.exec(low)))sp.Capacity=m[1]+' mAh';
     var brands=['Traxxas','Axial','Arrma','Hobbywing','Redcat','FMS','MJX','Injora','GRC','RTW','Flysky','Radiolink','SkyRC','HOTA','Rlaarlo','Pyfore','Red Spider','Hobbypark'];
     var brand='';brands.forEach(function(b){if(!brand&&low.indexOf(b.toLowerCase())>=0)brand=b;});
-    var noun={'Tyres & Wheels':'tyre and wheel part','Motors & ESCs':'motor and speed-controller part','Servos':'steering servo part','Shocks':'suspension part','Batteries & Chargers':'power part','Gears & Drivetrain':'drivetrain part','Lights':'lighting part','Winch':'winch part','Radios & Receivers':'radio part','Tools & Accessories':'accessory'}[cat];
+    var noun={'RTR Cars':'ready-to-run RC car','Tyres & Wheels':'tyre and wheel part','Motors & ESCs':'motor and speed-controller part','Servos':'steering servo part','Shocks':'suspension part','Batteries & Chargers':'power part','Gears & Drivetrain':'drivetrain part','Lights':'lighting part','Winch':'winch part','Radios & Receivers':'radio part','Tools & Accessories':'accessory'}[cat];
     var st=sc.length?' for '+sc.map(function(x){return x.replace(':','/');}).join(' and ')+' scale RC cars':' for RC cars';
     return {name:n,brand:brand,category:cat,scales:sc,fits:fits.join(', '),specs:sp,
       description:n+' – a '+noun+st+'. Check the size, mounting and fit against your own car before ordering, or send us a photo on WhatsApp and we\'ll confirm it fits.'};

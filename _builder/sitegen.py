@@ -51,7 +51,7 @@ def asset_v(name):
     except OSError:
         return "1"
 
-CATEGORIES = ["Motors & ESCs", "Tyres & Wheels", "Shocks", "Batteries & Chargers",
+CATEGORIES = ["RTR Cars", "Motors & ESCs", "Tyres & Wheels", "Shocks", "Batteries & Chargers",
               "Gears & Drivetrain", "Servos", "Lights", "Winch",
               "Radios & Receivers", "Tools & Accessories"]
 SCALES = ["1:30", "1:24", "1:18", "1:16", "1:14", "1:12", "1:10", "1:8", "1:7", "1:5"]
@@ -246,7 +246,7 @@ def delivery_text(settings):
 
 def public_settings(settings):
     return {
-        "name": settings.get("store_name") or "RC Spares",
+        "name": settings.get("store_name") or "Spring Autumn RC",
         "whatsapp": re.sub(r"\D", "", settings.get("whatsapp") or ""),
         "currency": "₹",
         "delivery": delivery_text(settings),
@@ -354,6 +354,8 @@ _ACCESSORY = r"\b(lights?|led|spotlights?|searchlight|headlights?|lamp|stand|jac
 
 def part_kind(p):
     """Replacement / Upgrade / Accessory: the owner's choice if set, otherwise a guess from the name."""
+    if p.get("category") == "RTR Cars":
+        return "Ready to run"
     if p.get("kind") in PART_KINDS:
         return p["kind"]
     name = (p.get("name") or "").lower()
@@ -684,7 +686,8 @@ HOLO_MAP = {"Tyres & Wheels": ("wheels", "Wheels and tyres"), "Shocks": ("shock"
             "Motors & ESCs": ("motor", "Motor and speed controller"), "Batteries & Chargers": ("battery", "Battery tray"),
             "Gears & Drivetrain": ("drive", "Gearbox, driveshafts and axles"), "Servos": ("servo", "Steering servo"),
             "Lights": ("light", "Light bar and headlights"), "Winch": ("winch", "Front bumper winch"),
-            "Radios & Receivers": ("radio", "Receiver and transmitter"), "Tools & Accessories": ("all", "Works on your whole rig")}
+            "Radios & Receivers": ("radio", "Receiver and transmitter"), "Tools & Accessories": ("all", "Works on your whole rig"),
+            "RTR Cars": ("all", "Complete car, ready to run")}
 
 
 FIT_RULES = [  # (words in the product name, zone, label) — first match wins, so specific words come first
@@ -758,7 +761,7 @@ FIT_RULES = [  # (words in the product name, zone, label) — first match wins, 
 CAT_FIT = {"Tyres & Wheels": ("wheels", "Wheels and tyres"), "Shocks": ("shocks", "Shocks"), "Motors & ESCs": ("motoresc", "Motor and speed controller"),
            "Batteries & Chargers": ("battery", "Battery"), "Gears & Drivetrain": ("drivetrain", "Drivetrain"), "Servos": ("servo", "Steering servo"),
            "Lights": ("lights", "Lights"), "Winch": ("winch", "Winch"), "Radios & Receivers": ("radio", "Transmitter and receiver"),
-           "Tools & Accessories": ("all", "Works on your whole rig")}
+           "Tools & Accessories": ("all", "Works on your whole rig"), "RTR Cars": ("all", "Complete car, ready to run")}
 
 
 HOLO_ZONES = {"wheels", "tyres", "rims", "hubs", "weights", "bearings", "axles", "diff", "knuckles", "links", "shocks", "towers", "chassis", "skid",
@@ -776,6 +779,8 @@ def _fit_for(p):
     # p["fit"] also holds the car-link status ("ok"/"check"), so only use it here when it names a part of the rig
     if p.get("fit") in HOLO_ZONES:
         return p["fit"], p.get("fit_label") or p["fit"].title()
+    if p.get("category") == "RTR Cars":
+        return "all", "Complete car, ready to run"
     name = " " + re.sub(r"[^a-z0-9]+", " ", (p.get("name") or "").lower()) + " "
     name = name.replace(" rc remote control ", " rc ").replace(" remote control ", " ")   # "remote control car" is not a radio
     cat = p.get("category")
@@ -903,14 +908,17 @@ _GOES_WITH = {
     "winchctl": [("winch", "Winches")],
     "light": [("lightctl", "Light controllers")],
     "lightctl": [("light", "Lights")],
+    "rtr": [("battery", "Batteries"), ("charger", "Chargers"), ("tyre", "Tyres"), ("light", "Lights")],
 }
 
 
 def part_type(p):
-    return _memo("type", p.get("name", ""), lambda: _part_type(p))
+    return _memo("type", (p.get("name", ""), p.get("category")), lambda: _part_type(p))
 
 
 def _part_type(p):
+    if p.get("category") == "RTR Cars":
+        return "rtr"
     n = p.get("name", "").lower()
     for t, rx in _PART_TYPES:
         if re.search(rx, n):
@@ -1106,7 +1114,7 @@ def build_part(settings, p, products=None):
         rows = f'<tr><td>{esc(var["label"])}</td><td>{esc(", ".join(o["name"] for o in var["options"]))}</td></tr>'
     else:
         rows = ""
-    mods = car_link(p)[0]
+    mods = [] if p.get("category") == "RTR Cars" else car_link(p)[0]   # a complete car isn't "made for" another car
     # The Fits box below already shows the fits text when no car chips are shown, so the
     # table only repeats it when the box shows chips instead.
     _vl = re.sub(r"[^a-z]", "", str((var or {}).get("label", "")).lower())
@@ -1436,7 +1444,7 @@ CAT_COLORS = {"Motors & ESCs": ("#f2d8cf", "#b8442f"), "Tyres & Wheels": ("#d6e2
               "Shocks": ("#d5e4da", "#2e5e4e"), "Batteries & Chargers": ("#f6e6bf", "#9a6a08"),
               "Gears & Drivetrain": ("#e6dbec", "#6b4a7a"), "Servos": ("#d2e8ea", "#1f6f78"),
               "Lights": ("#f8dcc8", "#c4561b"), "Winch": ("#e9e0c6", "#6b5a2e"),
-              "Axles & Chassis": ("#dfe3e8", "#4a5563"), "Radios & Receivers": ("#f3dde6", "#a23b62"), "Tools & Accessories": ("#e4e8d5", "#55692c"), "RC Cars": ("#dce7ee", "#24485e")}
+              "Axles & Chassis": ("#dfe3e8", "#4a5563"), "Radios & Receivers": ("#f3dde6", "#a23b62"), "Tools & Accessories": ("#e4e8d5", "#55692c"), "RC Cars": ("#dce7ee", "#24485e"), "RTR Cars": ("#dce7ee", "#24485e")}
 
 
 def category_vars(cat):
@@ -1459,6 +1467,7 @@ def category_art(cat):
         "Radios & Receivers": '<path d="M72 125 L86 62 H128 L140 125 Z"/><circle cx="64" cy="72" r="22"/><line x1="124" y1="62" x2="150" y2="18"/><circle cx="108" cy="84" r="6"/>',
         "Tools & Accessories": '<rect x="28" y="60" width="72" height="30" rx="10"/><line x1="100" y1="75" x2="172" y2="75"/><path d="M42 60 v30 M57 60 v30 M72 60 v30"/>',
         "RC Cars": '<path d="M35 95 h130 l-8 -22 -30 -6 -12 -20 h-40 l-14 20 -20 6 z"/><circle cx="65" cy="102" r="15"/><circle cx="138" cy="102" r="15"/>',
+        "RTR Cars": '<path d="M35 95 h130 l-8 -22 -30 -6 -12 -20 h-40 l-14 20 -20 6 z"/><circle cx="65" cy="102" r="15"/><circle cx="138" cy="102" r="15"/>',
     }
     inner = g.get(cat, g["Gears & Drivetrain"])
     return f'<svg viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{inner}</svg>'

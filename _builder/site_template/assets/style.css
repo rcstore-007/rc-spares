@@ -1758,7 +1758,7 @@ footer,.stages,.ticker{background:#18191d!important}
 /* computers: wider page on big screens, and all 11 category circles fit in one row (no cut-off at the right) */
 @media (min-width:1400px){.wrap{max-width:1320px}}
 @media (min-width:901px){
-  .shopcats.catrow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;overflow:visible;scroll-snap-type:none}
+  .shopcats.catrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;overflow:visible;scroll-snap-type:none}
   .shopcats .cat{width:auto;min-width:0}
   .shopcats .cat .ci{width:clamp(56px,6.2vw,84px);height:clamp(56px,6.2vw,84px)}
   .shopcats .cat span,.shopcats .cat b,.shopcats .cat .cn{font-size:clamp(12px,1vw,14px)}
@@ -2081,3 +2081,45 @@ footer:before{background-image:url("art/shock.svg");width:min(700px,90vw);aspect
 .hsb[hidden],.hsw.fits .hsb{display:none}
 @media (hover:none),(max-width:700px){.hsb{display:none}}
 @media (max-width:700px){.gw-list>.gw-item{flex-basis:40vw!important}.fixgrid.fix4>.fixc{flex-basis:74vw!important}}
+
+/* ---- Cart drawer: items get the room; only the total and the WhatsApp button stay pinned ---- */
+.drawer .dscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.drawer .items{flex:none!important;overflow:visible!important;padding:4px 20px 0}
+.drawer .dmid{padding:14px 20px 18px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+.drawer .dmid .cartdeliv{margin:0}
+.drawer .df{gap:8px!important;padding:12px 20px calc(14px + env(safe-area-inset-bottom))!important;box-shadow:0 -10px 24px rgba(0,0,0,.35)}
+.drawer .df .tot{margin:0}
+.drawer .df .wa{min-height:52px}
+.drawer .df .note{margin:0;font-size:13px!important;text-align:center}
+.drawer .it .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:560px){.drawer .df .note{display:none}}
+
+/* ---- Spring Autumn touches: drifting petals and leaves, small cicadas. Subtle on purpose. ---- */
+.hero.photo .drift{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero.photo .wrap{z-index:2}
+.drift i{position:absolute;top:-40px;display:block;width:16px;height:16px;background:center/contain no-repeat;opacity:0;animation:sa-fall linear infinite;will-change:transform}
+.drift i.p{background-image:url("art/petal.svg")}
+.drift i.l{background-image:url("art/leaf.svg");width:18px;height:18px}
+.drift .d1{left:14%;animation-duration:19s;animation-delay:-2s}
+.drift .d2{left:38%;animation-duration:24s;animation-delay:-11s;width:20px;height:20px}
+.drift .d3{left:57%;animation-duration:21s;animation-delay:-6s;width:13px;height:13px}
+.drift .d4{left:72%;animation-duration:27s;animation-delay:-17s}
+.drift .d5{left:86%;animation-duration:18s;animation-delay:-9s}
+.drift .d6{left:26%;animation-duration:30s;animation-delay:-23s;width:14px;height:14px}
+@keyframes sa-fall{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  8%{opacity:.55}
+  50%{transform:translate3d(38px,45vh,0) rotate(160deg)}
+  92%{opacity:.45}
+  100%{transform:translate3d(-24px,92vh,0) rotate(320deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.drift{display:none}}
+@media (max-width:700px){.drift .d4,.drift .d6{display:none}}
+/* small cicadas */
+.helpcard .hk:before,.about .sign:before,footer .season:before{content:"";display:inline-block;vertical-align:-3px;width:16px;height:16px;margin-right:7px;background:url("art/cicada.svg") center/contain no-repeat;opacity:.9}
+.about .sign:before{width:18px;height:18px;vertical-align:-4px}
+footer .season{display:inline-block;margin-top:4px;font-style:italic;color:#a4a8b2;font-size:13px}
+@media print{.drift{display:none}}
+.drift i{width:20px;height:20px}.drift i.l{width:22px;height:22px}.drift .d2{width:24px;height:24px}.drift .d3,.drift .d6{width:17px;height:17px}
+/* 11 categories (RTR Cars added): 6 across on wide screens so the rows stay even-ish */
+@media (min-width:1100px){#tiles.catrow{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media (min-width:901px) and (max-width:1099px){#tiles.catrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
