@@ -1,5 +1,93 @@
 [
  {
+  "id": "RC-0388",
+  "slug": "axial-1-30-scx30",
+  "added": "2026-12-28",
+  "pop": 5,
+  "images": [
+   "images/axial-1-30-scx30/1-648416.jpg",
+   "images/axial-1-30-scx30/2-2e6c60.jpg",
+   "images/axial-1-30-scx30/3-b4e60a.jpg",
+   "images/axial-1-30-scx30/4-5c44de.jpg",
+   "images/axial-1-30-scx30/5-378691.jpg",
+   "images/axial-1-30-scx30/6-81d548.jpg",
+   "images/axial-1-30-scx30/7-1d7aa1.jpg",
+   "images/axial-1-30-scx30/8-225762.jpg",
+   "images/axial-1-30-scx30/9-7f3724.jpg",
+   "images/axial-1-30-scx30/10-f202b8.jpg"
+  ],
+  "name": "Axial 1/30 SCX30",
+  "brand": "Axial",
+  "category": "Tools & Accessories",
+  "price": 12499,
+  "scale": [
+   "1:30"
+  ],
+  "fits": "",
+  "kind": "",
+  "star": true,
+  "desc": "",
+  "specs": {},
+  "variants": {
+   "label": "Model",
+   "options": [
+    {
+     "name": "Ford Bronco Blue",
+     "price": null,
+     "img": 5
+    },
+    {
+     "name": "Ford Bronco Grey",
+     "price": null,
+     "img": 7
+    },
+    {
+     "name": "Chevrolet K10 green",
+     "price": null,
+     "img": 6
+    },
+    {
+     "name": "Chevrolet K10 black",
+     "price": null,
+     "img": 8
+    },
+    {
+     "name": "Jeep Wrangler white",
+     "price": null,
+     "img": 3
+    },
+    {
+     "name": "Jeep Wrangler green",
+     "price": null,
+     "img": 4
+    },
+    {
+     "name": "Cj-7 green",
+     "price": null,
+     "img": 2
+    },
+    {
+     "name": "Cj-7 red",
+     "price": null,
+     "img": 1
+    },
+    {
+     "name": "Toyota tacoma Brown",
+     "price": null,
+     "img": 0
+    },
+    {
+     "name": "Toyota tacoma green",
+     "price": null,
+     "img": 9
+    }
+   ]
+  },
+  "cars": null,
+  "fit": null,
+  "updated": "2026-12-28"
+ },
+ {
   "id": "RC-0387",
   "slug": "hobbydetails-33mm-tyres-for-scx30-ga1016",
   "added": "2026-12-19",
